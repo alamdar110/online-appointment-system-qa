@@ -1,0 +1,243 @@
+{
+  "project": "Online Appointment System (MediBook)",
+  "version": "1.0",
+  "themes": [
+    { "id": "TH-01", "name": "Access & Identity", "description": "Who can use the system and what each role is allowed to see and do." },
+    { "id": "TH-02", "name": "Appointment Discovery", "description": "Helping patients find a suitable provider and an open time slot." },
+    { "id": "TH-03", "name": "Appointment Management", "description": "Booking, viewing and cancelling appointments under the clinic's business rules." },
+    { "id": "TH-04", "name": "Operations & Oversight", "description": "Provider schedules and the administrative view of all appointments." }
+  ],
+  "epics": [
+    {
+      "id": "EP-01", "theme": "TH-01", "name": "Authentication",
+      "description": "Users sign in and out; new patients can self-register.",
+      "stories": [
+        {
+          "id": "US-01", "title": "Sign in", "role": "registered user (Patient, Provider or Admin)",
+          "want": "to sign in with my email and password", "benefit": "I can use the features for my role",
+          "priority": "Must", "points": 2,
+          "criteria": [
+            { "id": "AC-01.1", "given": "I am on the Sign in page and have a valid account", "when": "I enter my correct email and password and press Sign in", "then": "I am signed in and taken to my role's home page, and the header shows 'Signed in as <name> (<role>)'" },
+            { "id": "AC-01.2", "given": "I am on the Sign in page", "when": "I enter a wrong password (or an unknown email)", "then": "I stay on the Sign in page and see the error 'Invalid email or password'" },
+            { "id": "AC-01.3", "given": "I am on the Sign in page", "when": "I press Sign in with the email or password empty", "then": "I see the error 'Email and password are required'" }
+          ]
+        },
+        {
+          "id": "US-02", "title": "Sign out", "role": "signed-in user",
+          "want": "to sign out", "benefit": "nobody else can use my session on a shared computer",
+          "priority": "Must", "points": 1,
+          "criteria": [
+            { "id": "AC-02.1", "given": "I am signed in", "when": "I press Log out", "then": "my session ends and I am returned to the Sign in page" },
+            { "id": "AC-02.2", "given": "I have signed out", "when": "I open a protected page such as My appointments", "then": "I am redirected to the Sign in page" }
+          ]
+        },
+        {
+          "id": "US-03", "title": "Register as a patient", "role": "new patient",
+          "want": "to create an account with my name, email and password", "benefit": "I can book appointments online",
+          "priority": "Should", "points": 3,
+          "criteria": [
+            { "id": "AC-03.1", "given": "I am on the Create patient account page", "when": "I submit a name, a new email and a password of at least 8 characters", "then": "I see 'Account created. You can now sign in.' and can sign in with the new account" },
+            { "id": "AC-03.2", "given": "an account already exists for an email", "when": "I try to register with that email", "then": "I see 'An account with this email already exists'" },
+            { "id": "AC-03.3", "given": "I am on the Create patient account page", "when": "I submit a password shorter than 8 characters", "then": "I see 'Password must be at least 8 characters' and no account is created" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EP-02", "theme": "TH-01", "name": "Role-Based Access",
+      "description": "Each role sees only its own pages; anonymous users must sign in first.",
+      "stories": [
+        {
+          "id": "US-04", "title": "Role-specific home page", "role": "signed-in user",
+          "want": "to land on the page that matches my role after signing in", "benefit": "I can start my main task immediately",
+          "priority": "Must", "points": 2,
+          "criteria": [
+            { "id": "AC-04.1", "given": "I am a Patient", "when": "I sign in", "then": "I land on 'Find a provider'" },
+            { "id": "AC-04.2", "given": "I am a Provider", "when": "I sign in", "then": "I land on 'My schedule'" },
+            { "id": "AC-04.3", "given": "I am an Admin", "when": "I sign in", "then": "I land on 'Admin dashboard'" }
+          ]
+        },
+        {
+          "id": "US-05", "title": "Protect pages by role", "role": "clinic administrator",
+          "want": "pages to be restricted to the roles that need them", "benefit": "patient data is not exposed to the wrong users",
+          "priority": "Must", "points": 3,
+          "criteria": [
+            { "id": "AC-05.1", "given": "I am not signed in", "when": "I open any protected page", "then": "I am redirected to Sign in and, after signing in, returned to the page I asked for" },
+            { "id": "AC-05.2", "given": "I am signed in as a Patient or Provider", "when": "I open the Admin dashboard", "then": "I see 'Access denied' and no appointment data" },
+            { "id": "AC-05.3", "given": "I am signed in as a Patient", "when": "I open the Provider schedule page", "then": "I see 'Access denied' and no schedule data" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EP-03", "theme": "TH-02", "name": "Provider Search",
+      "description": "Patients search providers by specialty and date.",
+      "stories": [
+        {
+          "id": "US-06", "title": "Search by specialty", "role": "patient",
+          "want": "to filter providers by specialty", "benefit": "I only see doctors who can treat my problem",
+          "priority": "Must", "points": 2,
+          "criteria": [
+            { "id": "AC-06.1", "given": "I am on Find a provider", "when": "I choose a specialty and press Search", "then": "only providers of that specialty with open slots are listed, each with name, location and open-slot count" },
+            { "id": "AC-06.2", "given": "I am on Find a provider", "when": "I keep 'All specialties' and press Search", "then": "all providers with open slots on the date are listed" }
+          ]
+        },
+        {
+          "id": "US-07", "title": "Search by date", "role": "patient",
+          "want": "to search for providers available on a specific date", "benefit": "I can find an appointment on a day that suits me",
+          "priority": "Must", "points": 2,
+          "criteria": [
+            { "id": "AC-07.1", "given": "slots are published up to 7 days ahead", "when": "I search for a date within that window", "then": "providers with open slots on that date are listed with the number of open slots" },
+            { "id": "AC-07.2", "given": "I am on Find a provider", "when": "I look at the date field", "then": "it defaults to today and does not allow earlier dates" }
+          ]
+        },
+        {
+          "id": "US-08", "title": "Handle empty and invalid searches", "role": "patient",
+          "want": "clear feedback when my search has no results or is invalid", "benefit": "I know to change my criteria",
+          "priority": "Should", "points": 1,
+          "criteria": [
+            { "id": "AC-08.1", "given": "no provider has open slots that match my criteria", "when": "I search", "then": "I see 'No providers found for your search'" },
+            { "id": "AC-08.2", "given": "I request a search for a date in the past", "when": "the search runs", "then": "I see 'Date cannot be in the past' and no results" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EP-04", "theme": "TH-02", "name": "Slot Viewing",
+      "description": "Patients see the open time slots of a provider for a date.",
+      "stories": [
+        {
+          "id": "US-09", "title": "View open time slots", "role": "patient",
+          "want": "to see a provider's open time slots for a date", "benefit": "I can pick a convenient time",
+          "priority": "Must", "points": 2,
+          "criteria": [
+            { "id": "AC-09.1", "given": "I selected 'View slots' for a provider", "when": "the Available slots page loads", "then": "I see the provider's name and specialty and each open slot as a time button in chronological order" },
+            { "id": "AC-09.2", "given": "the provider has no open slots on the chosen date", "when": "I view slots", "then": "I see 'No open slots on this date'" }
+          ]
+        },
+        {
+          "id": "US-10", "title": "Hide unavailable slots", "role": "patient",
+          "want": "booked and past slots to be hidden", "benefit": "I never try to book a time I cannot have",
+          "priority": "Must", "points": 2,
+          "criteria": [
+            { "id": "AC-10.1", "given": "a slot is already booked by someone", "when": "I view that provider's slots", "then": "the booked slot is not listed" },
+            { "id": "AC-10.2", "given": "I view today's slots", "when": "the page loads", "then": "slots whose start time has already passed are not listed" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EP-05", "theme": "TH-03", "name": "Appointment Booking",
+      "description": "Patients book an open slot and receive a confirmation; the system prevents conflicts.",
+      "stories": [
+        {
+          "id": "US-11", "title": "Book a slot", "role": "patient",
+          "want": "to book an open slot and get a confirmation reference", "benefit": "I am sure my appointment is reserved",
+          "priority": "Must", "points": 3,
+          "criteria": [
+            { "id": "AC-11.1", "given": "I chose an open slot", "when": "I press Confirm booking", "then": "I see 'Booking confirmed' with a reference like APT-1001, the provider, date, time and status Booked" },
+            { "id": "AC-11.2", "given": "I have just booked", "when": "I open My appointments", "then": "the new appointment is listed with status Booked" }
+          ]
+        },
+        {
+          "id": "US-12", "title": "Prevent double booking of a slot", "role": "clinic",
+          "want": "each slot to be booked by at most one patient", "benefit": "providers are never double-booked",
+          "priority": "Must", "points": 3,
+          "criteria": [
+            { "id": "AC-12.1", "given": "two patients have the same open slot on screen", "when": "the second patient confirms after the first has booked it", "then": "the second patient sees 'This slot is no longer available' and no second appointment is created" },
+            { "id": "AC-12.2", "given": "a slot is already booked", "when": "a patient opens its confirmation page directly", "then": "a 'no longer available' warning is shown and confirming is rejected" }
+          ]
+        },
+        {
+          "id": "US-13", "title": "Prevent overlapping appointments for a patient", "role": "patient",
+          "want": "the system to stop me booking two appointments at the same time", "benefit": "I don't accidentally miss one",
+          "priority": "Should", "points": 2,
+          "criteria": [
+            { "id": "AC-13.1", "given": "I already have a booked appointment at a time", "when": "I try to book another provider at the same date and time", "then": "I see 'You already have an appointment at this time'" }
+          ]
+        },
+        {
+          "id": "US-14", "title": "Optional reason for visit", "role": "patient",
+          "want": "to add a short reason for my visit", "benefit": "the provider can prepare",
+          "priority": "Could", "points": 1,
+          "criteria": [
+            { "id": "AC-14.1", "given": "I am confirming a booking", "when": "I enter a reason of up to 200 characters", "then": "the booking succeeds and the provider can see the reason" },
+            { "id": "AC-14.2", "given": "I am confirming a booking", "when": "I enter a reason longer than 200 characters", "then": "I see 'Reason must be 200 characters or fewer' and nothing is booked" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EP-06", "theme": "TH-03", "name": "Cancellation & My Appointments",
+      "description": "Patients review their appointments and cancel up to 2 hours before the start time.",
+      "stories": [
+        {
+          "id": "US-15", "title": "View my appointments", "role": "patient",
+          "want": "to see all my appointments with their status", "benefit": "I can keep track of my visits",
+          "priority": "Must", "points": 2,
+          "criteria": [
+            { "id": "AC-15.1", "given": "I have appointments", "when": "I open My appointments", "then": "I see a table with reference, provider, specialty, date, time and status (Booked, Cancelled or Completed)" },
+            { "id": "AC-15.2", "given": "I have no appointments", "when": "I open My appointments", "then": "I see 'You have no appointments yet'" },
+            { "id": "AC-15.3", "given": "a booked appointment's start time has passed", "when": "I open My appointments", "then": "its status shows Completed and it can no longer be cancelled" }
+          ]
+        },
+        {
+          "id": "US-16", "title": "Cancel an appointment in time", "role": "patient",
+          "want": "to cancel an appointment at least 2 hours before it starts", "benefit": "the slot is freed for someone else",
+          "priority": "Must", "points": 3,
+          "criteria": [
+            { "id": "AC-16.1", "given": "my appointment starts 2 hours or more from now", "when": "I press Cancel", "then": "I see 'Appointment <ref> cancelled.' and its status becomes Cancelled" },
+            { "id": "AC-16.2", "given": "I cancelled an appointment", "when": "any patient views that provider's slots for the date", "then": "the freed slot is listed as open again" }
+          ]
+        },
+        {
+          "id": "US-17", "title": "Block late cancellation", "role": "clinic",
+          "want": "cancellations within 2 hours of the start time to be refused", "benefit": "providers are not left with last-minute gaps",
+          "priority": "Must", "points": 2,
+          "criteria": [
+            { "id": "AC-17.1", "given": "my appointment starts in less than 2 hours", "when": "I press Cancel", "then": "I see 'Appointments can only be cancelled at least 2 hours before the start time' and the status stays Booked" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EP-07", "theme": "TH-04", "name": "Provider Schedule",
+      "description": "Providers see who is booked with them and publish extra availability.",
+      "stories": [
+        {
+          "id": "US-18", "title": "View my schedule", "role": "provider",
+          "want": "to see the appointments patients booked with me", "benefit": "I can plan my day",
+          "priority": "Must", "points": 2,
+          "criteria": [
+            { "id": "AC-18.1", "given": "patients have booked with me", "when": "I open My schedule", "then": "I see each appointment's reference, patient, date, time, status and reason, and only my own appointments" }
+          ]
+        },
+        {
+          "id": "US-19", "title": "Add availability", "role": "provider",
+          "want": "to add an extra open slot", "benefit": "patients can book me outside the default hours",
+          "priority": "Should", "points": 2,
+          "criteria": [
+            { "id": "AC-19.1", "given": "I am on My schedule", "when": "I add a future date and time that has no slot", "then": "I see 'Slot added for <date> at <time>.' and patients can see that slot" },
+            { "id": "AC-19.2", "given": "a slot already exists at that date and time", "when": "I add it again", "then": "I see 'A slot already exists at this date and time'" },
+            { "id": "AC-19.3", "given": "I am on My schedule", "when": "I add a slot in the past", "then": "I see 'Cannot add a slot in the past'" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EP-08", "theme": "TH-04", "name": "Admin Dashboard",
+      "description": "Admins oversee every appointment in the system.",
+      "stories": [
+        {
+          "id": "US-20", "title": "Monitor all appointments", "role": "admin",
+          "want": "a dashboard listing every appointment with summary counts and a status filter", "benefit": "I can monitor clinic activity",
+          "priority": "Must", "points": 3,
+          "criteria": [
+            { "id": "AC-20.1", "given": "patients have booked with several providers", "when": "I open the Admin dashboard", "then": "I see every appointment (reference, patient, provider, specialty, date, time, status) and Total/Booked/Cancelled/Completed counts" },
+            { "id": "AC-20.2", "given": "appointments have different statuses", "when": "I filter by a status and press Apply filter", "then": "only appointments with that status are listed" }
+          ]
+        }
+      ]
+    }
+  ]
+}

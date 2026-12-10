@@ -1,0 +1,55 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  OAS.E2E -> /work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll
+Test run for /work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll (.NETCoreApp,Version=v8.0)
+VSTest version 17.11.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.6.0.0: Test execution started
+Running all tests in /work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll
+   NUnit3TestExecutor discovered 36 of 36 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Passed TC39_AdminSeesAllAppointmentsAndCounts [1 s]
+  Passed TC40_AdminFiltersByStatus [785 ms]
+  Passed TC01_PatientSignsInWithValidCredentials [613 ms]
+  Passed TC02_SignInRejectedWithWrongPassword [715 ms]
+  Passed TC03_SignInWithEmptyFieldsShowsValidation [418 ms]
+  Passed TC04_SignOutEndsSession [1 s]
+  Passed TC06_NewPatientRegistersAndSignsIn [1 s]
+  Passed TC07_RegistrationWithExistingEmailRejected [608 ms]
+  Passed TC08_PasswordShorterThan8CharsRejected [818 ms]
+  Passed TC21_PatientBooksOpenSlotAndSeesConfirmation [1 s]
+  Passed TC22_ConcurrentBookingOfSameSlotRejected [1 s]
+  Passed TC23_DirectConfirmOfBookedSlotRejected [1 s]
+  Passed TC24_PatientCannotDoubleBookSameTime [1 s]
+  Passed TC25_ReasonOf200CharsAccepted [890 ms]
+  Passed TC26_ReasonOf201CharsRejected [793 ms]
+  Passed TC28_MyAppointmentsShowsDetailsAndStatuses [870 ms]
+  Passed TC29_NoAppointmentsShowsEmptyState [540 ms]
+  Passed TC31_CancelMoreThanTwoHoursAhead [570 ms]
+  Passed TC32_CancelJustOverTwoHourCutoffAllowed [602 ms]
+  Passed TC33_CancelledSlotBecomesAvailableAgain [983 ms]
+  Passed TC34_CancelNinetyMinutesBeforeBlocked [580 ms]
+  Passed TC35_CancelJustUnderTwoHourCutoffBlocked [624 ms]
+  Passed TC36_ProviderSeesOwnBookingsOnly [639 ms]
+  Passed TC37_ProviderAddsSlotVisibleToPatients [1 s]
+  Passed TC38_DuplicateSlotRejected [565 ms]
+  Passed TC14_SearchBySpecialtyReturnsOnlyMatchingProviders [573 ms]
+  Passed TC15_SearchOnLastDayOfBookingWindow [542 ms]
+  Passed TC16_SearchBeyondWindowShowsNoResults [752 ms]
+  Passed TC17_SearchForPastDateRejected [444 ms]
+  Passed TC09_ProviderLandsOnMySchedule [438 ms]
+  Passed TC10_AdminLandsOnAdminDashboard [702 ms]
+  Passed TC11_AnonymousUserRedirectedAndReturned [593 ms]
+  Passed TC12_PatientCannotOpenAdminDashboard [505 ms]
+  Passed TC13_PatientCannotOpenProviderSchedule [590 ms]
+  Passed TC18_OpenSlotsListedInTimeOrder [935 ms]
+NUnit Adapter 4.6.0.0: Test execution complete
+  Passed TC19_BookedSlotHiddenFromOtherPatients [688 ms]
+Results File: /work/reports/run-1-baseline/results.trx
+Html test results file : /work/reports/run-1-baseline/report.html
+
+Test Run Successful.
+Total tests: 36
+     Passed: 36
+ Total time: 30.9732 Seconds
