@@ -40,4 +40,4 @@ Artifacts
 ## Notes on the runs (honest account)
 
 - During the first fault-injected run a third test, TC-04 (sign-out), also failed. That was **not** caused by the fault: the page object waited for the post-logout redirect with `WaitForURLAsync`, which can miss a navigation that starts between the click and the wait (a race in the test code). All URL waits were replaced with polling `Expect(Page).ToHaveURLAsync(...)` and **both runs were repeated** from scratch; the reports in `reports/` are from those repeat runs.
-- Agent-drafted defects were reviewed and corrected before entering the log (see "Review notes" in `04-Defect-Log.*`).
+- Agent-drafted defects were reviewed and corrected by the AI assistant (not a human tester) before entering the log (see "Review notes" in `04-Defect-Log.*`).

@@ -15,6 +15,7 @@ docker compose --profile tools build workbench   # .NET 8 + Playwright + Node + 
 
 scripts/run-tests.sh run-1-baseline         # Playwright suite -> reports/run-1-baseline/
 scripts/run-both.sh                         # baseline + fault-injected run (Phase 7) end to end
+scripts/install-mcp-deps.sh                 # one-time: npm install for the MCP agents (node_modules is not committed)
 scripts/mcp.sh selftest                     # MCP agents self-test
 scripts/mcp.sh orchestrate all              # agent 1 -> agent 2 chain
 scripts/mcp.sh orchestrate analyze reports/run-2-fault-injected/results.trx   # agent 3
@@ -46,9 +47,17 @@ Automated vs manual and pass rates: [`docs/05-Automation-Coverage-and-Run-Summar
 | `automation-server.js` | `scaffold_test` | a test case + existing page objects (parsed from `tests/OAS.E2E/Pages`) -> draft NUnit test method |
 | `defect-analysis-server.js` | `analyze_failure` | failed-test output (message, stack trace, screenshot path) -> draft defect in the Phase 8 schema |
 
-`src/orchestrate.js` is an MCP *client* that launches the three servers over stdio and chains them: stories -> **agent 1** -> test cases -> **agent 2** -> scaffolds; failed TRX results -> **agent 3** -> defect drafts (`reports/agents/`).
+`src/orchestrate.js` is an MCP *client* that launches the three servers over stdio. Two chains are wired:
+- stories -> **agent 1** -> test cases -> **agent 2** -> NUnit scaffold drafts (`reports/agents/02-scaffolds/`, *not compiled or run*);
+- failed results from the real Playwright run (TRX) -> **agent 3** -> defect drafts (`reports/agents/03-defect-drafts.json`).
 
-**Important:** the agents are deterministic and rule-based (keyword/heuristic logic, no LLM API call), so they run offline and reproducibly. Their output is a *draft*. The curated test cases in `docs/data/test-cases.json` and the final defect log were reviewed and corrected by a human (the agent produced 57 draft cases vs the 40 curated; its 2 defect drafts became 1 merged defect plus 1 reviewer-found issue). To use them from an MCP client, point it at e.g. `node mcp-agents/src/test-design-server.js` (stdio).
+Agent 3 consumes the TRX of the real suite, not the scaffolds from agent 2.
+
+**Provenance - please read.**
+- The agents are deterministic and rule-based (keyword/heuristic logic, **no LLM API call**), so they run offline and reproducibly. Their output is a *draft*.
+- The 40 test cases in `docs/data/test-cases.json` were written by the AI assistant (Claude) in Phase 3, *before* the agents existed. The agent's 57 draft cases (`reports/agents/01-generated-test-cases.json`) are a separate, later rule-based output kept for comparison; they were not used to produce the 40.
+- The defect review (merging the agent's 2 drafts into DEF-001, rewriting Actual from the screenshots, adding DEF-002) was done by the AI assistant, not by a human tester. If your course requires human review, do your own pass over `docs/04-Defect-Log.*` and the test cases.
+- To use the agents from an MCP client, point it at e.g. `node mcp-agents/src/test-design-server.js` (stdio).
 
 ## Fault injection (Phase 7)
 

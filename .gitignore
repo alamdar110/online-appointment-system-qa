@@ -6,3 +6,4 @@ obj/
 .idea/
 tests/**/TestResults/
 reports/_tmp/
+reports/**/_*/
