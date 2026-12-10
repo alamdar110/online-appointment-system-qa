@@ -72,9 +72,10 @@ const unxml = (s = '') => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(
 export function parseTrxFailures(trxPath) {
   const xml = fs.readFileSync(trxPath, 'utf8');
   const failures = [];
-  for (const m of xml.matchAll(/<UnitTestResult\b([^>]*)>([\s\S]*?)<\/UnitTestResult>/g)) {
+  // Passed results are self-closing (<UnitTestResult ... />); failed ones carry <Output>/<ErrorInfo> children.
+  for (const m of xml.matchAll(/<UnitTestResult\b([^>]*?)(?:\/>|>([\s\S]*?)<\/UnitTestResult>)/g)) {
     const attrs = m[1];
-    if (!/outcome="Failed"/.test(attrs)) continue;
+    if (!/outcome="Failed"/.test(attrs) || m[2] === undefined) continue;
     const tag = (t) => unxml(new RegExp(`<${t}>([\\s\\S]*?)</${t}>`).exec(m[2])?.[1] ?? '');
     const stdout = tag('StdOut');
     failures.push({
@@ -106,11 +107,11 @@ async function main() {
   const [cmd = 'all', arg] = process.argv.slice(2);
   if (cmd === 'design') await runDesign();
   else if (cmd === 'scaffold') await runScaffold();
-  else if (cmd === 'analyze') await runAnalyze(path.resolve(arg ?? ''));
+  else if (cmd === 'analyze') await runAnalyze(path.resolve(ROOT, arg ?? ''));
   else if (cmd === 'all') {
     const design = await runDesign();
     await runScaffold(design);
-    if (arg) await runAnalyze(path.resolve(arg));
+    if (arg) await runAnalyze(path.resolve(ROOT, arg));
   } else { console.error('usage: orchestrate.js design | scaffold | analyze <trx> | all [trx]'); process.exit(2); }
 }
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) await main();

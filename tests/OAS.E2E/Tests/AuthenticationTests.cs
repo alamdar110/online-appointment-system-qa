@@ -50,7 +50,7 @@ public class AuthenticationTests : BaseTest
         await Expect(basePage.MainHeading).ToHaveTextAsync("Sign in");
 
         await new MyAppointmentsPage(Page).GotoAsync();
-        await Page.WaitForURLAsync("**/login?next=*");
+        await Expect(Page).ToHaveURLAsync(new System.Text.RegularExpressions.Regex(@"/login\?next="));
         await Expect(basePage.MainHeading).ToHaveTextAsync("Sign in");
     }
 

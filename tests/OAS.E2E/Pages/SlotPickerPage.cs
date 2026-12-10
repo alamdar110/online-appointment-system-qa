@@ -17,7 +17,7 @@ public class SlotPickerPage : BasePage
     public async Task<BookingConfirmationPage> PickSlotAsync(string time)
     {
         await SlotButton(time).ClickAsync();
-        await Page.WaitForURLAsync("**/confirm?**");
+        await Assertions.Expect(Page).ToHaveURLAsync(new System.Text.RegularExpressions.Regex(@"/confirm\?"));
         return new BookingConfirmationPage(Page);
     }
 

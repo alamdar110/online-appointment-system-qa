@@ -27,7 +27,7 @@ public class SearchPage : BasePage
     public async Task<SlotPickerPage> OpenSlotsAsync(string providerName)
     {
         await ViewSlotsLink(providerName).ClickAsync();
-        await Page.WaitForURLAsync("**/slots?**");
+        await Assertions.Expect(Page).ToHaveURLAsync(new System.Text.RegularExpressions.Regex(@"/slots\?"));
         return new SlotPickerPage(Page);
     }
 }

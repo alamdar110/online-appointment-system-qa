@@ -34,7 +34,7 @@ public class RoleAccessTests : BaseTest
     public async Task TC11_AnonymousUserRedirectedAndReturned()
     {
         await new MyAppointmentsPage(Page).GotoAsync();
-        await Page.WaitForURLAsync(new Regex(@"/login\?next=%2Fmy-appointments"));
+        await Expect(Page).ToHaveURLAsync(new Regex(@"/login\?next=%2Fmy-appointments"));
 
         var login = new LoginPage(Page);
         await login.SignInAsync(Accounts.Patient1.Email, Accounts.Patient1.Password);

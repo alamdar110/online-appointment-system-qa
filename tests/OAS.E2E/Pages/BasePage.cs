@@ -28,6 +28,7 @@ public class BasePage
     public async Task LogOutAsync()
     {
         await LogOutButton.ClickAsync();
-        await Page.WaitForURLAsync("**/login");
+        // Polling assertion (not WaitForURL): the redirect happens asynchronously after the logout request.
+        await Assertions.Expect(Page).ToHaveURLAsync(new System.Text.RegularExpressions.Regex("/login$"));
     }
 }
