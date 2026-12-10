@@ -46,7 +46,7 @@
       "press Log out"
     ],
     "notes": [
-      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "1 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -62,7 +62,7 @@
       "open a protected page such as My appointments"
     ],
     "notes": [
-      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "1 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -78,7 +78,7 @@
       "submit a name, a new email and a password of at least 8 characters"
     ],
     "notes": [
-      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "1 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -95,7 +95,7 @@
       "Submit / perform the action"
     ],
     "notes": [
-      "2 step(s) could not be mapped to a page-object member and need manual completion.",
+      "2 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -112,7 +112,7 @@
       "Submit / perform the action"
     ],
     "notes": [
-      "2 step(s) could not be mapped to a page-object member and need manual completion.",
+      "2 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -127,7 +127,7 @@
       "try to register with that email"
     ],
     "notes": [
-      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "1 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -143,7 +143,7 @@
       "submit a password shorter than 8 characters"
     ],
     "notes": [
-      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "1 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -160,7 +160,7 @@
       "Submit / perform the action"
     ],
     "notes": [
-      "2 step(s) could not be mapped to a page-object member and need manual completion.",
+      "2 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -177,7 +177,7 @@
       "Submit / perform the action"
     ],
     "notes": [
-      "2 step(s) could not be mapped to a page-object member and need manual completion.",
+      "2 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -193,7 +193,7 @@
       "sign in"
     ],
     "notes": [
-      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "1 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -209,7 +209,7 @@
       "sign in"
     ],
     "notes": [
-      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "1 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -225,7 +225,7 @@
       "sign in"
     ],
     "notes": [
-      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "1 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -240,7 +240,7 @@
       "open any protected page"
     ],
     "notes": [
-      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "1 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -255,7 +255,7 @@
       "open the Admin dashboard"
     ],
     "notes": [
-      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "1 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -270,7 +270,7 @@
       "open the Provider schedule page"
     ],
     "notes": [
-      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "1 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -286,7 +286,7 @@
       "choose a specialty"
     ],
     "notes": [
-      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "1 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -302,7 +302,7 @@
       "keep 'All specialties'"
     ],
     "notes": [
-      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "1 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -318,7 +318,7 @@
       "search for a date within that window"
     ],
     "notes": [
-      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "1 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -335,7 +335,7 @@
       "Submit / perform the action"
     ],
     "notes": [
-      "2 step(s) could not be mapped to a page-object member and need manual completion.",
+      "2 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -352,7 +352,7 @@
       "Submit / perform the action"
     ],
     "notes": [
-      "2 step(s) could not be mapped to a page-object member and need manual completion.",
+      "2 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -367,7 +367,7 @@
       "look at the date field"
     ],
     "notes": [
-      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "1 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -383,7 +383,7 @@
       "search"
     ],
     "notes": [
-      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "1 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -398,7 +398,7 @@
       "the search runs"
     ],
     "notes": [
-      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "1 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -414,7 +414,7 @@
       "the Available slots page loads"
     ],
     "notes": [
-      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "1 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -440,6 +440,21 @@
     ],
     "unmappedSteps": [],
     "notes": [
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-030",
+    "methodName": "TC030_HideUnavailableSlotsThePageLoads",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "SlotPickerPage"
+    ],
+    "unmappedSteps": [
+      "the page loads"
+    ],
+    "notes": [
+      "1 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -482,7 +497,7 @@
       "the second patient confirms after the first has booked it"
     ],
     "notes": [
-      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "1 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -498,7 +513,7 @@
       "a patient opens its confirmation page directly"
     ],
     "notes": [
-      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "1 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -513,7 +528,7 @@
       "try to book another provider at the same date and time"
     ],
     "notes": [
-      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "1 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -541,7 +556,7 @@
       "Submit / perform the action"
     ],
     "notes": [
-      "2 step(s) could not be mapped to a page-object member and need manual completion.",
+      "2 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -557,7 +572,7 @@
       "Submit / perform the action"
     ],
     "notes": [
-      "2 step(s) could not be mapped to a page-object member and need manual completion.",
+      "2 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -585,7 +600,7 @@
       "Submit / perform the action"
     ],
     "notes": [
-      "2 step(s) could not be mapped to a page-object member and need manual completion.",
+      "2 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -601,7 +616,7 @@
       "Submit / perform the action"
     ],
     "notes": [
-      "2 step(s) could not be mapped to a page-object member and need manual completion.",
+      "2 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -630,7 +645,20 @@
       "open My appointments"
     ],
     "notes": [
-      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "1 step(s) could not be mapped to a page-object member and need completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-044",
+    "methodName": "TC044_ViewMyAppointmentsOpenMyAppointments",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "BookingConfirmationPage",
+      "MyAppointmentsPage"
+    ],
+    "unmappedSteps": [],
+    "notes": [
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -658,7 +686,7 @@
       "Submit / perform the action"
     ],
     "notes": [
-      "2 step(s) could not be mapped to a page-object member and need manual completion.",
+      "2 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -674,7 +702,7 @@
       "Submit / perform the action"
     ],
     "notes": [
-      "2 step(s) could not be mapped to a page-object member and need manual completion.",
+      "2 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -690,7 +718,7 @@
       "any patient views that provider's slots for the date"
     ],
     "notes": [
-      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "1 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -720,7 +748,7 @@
       "Submit / perform the action"
     ],
     "notes": [
-      "2 step(s) could not be mapped to a page-object member and need manual completion.",
+      "2 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -737,7 +765,7 @@
       "Submit / perform the action"
     ],
     "notes": [
-      "2 step(s) could not be mapped to a page-object member and need manual completion.",
+      "2 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -766,7 +794,7 @@
       "add a future date and time that has no slot"
     ],
     "notes": [
-      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "1 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -782,7 +810,7 @@
       "add it again"
     ],
     "notes": [
-      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "1 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -798,7 +826,7 @@
       "add a slot in the past"
     ],
     "notes": [
-      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "1 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -816,7 +844,7 @@
       "open the Admin dashboard"
     ],
     "notes": [
-      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "1 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   },
@@ -831,7 +859,7 @@
       "filter by a status"
     ],
     "notes": [
-      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "1 step(s) could not be mapped to a page-object member and need completion.",
       "Draft only: verify locators, add arranged data and run the test before committing."
     ]
   }

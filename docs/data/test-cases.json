@@ -1,52 +1,705 @@
 {
   "notes": "D = today's date on the server (UTC). D+1 = tomorrow, etc. All seeded accounts use the passwords documented in app/src/store.js. Every automated test starts from a freshly reset data set (POST /api/test/reset).",
   "testCases": [
-    { "id": "TC-01", "storyId": "US-01", "epicId": "EP-01", "scenario": "Patient signs in with valid credentials", "preconditions": "Patient account exists; user is signed out", "steps": ["Open /login", "Enter email and password", "Press Sign in"], "testData": "patient1@demo.test / Passw0rd!", "expected": "User lands on 'Find a provider'; header shows 'Signed in as Ali Khan (Patient)'", "type": "Positive", "priority": "High", "execution": "Automated", "automatedTest": "AuthenticationTests.TC01_PatientSignsInWithValidCredentials" },
-    { "id": "TC-02", "storyId": "US-01", "epicId": "EP-01", "scenario": "Sign in is rejected with a wrong password", "preconditions": "Patient account exists", "steps": ["Open /login", "Enter a valid email and a wrong password", "Press Sign in"], "testData": "patient1@demo.test / WrongPass1", "expected": "Error 'Invalid email or password' is shown; user stays on Sign in", "type": "Negative", "priority": "High", "execution": "Automated", "automatedTest": "AuthenticationTests.TC02_SignInRejectedWithWrongPassword" },
-    { "id": "TC-03", "storyId": "US-01", "epicId": "EP-01", "scenario": "Sign in with empty email and password", "preconditions": "User is signed out", "steps": ["Open /login", "Leave both fields empty", "Press Sign in"], "testData": "email = '', password = ''", "expected": "Error 'Email and password are required' is shown", "type": "Edge", "priority": "Medium", "execution": "Automated", "automatedTest": "AuthenticationTests.TC03_SignInWithEmptyFieldsShowsValidation" },
-    { "id": "TC-04", "storyId": "US-02", "epicId": "EP-01", "scenario": "Sign out ends the session", "preconditions": "Patient is signed in", "steps": ["Press Log out", "Open /my-appointments"], "testData": "patient1@demo.test", "expected": "After Log out the Sign in page is shown; opening /my-appointments redirects back to Sign in", "type": "Positive", "priority": "Medium", "execution": "Automated", "automatedTest": "AuthenticationTests.TC04_SignOutEndsSession" },
-    { "id": "TC-05", "storyId": "US-02", "epicId": "EP-01", "scenario": "Session cookie is HttpOnly and cleared on sign out", "preconditions": "Browser developer tools available", "steps": ["Sign in", "Inspect cookies in DevTools > Application", "Run document.cookie in the console", "Log out and inspect cookies again"], "testData": "patient1@demo.test", "expected": "oas_session cookie is HttpOnly and SameSite=Lax, not visible to document.cookie, and is removed after Log out", "type": "Negative", "priority": "Medium", "execution": "Manual", "automatedTest": "" },
-    { "id": "TC-06", "storyId": "US-03", "epicId": "EP-01", "scenario": "New patient registers and signs in", "preconditions": "Email is not registered", "steps": ["Open /register", "Enter full name, new email and valid password", "Press Create account", "Sign in with the new account"], "testData": "Name 'Test Patient', email new.patient+<timestamp>@demo.test, password 'Secret123'", "expected": "Message 'Account created. You can now sign in.'; sign-in succeeds and lands on Find a provider", "type": "Positive", "priority": "Medium", "execution": "Automated", "automatedTest": "AuthenticationTests.TC06_NewPatientRegistersAndSignsIn" },
-    { "id": "TC-07", "storyId": "US-03", "epicId": "EP-01", "scenario": "Registration with an existing email is rejected", "preconditions": "patient1@demo.test already exists", "steps": ["Open /register", "Enter details using the existing email", "Press Create account"], "testData": "patient1@demo.test / Secret123", "expected": "Error 'An account with this email already exists'", "type": "Negative", "priority": "Medium", "execution": "Automated", "automatedTest": "AuthenticationTests.TC07_RegistrationWithExistingEmailRejected" },
-    { "id": "TC-08", "storyId": "US-03", "epicId": "EP-01", "scenario": "Password of 7 characters is rejected (boundary)", "preconditions": "Email is not registered", "steps": ["Open /register", "Enter a 7-character password", "Press Create account"], "testData": "password 'Abc1234' (7 chars)", "expected": "Error 'Password must be at least 8 characters'; account not created", "type": "Edge", "priority": "Low", "execution": "Automated", "automatedTest": "AuthenticationTests.TC08_PasswordShorterThan8CharsRejected" },
-
-    { "id": "TC-09", "storyId": "US-04", "epicId": "EP-02", "scenario": "Provider lands on My schedule after sign in", "preconditions": "Provider account exists", "steps": ["Open /login", "Sign in as provider"], "testData": "dr.smith@demo.test / Passw0rd!", "expected": "'My schedule' page is shown with nav link 'My schedule' only", "type": "Positive", "priority": "High", "execution": "Automated", "automatedTest": "RoleAccessTests.TC09_ProviderLandsOnMySchedule" },
-    { "id": "TC-10", "storyId": "US-04", "epicId": "EP-02", "scenario": "Admin lands on Admin dashboard after sign in", "preconditions": "Admin account exists", "steps": ["Open /login", "Sign in as admin"], "testData": "admin@demo.test / Admin#2026", "expected": "'Admin dashboard' page is shown", "type": "Positive", "priority": "High", "execution": "Automated", "automatedTest": "RoleAccessTests.TC10_AdminLandsOnAdminDashboard" },
-    { "id": "TC-11", "storyId": "US-05", "epicId": "EP-02", "scenario": "Anonymous user is sent to Sign in and returned to the requested page", "preconditions": "User is signed out", "steps": ["Open /my-appointments directly", "Sign in as patient on the Sign in page"], "testData": "patient1@demo.test", "expected": "Redirected to /login?next=/my-appointments; after sign in the 'My appointments' page is shown", "type": "Negative", "priority": "High", "execution": "Automated", "automatedTest": "RoleAccessTests.TC11_AnonymousUserRedirectedAndReturned" },
-    { "id": "TC-12", "storyId": "US-05", "epicId": "EP-02", "scenario": "Patient cannot open the Admin dashboard", "preconditions": "Patient is signed in; at least one appointment exists", "steps": ["Open /admin"], "testData": "patient1@demo.test", "expected": "'Access denied' alert shown; no 'All appointments' table rendered", "type": "Negative", "priority": "Critical", "execution": "Automated", "automatedTest": "RoleAccessTests.TC12_PatientCannotOpenAdminDashboard" },
-    { "id": "TC-13", "storyId": "US-05", "epicId": "EP-02", "scenario": "Patient cannot open the Provider schedule", "preconditions": "Patient is signed in", "steps": ["Open /provider"], "testData": "patient1@demo.test", "expected": "'Access denied' alert shown; no 'Schedule' table rendered", "type": "Negative", "priority": "High", "execution": "Automated", "automatedTest": "RoleAccessTests.TC13_PatientCannotOpenProviderSchedule" },
-
-    { "id": "TC-14", "storyId": "US-06", "epicId": "EP-03", "scenario": "Search by specialty returns only matching providers", "preconditions": "Patient is signed in", "steps": ["Open Find a provider", "Choose specialty Cardiology", "Set date D+1", "Press Search"], "testData": "Specialty = Cardiology, Date = D+1", "expected": "Exactly 2 results: Dr. John Smith and Dr. Raj Patel, each with '8 open slots'", "type": "Positive", "priority": "High", "execution": "Automated", "automatedTest": "ProviderSearchTests.TC14_SearchBySpecialtyReturnsOnlyMatchingProviders" },
-    { "id": "TC-15", "storyId": "US-07", "epicId": "EP-03", "scenario": "Search on the last day of the 7-day booking window", "preconditions": "Patient is signed in", "steps": ["Choose specialty Dermatology", "Set date D+7", "Press Search"], "testData": "Specialty = Dermatology, Date = D+7", "expected": "Dr. Emily Lee listed with '8 open slots'", "type": "Edge", "priority": "Medium", "execution": "Automated", "automatedTest": "ProviderSearchTests.TC15_SearchOnLastDayOfBookingWindow" },
-    { "id": "TC-16", "storyId": "US-08", "epicId": "EP-03", "scenario": "Search beyond the booking window shows no results", "preconditions": "Patient is signed in", "steps": ["Keep All specialties", "Set date D+8", "Press Search"], "testData": "Date = D+8", "expected": "Message 'No providers found for your search'", "type": "Edge", "priority": "Medium", "execution": "Automated", "automatedTest": "ProviderSearchTests.TC16_SearchBeyondWindowShowsNoResults" },
-    { "id": "TC-17", "storyId": "US-08", "epicId": "EP-03", "scenario": "Search for a past date is rejected", "preconditions": "Patient is signed in", "steps": ["Open /search?date=<D-1>&specialty=Cardiology"], "testData": "Date = D-1", "expected": "Error 'Date cannot be in the past'; no results listed", "type": "Negative", "priority": "Medium", "execution": "Automated", "automatedTest": "ProviderSearchTests.TC17_SearchForPastDateRejected" },
-
-    { "id": "TC-18", "storyId": "US-09", "epicId": "EP-04", "scenario": "Open slots are listed in time order", "preconditions": "Patient is signed in; no bookings exist", "steps": ["Search Cardiology on D+1", "Press 'View slots' for Dr. John Smith"], "testData": "Provider Dr. John Smith, Date D+1", "expected": "Heading 'Available slots', 'Dr. John Smith — Cardiology', 8 slot buttons 09:00 … 16:00 in ascending order", "type": "Positive", "priority": "High", "execution": "Automated", "automatedTest": "SlotViewingTests.TC18_OpenSlotsListedInTimeOrder" },
-    { "id": "TC-19", "storyId": "US-10", "epicId": "EP-04", "scenario": "A booked slot is hidden from other patients", "preconditions": "patient2 has booked Dr. John Smith D+1 10:00", "steps": ["Sign in as patient1", "View slots for Dr. John Smith on D+1"], "testData": "Booked slot p-1 D+1 10:00", "expected": "7 slots listed; 10:00 is not listed", "type": "Positive", "priority": "High", "execution": "Automated", "automatedTest": "SlotViewingTests.TC19_BookedSlotHiddenFromOtherPatients" },
-    { "id": "TC-20", "storyId": "US-10", "epicId": "EP-04", "scenario": "Today's slots that already started are hidden", "preconditions": "Execute during clinic hours (09:00-16:00 server time)", "steps": ["View slots for any provider for today (D)"], "testData": "Date = D", "expected": "Only slots whose start time is later than the current server time are listed", "type": "Edge", "priority": "Medium", "execution": "Manual", "automatedTest": "" },
-
-    { "id": "TC-21", "storyId": "US-11", "epicId": "EP-05", "scenario": "Patient books an open slot and sees the confirmation", "preconditions": "Patient is signed in; slot is open", "steps": ["Search Cardiology on D+1", "View slots for Dr. John Smith", "Select 11:00", "Enter reason", "Press Confirm booking", "Open My appointments"], "testData": "Dr. John Smith, D+1 11:00, reason 'Chest pain follow-up'", "expected": "'Booking confirmed' with reference APT-nnnn, status Booked; My appointments lists the reference with status Booked", "type": "Positive", "priority": "Critical", "execution": "Automated", "automatedTest": "BookingTests.TC21_PatientBooksOpenSlotAndSeesConfirmation" },
-    { "id": "TC-22", "storyId": "US-12", "epicId": "EP-05", "scenario": "Second patient confirming a slot just taken is rejected (slot conflict)", "preconditions": "patient1 has the confirmation page open for Dr. John Smith D+1 09:00", "steps": ["patient1 opens confirmation page for the slot", "patient2 books the same slot (API)", "patient1 presses Confirm booking"], "testData": "Slot p-1 D+1 09:00", "expected": "patient1 sees 'This slot is no longer available. Please choose another time.'; only one appointment exists for the slot", "type": "Negative", "priority": "Critical", "execution": "Automated", "automatedTest": "BookingTests.TC22_ConcurrentBookingOfSameSlotRejected" },
-    { "id": "TC-23", "storyId": "US-12", "epicId": "EP-05", "scenario": "Opening the confirmation page of a booked slot warns and rejects", "preconditions": "patient2 has booked Dr. John Smith D+1 09:00", "steps": ["patient1 opens /confirm?slotId=<booked slot>", "Press Confirm booking"], "testData": "Slot p-1 D+1 09:00", "expected": "Warning 'This slot is no longer available' on load; pressing Confirm booking does not create a booking (error shown, no 'Booking confirmed')", "type": "Negative", "priority": "High", "execution": "Automated", "automatedTest": "BookingTests.TC23_DirectConfirmOfBookedSlotRejected" },
-    { "id": "TC-24", "storyId": "US-13", "epicId": "EP-05", "scenario": "Patient cannot book two providers at the same time", "preconditions": "patient1 has booked Dr. John Smith D+1 09:00", "steps": ["View slots for Dr. Emily Lee on D+1", "Select 09:00", "Press Confirm booking"], "testData": "Dr. Emily Lee, D+1 09:00", "expected": "Error 'You already have an appointment at this time'", "type": "Negative", "priority": "High", "execution": "Automated", "automatedTest": "BookingTests.TC24_PatientCannotDoubleBookSameTime" },
-    { "id": "TC-25", "storyId": "US-14", "epicId": "EP-05", "scenario": "Reason of exactly 200 characters is accepted (boundary)", "preconditions": "Patient is signed in", "steps": ["Open confirmation page for an open slot", "Enter a 200-character reason", "Press Confirm booking"], "testData": "Reason = 'R' x 200", "expected": "'Booking confirmed' shown", "type": "Edge", "priority": "Low", "execution": "Automated", "automatedTest": "BookingTests.TC25_ReasonOf200CharsAccepted" },
-    { "id": "TC-26", "storyId": "US-14", "epicId": "EP-05", "scenario": "Reason of 201 characters is rejected (boundary)", "preconditions": "Patient is signed in", "steps": ["Open confirmation page for an open slot", "Enter a 201-character reason", "Press Confirm booking"], "testData": "Reason = 'R' x 201", "expected": "Error 'Reason must be 200 characters or fewer'; no booking created", "type": "Edge", "priority": "Medium", "execution": "Automated", "automatedTest": "BookingTests.TC26_ReasonOf201CharsRejected" },
-    { "id": "TC-27", "storyId": "US-11", "epicId": "EP-05", "scenario": "Booking flow is completable by keyboard and screen reader", "preconditions": "NVDA or VoiceOver running", "steps": ["Complete search > slots > confirm using only Tab/Enter", "Listen to the announcement after Confirm booking"], "testData": "Any open slot", "expected": "Every control reachable by keyboard with visible focus; confirmation/status messages are announced", "type": "Positive", "priority": "Medium", "execution": "Manual", "automatedTest": "" },
-
-    { "id": "TC-28", "storyId": "US-15", "epicId": "EP-06", "scenario": "My appointments shows details and statuses", "preconditions": "patient1 has one Booked and one Cancelled appointment", "steps": ["Open My appointments"], "testData": "Bookings p-1 D+1 09:00 (Booked), p-2 D+2 10:00 (Cancelled)", "expected": "Table 'My appointments' with columns Reference, Provider, Specialty, Date, Time, Status, Actions; rows show Booked and Cancelled; Cancel only offered for Booked", "type": "Positive", "priority": "High", "execution": "Automated", "automatedTest": "CancellationTests.TC28_MyAppointmentsShowsDetailsAndStatuses" },
-    { "id": "TC-29", "storyId": "US-15", "epicId": "EP-06", "scenario": "Patient with no appointments sees an empty-state message", "preconditions": "patient2 has no appointments", "steps": ["Sign in as patient2", "Open My appointments"], "testData": "patient2@demo.test", "expected": "Message 'You have no appointments yet'", "type": "Edge", "priority": "Low", "execution": "Automated", "automatedTest": "CancellationTests.TC29_NoAppointmentsShowsEmptyState" },
-    { "id": "TC-30", "storyId": "US-15", "epicId": "EP-06", "scenario": "Past appointment shows as Completed", "preconditions": "An appointment was booked for a time that has now passed", "steps": ["Wait until after the appointment start time", "Open My appointments"], "testData": "Appointment created 5 minutes ahead via test-support API", "expected": "Status shows Completed and no Cancel button is offered", "type": "Edge", "priority": "Medium", "execution": "Manual", "automatedTest": "" },
-    { "id": "TC-31", "storyId": "US-16", "epicId": "EP-06", "scenario": "Patient cancels an appointment more than 2 hours ahead", "preconditions": "patient1 has a Booked appointment on D+1", "steps": ["Open My appointments", "Press Cancel for the appointment"], "testData": "Booking p-1 D+1 09:00", "expected": "Message 'Appointment APT-nnnn cancelled.'; status becomes Cancelled", "type": "Positive", "priority": "Critical", "execution": "Automated", "automatedTest": "CancellationTests.TC31_CancelMoreThanTwoHoursAhead" },
-    { "id": "TC-32", "storyId": "US-16", "epicId": "EP-06", "scenario": "Cancel just over the 2-hour cutoff is allowed (boundary)", "preconditions": "patient1 has an appointment starting in 121 minutes", "steps": ["Open My appointments", "Press Cancel"], "testData": "minutesFromNow = 121", "expected": "Appointment is cancelled; status Cancelled", "type": "Edge", "priority": "High", "execution": "Automated", "automatedTest": "CancellationTests.TC32_CancelJustOverTwoHourCutoffAllowed" },
-    { "id": "TC-33", "storyId": "US-16", "epicId": "EP-06", "scenario": "Cancelled slot becomes available again", "preconditions": "patient1 booked Dr. John Smith D+1 09:00", "steps": ["Cancel the appointment", "View slots for Dr. John Smith on D+1"], "testData": "Slot p-1 D+1 09:00", "expected": "09:00 is listed again; 8 slots shown", "type": "Positive", "priority": "Medium", "execution": "Automated", "automatedTest": "CancellationTests.TC33_CancelledSlotBecomesAvailableAgain" },
-    { "id": "TC-34", "storyId": "US-17", "epicId": "EP-06", "scenario": "Cancel 90 minutes before start is blocked", "preconditions": "patient1 has an appointment starting in 90 minutes", "steps": ["Open My appointments", "Press Cancel"], "testData": "minutesFromNow = 90", "expected": "Error 'Appointments can only be cancelled at least 2 hours before the start time'; status stays Booked", "type": "Negative", "priority": "Critical", "execution": "Automated", "automatedTest": "CancellationTests.TC34_CancelNinetyMinutesBeforeBlocked" },
-    { "id": "TC-35", "storyId": "US-17", "epicId": "EP-06", "scenario": "Cancel just under the 2-hour cutoff is blocked (boundary)", "preconditions": "patient1 has an appointment starting in 119 minutes", "steps": ["Open My appointments", "Press Cancel"], "testData": "minutesFromNow = 119", "expected": "Error 'Appointments can only be cancelled at least 2 hours before the start time'; status stays Booked", "type": "Edge", "priority": "High", "execution": "Automated", "automatedTest": "CancellationTests.TC35_CancelJustUnderTwoHourCutoffBlocked" },
-
-    { "id": "TC-36", "storyId": "US-18", "epicId": "EP-07", "scenario": "Provider sees own bookings with patient and reason only", "preconditions": "patient1 booked Dr. John Smith D+1 09:00 with a reason; patient2 booked Dr. Emily Lee D+1 10:00", "steps": ["Sign in as dr.smith", "View the Schedule table"], "testData": "Reason 'Annual check-up'", "expected": "One row: patient 'Ali Khan', D+1 09:00, Booked, 'Annual check-up'; Sara Ahmed's booking with Dr. Lee is not shown", "type": "Positive", "priority": "High", "execution": "Automated", "automatedTest": "ProviderScheduleTests.TC36_ProviderSeesOwnBookingsOnly" },
-    { "id": "TC-37", "storyId": "US-19", "epicId": "EP-07", "scenario": "Provider adds an extra slot that patients can see", "preconditions": "Provider is signed in", "steps": ["Enter Slot date D+1 and Slot time 17:00", "Press Add slot", "Sign in as patient and view Dr. John Smith's slots on D+1"], "testData": "D+1 17:00", "expected": "'Slot added for <D+1> at 17:00.'; patient sees 9 slots including 17:00", "type": "Positive", "priority": "Medium", "execution": "Automated", "automatedTest": "ProviderScheduleTests.TC37_ProviderAddsSlotVisibleToPatients" },
-    { "id": "TC-38", "storyId": "US-19", "epicId": "EP-07", "scenario": "Adding a duplicate slot is rejected", "preconditions": "Default 09:00 slot exists on D+1", "steps": ["Enter Slot date D+1 and Slot time 09:00", "Press Add slot"], "testData": "D+1 09:00", "expected": "Error 'A slot already exists at this date and time'", "type": "Negative", "priority": "Medium", "execution": "Automated", "automatedTest": "ProviderScheduleTests.TC38_DuplicateSlotRejected" },
-
-    { "id": "TC-39", "storyId": "US-20", "epicId": "EP-08", "scenario": "Admin sees all appointments and summary counts", "preconditions": "3 bookings across 2 patients and 3 providers, 1 cancelled", "steps": ["Sign in as admin", "View Admin dashboard"], "testData": "patient1: p-1 D+1 09:00, p-4 D+2 11:00 (cancelled); patient2: p-2 D+1 10:00", "expected": "Table 'All appointments' has 3 rows from both patients; Total 3, Booked 2, Cancelled 1, Completed 0", "type": "Positive", "priority": "High", "execution": "Automated", "automatedTest": "AdminDashboardTests.TC39_AdminSeesAllAppointmentsAndCounts" },
-    { "id": "TC-40", "storyId": "US-20", "epicId": "EP-08", "scenario": "Admin filters appointments by status", "preconditions": "Same data as TC-39", "steps": ["Choose Status = Cancelled", "Press Apply filter"], "testData": "Status = Cancelled", "expected": "Only 1 row shown and its status is Cancelled", "type": "Positive", "priority": "Medium", "execution": "Automated", "automatedTest": "AdminDashboardTests.TC40_AdminFiltersByStatus" }
+    {
+      "id": "TC-01",
+      "storyId": "US-01",
+      "epicId": "EP-01",
+      "scenario": "Patient signs in with valid credentials",
+      "preconditions": "Patient account exists; user is signed out",
+      "steps": [
+        "Open /login",
+        "Enter email and password",
+        "Press Sign in"
+      ],
+      "testData": "patient1@demo.test / Passw0rd!",
+      "expected": "User lands on 'Find a provider'; header shows 'Signed in as Ali Khan (Patient)'",
+      "type": "Positive",
+      "priority": "High",
+      "execution": "Automated",
+      "automatedTest": "AuthenticationTests.TC01_PatientSignsInWithValidCredentials"
+    },
+    {
+      "id": "TC-02",
+      "storyId": "US-01",
+      "epicId": "EP-01",
+      "scenario": "Sign in is rejected with a wrong password",
+      "preconditions": "Patient account exists",
+      "steps": [
+        "Open /login",
+        "Enter a valid email and a wrong password",
+        "Press Sign in"
+      ],
+      "testData": "patient1@demo.test / WrongPass1",
+      "expected": "Error 'Invalid email or password' is shown; user stays on Sign in",
+      "type": "Negative",
+      "priority": "High",
+      "execution": "Automated",
+      "automatedTest": "AuthenticationTests.TC02_SignInRejectedWithWrongPassword"
+    },
+    {
+      "id": "TC-03",
+      "storyId": "US-01",
+      "epicId": "EP-01",
+      "scenario": "Sign in with empty email and password",
+      "preconditions": "User is signed out",
+      "steps": [
+        "Open /login",
+        "Leave both fields empty",
+        "Press Sign in"
+      ],
+      "testData": "email = '', password = ''",
+      "expected": "Error 'Email and password are required' is shown",
+      "type": "Edge",
+      "priority": "Medium",
+      "execution": "Automated",
+      "automatedTest": "AuthenticationTests.TC03_SignInWithEmptyFieldsShowsValidation"
+    },
+    {
+      "id": "TC-04",
+      "storyId": "US-02",
+      "epicId": "EP-01",
+      "scenario": "Sign out ends the session",
+      "preconditions": "Patient is signed in",
+      "steps": [
+        "Press Log out",
+        "Open /my-appointments"
+      ],
+      "testData": "patient1@demo.test",
+      "expected": "After Log out the Sign in page is shown; opening /my-appointments redirects back to Sign in",
+      "type": "Positive",
+      "priority": "Medium",
+      "execution": "Automated",
+      "automatedTest": "AuthenticationTests.TC04_SignOutEndsSession"
+    },
+    {
+      "id": "TC-05",
+      "storyId": "US-02",
+      "epicId": "EP-01",
+      "scenario": "Session cookie is HttpOnly, SameSite=Lax and removed on sign out",
+      "preconditions": "Patient account exists; user is signed out",
+      "steps": [
+        "Sign in as patient",
+        "Read the oas_session cookie from the browser context",
+        "Read document.cookie in the page",
+        "Log out and read the cookies again"
+      ],
+      "testData": "patient1@demo.test",
+      "expected": "oas_session is HttpOnly with SameSite=Lax, is not visible in document.cookie, and is removed after Log out",
+      "type": "Negative",
+      "priority": "Medium",
+      "execution": "Automated",
+      "automatedTest": "AuthenticationTests.TC05_SessionCookieIsHttpOnlyAndClearedOnSignOut"
+    },
+    {
+      "id": "TC-06",
+      "storyId": "US-03",
+      "epicId": "EP-01",
+      "scenario": "New patient registers and signs in",
+      "preconditions": "Email is not registered",
+      "steps": [
+        "Open /register",
+        "Enter full name, new email and valid password",
+        "Press Create account",
+        "Sign in with the new account"
+      ],
+      "testData": "Name 'Test Patient', email new.patient+<timestamp>@demo.test, password 'Secret123'",
+      "expected": "Message 'Account created. You can now sign in.'; sign-in succeeds and lands on Find a provider",
+      "type": "Positive",
+      "priority": "Medium",
+      "execution": "Automated",
+      "automatedTest": "AuthenticationTests.TC06_NewPatientRegistersAndSignsIn"
+    },
+    {
+      "id": "TC-07",
+      "storyId": "US-03",
+      "epicId": "EP-01",
+      "scenario": "Registration with an existing email is rejected",
+      "preconditions": "patient1@demo.test already exists",
+      "steps": [
+        "Open /register",
+        "Enter details using the existing email",
+        "Press Create account"
+      ],
+      "testData": "patient1@demo.test / Secret123",
+      "expected": "Error 'An account with this email already exists'",
+      "type": "Negative",
+      "priority": "Medium",
+      "execution": "Automated",
+      "automatedTest": "AuthenticationTests.TC07_RegistrationWithExistingEmailRejected"
+    },
+    {
+      "id": "TC-08",
+      "storyId": "US-03",
+      "epicId": "EP-01",
+      "scenario": "Password of 7 characters is rejected (boundary)",
+      "preconditions": "Email is not registered",
+      "steps": [
+        "Open /register",
+        "Enter a 7-character password",
+        "Press Create account"
+      ],
+      "testData": "password 'Abc1234' (7 chars)",
+      "expected": "Error 'Password must be at least 8 characters'; account not created",
+      "type": "Edge",
+      "priority": "Low",
+      "execution": "Automated",
+      "automatedTest": "AuthenticationTests.TC08_PasswordShorterThan8CharsRejected"
+    },
+    {
+      "id": "TC-09",
+      "storyId": "US-04",
+      "epicId": "EP-02",
+      "scenario": "Provider lands on My schedule after sign in",
+      "preconditions": "Provider account exists",
+      "steps": [
+        "Open /login",
+        "Sign in as provider"
+      ],
+      "testData": "dr.smith@demo.test / Passw0rd!",
+      "expected": "'My schedule' page is shown with nav link 'My schedule' only",
+      "type": "Positive",
+      "priority": "High",
+      "execution": "Automated",
+      "automatedTest": "RoleAccessTests.TC09_ProviderLandsOnMySchedule"
+    },
+    {
+      "id": "TC-10",
+      "storyId": "US-04",
+      "epicId": "EP-02",
+      "scenario": "Admin lands on Admin dashboard after sign in",
+      "preconditions": "Admin account exists",
+      "steps": [
+        "Open /login",
+        "Sign in as admin"
+      ],
+      "testData": "admin@demo.test / Admin#2026",
+      "expected": "'Admin dashboard' page is shown",
+      "type": "Positive",
+      "priority": "High",
+      "execution": "Automated",
+      "automatedTest": "RoleAccessTests.TC10_AdminLandsOnAdminDashboard"
+    },
+    {
+      "id": "TC-11",
+      "storyId": "US-05",
+      "epicId": "EP-02",
+      "scenario": "Anonymous user is sent to Sign in and returned to the requested page",
+      "preconditions": "User is signed out",
+      "steps": [
+        "Open /my-appointments directly",
+        "Sign in as patient on the Sign in page"
+      ],
+      "testData": "patient1@demo.test",
+      "expected": "Redirected to /login?next=/my-appointments; after sign in the 'My appointments' page is shown",
+      "type": "Negative",
+      "priority": "High",
+      "execution": "Automated",
+      "automatedTest": "RoleAccessTests.TC11_AnonymousUserRedirectedAndReturned"
+    },
+    {
+      "id": "TC-12",
+      "storyId": "US-05",
+      "epicId": "EP-02",
+      "scenario": "Patient cannot open the Admin dashboard",
+      "preconditions": "Patient is signed in; at least one appointment exists",
+      "steps": [
+        "Open /admin"
+      ],
+      "testData": "patient1@demo.test",
+      "expected": "'Access denied' alert shown; no 'All appointments' table rendered",
+      "type": "Negative",
+      "priority": "Critical",
+      "execution": "Automated",
+      "automatedTest": "RoleAccessTests.TC12_PatientCannotOpenAdminDashboard"
+    },
+    {
+      "id": "TC-13",
+      "storyId": "US-05",
+      "epicId": "EP-02",
+      "scenario": "Patient cannot open the Provider schedule",
+      "preconditions": "Patient is signed in",
+      "steps": [
+        "Open /provider"
+      ],
+      "testData": "patient1@demo.test",
+      "expected": "'Access denied' alert shown; no 'Schedule' table rendered",
+      "type": "Negative",
+      "priority": "High",
+      "execution": "Automated",
+      "automatedTest": "RoleAccessTests.TC13_PatientCannotOpenProviderSchedule"
+    },
+    {
+      "id": "TC-14",
+      "storyId": "US-06",
+      "epicId": "EP-03",
+      "scenario": "Search by specialty returns only matching providers",
+      "preconditions": "Patient is signed in",
+      "steps": [
+        "Open Find a provider",
+        "Choose specialty Cardiology",
+        "Set date D+1",
+        "Press Search"
+      ],
+      "testData": "Specialty = Cardiology, Date = D+1",
+      "expected": "Exactly 2 results: Dr. John Smith and Dr. Raj Patel, each with '8 open slots'",
+      "type": "Positive",
+      "priority": "High",
+      "execution": "Automated",
+      "automatedTest": "ProviderSearchTests.TC14_SearchBySpecialtyReturnsOnlyMatchingProviders"
+    },
+    {
+      "id": "TC-15",
+      "storyId": "US-07",
+      "epicId": "EP-03",
+      "scenario": "Search on the last day of the 7-day booking window",
+      "preconditions": "Patient is signed in",
+      "steps": [
+        "Choose specialty Dermatology",
+        "Set date D+7",
+        "Press Search"
+      ],
+      "testData": "Specialty = Dermatology, Date = D+7",
+      "expected": "Dr. Emily Lee listed with '8 open slots'",
+      "type": "Edge",
+      "priority": "Medium",
+      "execution": "Automated",
+      "automatedTest": "ProviderSearchTests.TC15_SearchOnLastDayOfBookingWindow"
+    },
+    {
+      "id": "TC-16",
+      "storyId": "US-08",
+      "epicId": "EP-03",
+      "scenario": "Search beyond the booking window shows no results",
+      "preconditions": "Patient is signed in",
+      "steps": [
+        "Keep All specialties",
+        "Set date D+8",
+        "Press Search"
+      ],
+      "testData": "Date = D+8",
+      "expected": "Message 'No providers found for your search'",
+      "type": "Edge",
+      "priority": "Medium",
+      "execution": "Automated",
+      "automatedTest": "ProviderSearchTests.TC16_SearchBeyondWindowShowsNoResults"
+    },
+    {
+      "id": "TC-17",
+      "storyId": "US-08",
+      "epicId": "EP-03",
+      "scenario": "Search for a past date is rejected",
+      "preconditions": "Patient is signed in",
+      "steps": [
+        "Open /search?date=<D-1>&specialty=Cardiology"
+      ],
+      "testData": "Date = D-1",
+      "expected": "Error 'Date cannot be in the past'; no results listed",
+      "type": "Negative",
+      "priority": "Medium",
+      "execution": "Automated",
+      "automatedTest": "ProviderSearchTests.TC17_SearchForPastDateRejected"
+    },
+    {
+      "id": "TC-18",
+      "storyId": "US-09",
+      "epicId": "EP-04",
+      "scenario": "Open slots are listed in time order",
+      "preconditions": "Patient is signed in; no bookings exist",
+      "steps": [
+        "Search Cardiology on D+1",
+        "Press 'View slots' for Dr. John Smith"
+      ],
+      "testData": "Provider Dr. John Smith, Date D+1",
+      "expected": "Heading 'Available slots', 'Dr. John Smith — Cardiology', 8 slot buttons 09:00 … 16:00 in ascending order",
+      "type": "Positive",
+      "priority": "High",
+      "execution": "Automated",
+      "automatedTest": "SlotViewingTests.TC18_OpenSlotsListedInTimeOrder"
+    },
+    {
+      "id": "TC-19",
+      "storyId": "US-10",
+      "epicId": "EP-04",
+      "scenario": "A booked slot is hidden from other patients",
+      "preconditions": "patient2 has booked Dr. John Smith D+1 10:00",
+      "steps": [
+        "Sign in as patient1",
+        "View slots for Dr. John Smith on D+1"
+      ],
+      "testData": "Booked slot p-1 D+1 10:00",
+      "expected": "7 slots listed; 10:00 is not listed",
+      "type": "Positive",
+      "priority": "High",
+      "execution": "Automated",
+      "automatedTest": "SlotViewingTests.TC19_BookedSlotHiddenFromOtherPatients"
+    },
+    {
+      "id": "TC-20",
+      "storyId": "US-10",
+      "epicId": "EP-04",
+      "scenario": "Today's slots that already started are hidden",
+      "preconditions": "Patient is signed in (check is independent of the time of day)",
+      "steps": [
+        "View slots for Dr. John Smith for today (D)",
+        "Compare every listed slot time with the current time"
+      ],
+      "testData": "Date = D",
+      "expected": "Every listed slot starts later than the current time; if none remain, \"No open slots on this date\" is shown",
+      "type": "Edge",
+      "priority": "Medium",
+      "execution": "Automated",
+      "automatedTest": "SlotViewingTests.TC20_SlotsThatAlreadyStartedAreHiddenToday"
+    },
+    {
+      "id": "TC-21",
+      "storyId": "US-11",
+      "epicId": "EP-05",
+      "scenario": "Patient books an open slot and sees the confirmation",
+      "preconditions": "Patient is signed in; slot is open",
+      "steps": [
+        "Search Cardiology on D+1",
+        "View slots for Dr. John Smith",
+        "Select 11:00",
+        "Enter reason",
+        "Press Confirm booking",
+        "Open My appointments"
+      ],
+      "testData": "Dr. John Smith, D+1 11:00, reason 'Chest pain follow-up'",
+      "expected": "'Booking confirmed' with reference APT-nnnn, status Booked; My appointments lists the reference with status Booked",
+      "type": "Positive",
+      "priority": "Critical",
+      "execution": "Automated",
+      "automatedTest": "BookingTests.TC21_PatientBooksOpenSlotAndSeesConfirmation"
+    },
+    {
+      "id": "TC-22",
+      "storyId": "US-12",
+      "epicId": "EP-05",
+      "scenario": "Second patient confirming a slot just taken is rejected (slot conflict)",
+      "preconditions": "patient1 has the confirmation page open for Dr. John Smith D+1 09:00",
+      "steps": [
+        "patient1 opens confirmation page for the slot",
+        "patient2 books the same slot (API)",
+        "patient1 presses Confirm booking"
+      ],
+      "testData": "Slot p-1 D+1 09:00",
+      "expected": "patient1 sees 'This slot is no longer available. Please choose another time.'; only one appointment exists for the slot",
+      "type": "Negative",
+      "priority": "Critical",
+      "execution": "Automated",
+      "automatedTest": "BookingTests.TC22_ConcurrentBookingOfSameSlotRejected"
+    },
+    {
+      "id": "TC-23",
+      "storyId": "US-12",
+      "epicId": "EP-05",
+      "scenario": "Opening the confirmation page of a booked slot warns and rejects",
+      "preconditions": "patient2 has booked Dr. John Smith D+1 09:00",
+      "steps": [
+        "patient1 opens /confirm?slotId=<booked slot>",
+        "Press Confirm booking"
+      ],
+      "testData": "Slot p-1 D+1 09:00",
+      "expected": "Warning 'This slot is no longer available' on load; pressing Confirm booking does not create a booking (error shown, no 'Booking confirmed')",
+      "type": "Negative",
+      "priority": "High",
+      "execution": "Automated",
+      "automatedTest": "BookingTests.TC23_DirectConfirmOfBookedSlotRejected"
+    },
+    {
+      "id": "TC-24",
+      "storyId": "US-13",
+      "epicId": "EP-05",
+      "scenario": "Patient cannot book two providers at the same time",
+      "preconditions": "patient1 has booked Dr. John Smith D+1 09:00",
+      "steps": [
+        "View slots for Dr. Emily Lee on D+1",
+        "Select 09:00",
+        "Press Confirm booking"
+      ],
+      "testData": "Dr. Emily Lee, D+1 09:00",
+      "expected": "Error 'You already have an appointment at this time'",
+      "type": "Negative",
+      "priority": "High",
+      "execution": "Automated",
+      "automatedTest": "BookingTests.TC24_PatientCannotDoubleBookSameTime"
+    },
+    {
+      "id": "TC-25",
+      "storyId": "US-14",
+      "epicId": "EP-05",
+      "scenario": "Reason of exactly 200 characters is accepted (boundary)",
+      "preconditions": "Patient is signed in",
+      "steps": [
+        "Open confirmation page for an open slot",
+        "Enter a 200-character reason",
+        "Press Confirm booking"
+      ],
+      "testData": "Reason = 'R' x 200",
+      "expected": "'Booking confirmed' shown",
+      "type": "Edge",
+      "priority": "Low",
+      "execution": "Automated",
+      "automatedTest": "BookingTests.TC25_ReasonOf200CharsAccepted"
+    },
+    {
+      "id": "TC-26",
+      "storyId": "US-14",
+      "epicId": "EP-05",
+      "scenario": "Reason of 201 characters is rejected (boundary)",
+      "preconditions": "Patient is signed in",
+      "steps": [
+        "Open confirmation page for an open slot",
+        "Enter a 201-character reason",
+        "Press Confirm booking"
+      ],
+      "testData": "Reason = 'R' x 201",
+      "expected": "Error 'Reason must be 200 characters or fewer'; no booking created",
+      "type": "Edge",
+      "priority": "Medium",
+      "execution": "Automated",
+      "automatedTest": "BookingTests.TC26_ReasonOf201CharsRejected"
+    },
+    {
+      "id": "TC-27",
+      "storyId": "US-11",
+      "epicId": "EP-05",
+      "scenario": "Booking flow is completable with the keyboard only",
+      "preconditions": "Patient is signed in",
+      "steps": [
+        "Open the slot list for Dr. John Smith on D+1",
+        "Using only Tab and Enter, select the 11:00 slot",
+        "Tab to the reason field and type a reason",
+        "Tab to Confirm booking and press Enter"
+      ],
+      "testData": "Any open slot",
+      "expected": "Every control is reachable by keyboard; \"Booking confirmed\" is shown and the result is exposed as a role=status message",
+      "type": "Positive",
+      "priority": "Medium",
+      "execution": "Automated",
+      "automatedTest": "BookingTests.TC27_BookingFlowCompletableWithKeyboardOnly"
+    },
+    {
+      "id": "TC-28",
+      "storyId": "US-15",
+      "epicId": "EP-06",
+      "scenario": "My appointments shows details and statuses",
+      "preconditions": "patient1 has one Booked and one Cancelled appointment",
+      "steps": [
+        "Open My appointments"
+      ],
+      "testData": "Bookings p-1 D+1 09:00 (Booked), p-2 D+2 10:00 (Cancelled)",
+      "expected": "Table 'My appointments' with columns Reference, Provider, Specialty, Date, Time, Status, Actions; rows show Booked and Cancelled; Cancel only offered for Booked",
+      "type": "Positive",
+      "priority": "High",
+      "execution": "Automated",
+      "automatedTest": "CancellationTests.TC28_MyAppointmentsShowsDetailsAndStatuses"
+    },
+    {
+      "id": "TC-29",
+      "storyId": "US-15",
+      "epicId": "EP-06",
+      "scenario": "Patient with no appointments sees an empty-state message",
+      "preconditions": "patient2 has no appointments",
+      "steps": [
+        "Sign in as patient2",
+        "Open My appointments"
+      ],
+      "testData": "patient2@demo.test",
+      "expected": "Message 'You have no appointments yet'",
+      "type": "Edge",
+      "priority": "Low",
+      "execution": "Automated",
+      "automatedTest": "CancellationTests.TC29_NoAppointmentsShowsEmptyState"
+    },
+    {
+      "id": "TC-30",
+      "storyId": "US-15",
+      "epicId": "EP-06",
+      "scenario": "Past appointment shows as Completed",
+      "preconditions": "A booked appointment exists whose start time was 5 minutes ago (created through the test-support hook)",
+      "steps": [
+        "Sign in as the patient",
+        "Open My appointments"
+      ],
+      "testData": "Appointment created 5 minutes ahead via test-support API",
+      "expected": "Status shows Completed and no Cancel button is offered",
+      "type": "Edge",
+      "priority": "Medium",
+      "execution": "Automated",
+      "automatedTest": "CancellationTests.TC30_PastAppointmentShowsAsCompleted"
+    },
+    {
+      "id": "TC-31",
+      "storyId": "US-16",
+      "epicId": "EP-06",
+      "scenario": "Patient cancels an appointment more than 2 hours ahead",
+      "preconditions": "patient1 has a Booked appointment on D+1",
+      "steps": [
+        "Open My appointments",
+        "Press Cancel for the appointment"
+      ],
+      "testData": "Booking p-1 D+1 09:00",
+      "expected": "Message 'Appointment APT-nnnn cancelled.'; status becomes Cancelled",
+      "type": "Positive",
+      "priority": "Critical",
+      "execution": "Automated",
+      "automatedTest": "CancellationTests.TC31_CancelMoreThanTwoHoursAhead"
+    },
+    {
+      "id": "TC-32",
+      "storyId": "US-16",
+      "epicId": "EP-06",
+      "scenario": "Cancel just over the 2-hour cutoff is allowed (boundary)",
+      "preconditions": "patient1 has an appointment starting in 121 minutes",
+      "steps": [
+        "Open My appointments",
+        "Press Cancel"
+      ],
+      "testData": "minutesFromNow = 121",
+      "expected": "Appointment is cancelled; status Cancelled",
+      "type": "Edge",
+      "priority": "High",
+      "execution": "Automated",
+      "automatedTest": "CancellationTests.TC32_CancelJustOverTwoHourCutoffAllowed"
+    },
+    {
+      "id": "TC-33",
+      "storyId": "US-16",
+      "epicId": "EP-06",
+      "scenario": "Cancelled slot becomes available again",
+      "preconditions": "patient1 booked Dr. John Smith D+1 09:00",
+      "steps": [
+        "Cancel the appointment",
+        "View slots for Dr. John Smith on D+1"
+      ],
+      "testData": "Slot p-1 D+1 09:00",
+      "expected": "09:00 is listed again; 8 slots shown",
+      "type": "Positive",
+      "priority": "Medium",
+      "execution": "Automated",
+      "automatedTest": "CancellationTests.TC33_CancelledSlotBecomesAvailableAgain"
+    },
+    {
+      "id": "TC-34",
+      "storyId": "US-17",
+      "epicId": "EP-06",
+      "scenario": "Cancel 90 minutes before start is blocked",
+      "preconditions": "patient1 has an appointment starting in 90 minutes",
+      "steps": [
+        "Open My appointments",
+        "Press Cancel"
+      ],
+      "testData": "minutesFromNow = 90",
+      "expected": "Error 'Appointments can only be cancelled at least 2 hours before the start time'; status stays Booked",
+      "type": "Negative",
+      "priority": "Critical",
+      "execution": "Automated",
+      "automatedTest": "CancellationTests.TC34_CancelNinetyMinutesBeforeBlocked"
+    },
+    {
+      "id": "TC-35",
+      "storyId": "US-17",
+      "epicId": "EP-06",
+      "scenario": "Cancel just under the 2-hour cutoff is blocked (boundary)",
+      "preconditions": "patient1 has an appointment starting in 119 minutes",
+      "steps": [
+        "Open My appointments",
+        "Press Cancel"
+      ],
+      "testData": "minutesFromNow = 119",
+      "expected": "Error 'Appointments can only be cancelled at least 2 hours before the start time'; status stays Booked",
+      "type": "Edge",
+      "priority": "High",
+      "execution": "Automated",
+      "automatedTest": "CancellationTests.TC35_CancelJustUnderTwoHourCutoffBlocked"
+    },
+    {
+      "id": "TC-36",
+      "storyId": "US-18",
+      "epicId": "EP-07",
+      "scenario": "Provider sees own bookings with patient and reason only",
+      "preconditions": "patient1 booked Dr. John Smith D+1 09:00 with a reason; patient2 booked Dr. Emily Lee D+1 10:00",
+      "steps": [
+        "Sign in as dr.smith",
+        "View the Schedule table"
+      ],
+      "testData": "Reason 'Annual check-up'",
+      "expected": "One row: patient 'Ali Khan', D+1 09:00, Booked, 'Annual check-up'; Sara Ahmed's booking with Dr. Lee is not shown",
+      "type": "Positive",
+      "priority": "High",
+      "execution": "Automated",
+      "automatedTest": "ProviderScheduleTests.TC36_ProviderSeesOwnBookingsOnly"
+    },
+    {
+      "id": "TC-37",
+      "storyId": "US-19",
+      "epicId": "EP-07",
+      "scenario": "Provider adds an extra slot that patients can see",
+      "preconditions": "Provider is signed in",
+      "steps": [
+        "Enter Slot date D+1 and Slot time 17:00",
+        "Press Add slot",
+        "Sign in as patient and view Dr. John Smith's slots on D+1"
+      ],
+      "testData": "D+1 17:00",
+      "expected": "'Slot added for <D+1> at 17:00.'; patient sees 9 slots including 17:00",
+      "type": "Positive",
+      "priority": "Medium",
+      "execution": "Automated",
+      "automatedTest": "ProviderScheduleTests.TC37_ProviderAddsSlotVisibleToPatients"
+    },
+    {
+      "id": "TC-38",
+      "storyId": "US-19",
+      "epicId": "EP-07",
+      "scenario": "Adding a duplicate slot is rejected",
+      "preconditions": "Default 09:00 slot exists on D+1",
+      "steps": [
+        "Enter Slot date D+1 and Slot time 09:00",
+        "Press Add slot"
+      ],
+      "testData": "D+1 09:00",
+      "expected": "Error 'A slot already exists at this date and time'",
+      "type": "Negative",
+      "priority": "Medium",
+      "execution": "Automated",
+      "automatedTest": "ProviderScheduleTests.TC38_DuplicateSlotRejected"
+    },
+    {
+      "id": "TC-39",
+      "storyId": "US-20",
+      "epicId": "EP-08",
+      "scenario": "Admin sees all appointments and summary counts",
+      "preconditions": "3 bookings across 2 patients and 3 providers, 1 cancelled",
+      "steps": [
+        "Sign in as admin",
+        "View Admin dashboard"
+      ],
+      "testData": "patient1: p-1 D+1 09:00, p-4 D+2 11:00 (cancelled); patient2: p-2 D+1 10:00",
+      "expected": "Table 'All appointments' has 3 rows from both patients; Total 3, Booked 2, Cancelled 1, Completed 0",
+      "type": "Positive",
+      "priority": "High",
+      "execution": "Automated",
+      "automatedTest": "AdminDashboardTests.TC39_AdminSeesAllAppointmentsAndCounts"
+    },
+    {
+      "id": "TC-40",
+      "storyId": "US-20",
+      "epicId": "EP-08",
+      "scenario": "Admin filters appointments by status",
+      "preconditions": "Same data as TC-39",
+      "steps": [
+        "Choose Status = Cancelled",
+        "Press Apply filter"
+      ],
+      "testData": "Status = Cancelled",
+      "expected": "Only 1 row shown and its status is Cancelled",
+      "type": "Positive",
+      "priority": "Medium",
+      "execution": "Automated",
+      "automatedTest": "AdminDashboardTests.TC40_AdminFiltersByStatus"
+    }
   ]
 }

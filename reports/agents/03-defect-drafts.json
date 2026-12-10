@@ -4,6 +4,31 @@
   "defects": [
     {
       "id": "DEF-DRAFT-01",
+      "title": "Opening the confirmation page of a booked slot warns and rejects - automated check failed",
+      "description": "Automated test TC23_DirectConfirmOfBookedSlotRejected (TC-23, story US-12) failed. Failure type: unknown. First line of output: \"Microsoft.Playwright.PlaywrightException : Locator expected to contain text 'This slot is no longer available'\". Console output: SCREENSHOT: /work/reports/run-2-fault-injected/artifacts/TC23_DirectConfirmOfBookedSlotRejected.png\nTRACE: /work/reports/run-2-fault-injected/artifacts/TC23_DirectConfirmOfBookedSlotRejected.trace.zip\nURL AT FAILURE: http://app:3000/confirm?slotId=p-1_2026-12-11_0900",
+      "stepsToReproduce": [
+        "patient1 opens /confirm?slotId=<booked slot>",
+        "Press Confirm booking"
+      ],
+      "expected": "Warning 'This slot is no longer available' on load; pressing Confirm booking does not create a booking (error shown, no 'Booking confirmed')",
+      "actual": "Microsoft.Playwright.PlaywrightException : Locator expected to contain text 'This slot is no longer available'",
+      "severity": "Critical",
+      "priority": "P1",
+      "status": "New",
+      "linkedTestCaseIds": [
+        "TC-23"
+      ],
+      "environment": "Dockerised Node/Express app, Chromium (Playwright 1.49), .NET 8 / NUnit 4",
+      "evidence": [
+        "Test: TC23_DirectConfirmOfBookedSlotRejected",
+        "Failing line: AssertionsBase.cs:86",
+        "Screenshot: reports/run-2-fault-injected/artifacts/TC23_DirectConfirmOfBookedSlotRejected.png",
+        "Trace: reports/run-2-fault-injected/artifacts/TC23_DirectConfirmOfBookedSlotRejected.trace.zip"
+      ],
+      "reviewNotes": "AGENT DRAFT - not yet reviewed. Root cause and defect grouping must be confirmed by a tester."
+    },
+    {
+      "id": "DEF-DRAFT-02",
       "title": "Second patient confirming a slot just taken is rejected (slot conflict) - automated check failed",
       "description": "Automated test TC22_ConcurrentBookingOfSameSlotRejected (TC-22, story US-12) failed. Failure type: unknown. First line of output: \"Microsoft.Playwright.PlaywrightException : Locator expected to have text 'This slot is no longer available. Please choose another time.'\". Console output: SCREENSHOT: /work/reports/run-2-fault-injected/artifacts/TC22_ConcurrentBookingOfSameSlotRejected.png\nTRACE: /work/reports/run-2-fault-injected/artifacts/TC22_ConcurrentBookingOfSameSlotRejected.trace.zip\nURL AT FAILURE: http://app:3000/confirm?slotId=p-1_2026-12-11_0900",
       "stepsToReproduce": [
@@ -25,31 +50,6 @@
         "Failing line: AssertionsBase.cs:86",
         "Screenshot: reports/run-2-fault-injected/artifacts/TC22_ConcurrentBookingOfSameSlotRejected.png",
         "Trace: reports/run-2-fault-injected/artifacts/TC22_ConcurrentBookingOfSameSlotRejected.trace.zip"
-      ],
-      "reviewNotes": "AGENT DRAFT - not yet reviewed. Root cause and defect grouping must be confirmed by a tester."
-    },
-    {
-      "id": "DEF-DRAFT-02",
-      "title": "Opening the confirmation page of a booked slot warns and rejects - automated check failed",
-      "description": "Automated test TC23_DirectConfirmOfBookedSlotRejected (TC-23, story US-12) failed. Failure type: unknown. First line of output: \"Microsoft.Playwright.PlaywrightException : Locator expected to contain text 'This slot is no longer available'\". Console output: SCREENSHOT: /work/reports/run-2-fault-injected/artifacts/TC23_DirectConfirmOfBookedSlotRejected.png\nTRACE: /work/reports/run-2-fault-injected/artifacts/TC23_DirectConfirmOfBookedSlotRejected.trace.zip\nURL AT FAILURE: http://app:3000/confirm?slotId=p-1_2026-12-11_0900",
-      "stepsToReproduce": [
-        "patient1 opens /confirm?slotId=<booked slot>",
-        "Press Confirm booking"
-      ],
-      "expected": "Warning 'This slot is no longer available' on load; pressing Confirm booking does not create a booking (error shown, no 'Booking confirmed')",
-      "actual": "Microsoft.Playwright.PlaywrightException : Locator expected to contain text 'This slot is no longer available'",
-      "severity": "Critical",
-      "priority": "P1",
-      "status": "New",
-      "linkedTestCaseIds": [
-        "TC-23"
-      ],
-      "environment": "Dockerised Node/Express app, Chromium (Playwright 1.49), .NET 8 / NUnit 4",
-      "evidence": [
-        "Test: TC23_DirectConfirmOfBookedSlotRejected",
-        "Failing line: AssertionsBase.cs:86",
-        "Screenshot: reports/run-2-fault-injected/artifacts/TC23_DirectConfirmOfBookedSlotRejected.png",
-        "Trace: reports/run-2-fault-injected/artifacts/TC23_DirectConfirmOfBookedSlotRejected.trace.zip"
       ],
       "reviewNotes": "AGENT DRAFT - not yet reviewed. Root cause and defect grouping must be confirmed by a tester."
     }

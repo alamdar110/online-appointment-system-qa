@@ -587,6 +587,25 @@ public async Task TC029_HideUnavailableSlotsViewThatProviderSSlots()
     // TODO(assert): add an Expect(...) assertion for the expected result
 }
 
+// TCG-030  pages: SlotPickerPage  unmapped steps: 1
+[Test, Property("TestCase", "TCG-030"), Property("Story", "US-10")]
+public async Task TC030_HideUnavailableSlotsThePageLoads()
+{
+    // Scenario     : Hide unavailable slots - the page loads
+    // Preconditions: I view today's slots
+    // Test data    : Use seeded demo data (see docs/data/test-cases.json notes)
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var slotPicker = new SlotPickerPage(Page);
+    // Step 1: Arrange: I view today's slots
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: the page loads
+    // TODO: no page-object member matches this step
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: slots whose start time has already passed are not listed
+    // TODO(assert): add an Expect(...) assertion for the expected result
+}
+
 // TCG-031  pages: BookingConfirmationPage, SlotPickerPage  unmapped steps: 0
 [Test, Property("TestCase", "TCG-031"), Property("Story", "US-11")]
 public async Task TC031_BookASlotPressConfirmBooking()
@@ -847,6 +866,26 @@ public async Task TC043_ViewMyAppointmentsOpenMyAppointments()
     // (no UI action - covered by arrange / assertion)
     // Expected: I see 'You have no appointments yet'
     await Expect(myAppointments.StatusMessage).ToContainTextAsync("You have no appointments yet");
+}
+
+// TCG-044  pages: BookingConfirmationPage, MyAppointmentsPage  unmapped steps: 0
+[Test, Property("TestCase", "TCG-044"), Property("Story", "US-15")]
+public async Task TC044_ViewMyAppointmentsOpenMyAppointments()
+{
+    // Scenario     : View my appointments - open My appointments
+    // Preconditions: a booked appointment's start time has passed
+    // Test data    : Use seeded demo data (see docs/data/test-cases.json notes)
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var bookingConfirmation = new BookingConfirmationPage(Page);
+    var myAppointments = new MyAppointmentsPage(Page);
+    // Step 1: Arrange: a booked appointment's start time has passed
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: open My appointments
+    await bookingConfirmation.ViewMyAppointmentsLink.ClickAsync();
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: its status shows Completed and it can no longer be cancelled
+    // TODO(assert): add an Expect(...) assertion for the expected result
 }
 
 // TCG-045  pages: MyAppointmentsPage  unmapped steps: 0

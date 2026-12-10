@@ -19,7 +19,7 @@ export const TestCaseShape = {
   expected: z.string().describe('Expected Result'),
   type: z.enum(['Positive', 'Negative', 'Edge']),
   priority: z.enum(['Critical', 'High', 'Medium', 'Low']),
-  execution: z.enum(['Automated', 'Manual']).optional(),
+  execution: z.string().optional(),
   automatedTest: z.string().optional(),
 };
 export const TestCaseSchema = z.object(TestCaseShape);

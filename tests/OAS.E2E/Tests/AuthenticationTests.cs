@@ -54,6 +54,21 @@ public class AuthenticationTests : BaseTest
         await Expect(basePage.MainHeading).ToHaveTextAsync("Sign in");
     }
 
+    [Test, Property("TestCase", "TC-05"), Property("Story", "US-02")]
+    public async Task TC05_SessionCookieIsHttpOnlyAndClearedOnSignOut()
+    {
+        await SignInAsync(Accounts.Patient1);
+
+        var cookie = (await Context.CookiesAsync()).Single(c => c.Name == "oas_session");
+        Assert.That(cookie.HttpOnly, Is.True, "session cookie must be HttpOnly");
+        Assert.That(cookie.SameSite, Is.EqualTo(SameSiteAttribute.Lax));
+        Assert.That(await Page.EvaluateAsync<string>("document.cookie"), Does.Not.Contain("oas_session"),
+            "HttpOnly cookie must not be readable from JavaScript");
+
+        await new BasePage(Page).LogOutAsync();
+        Assert.That((await Context.CookiesAsync()).Any(c => c.Name == "oas_session"), Is.False, "cookie must be removed on sign out");
+    }
+
     [Test, Property("TestCase", "TC-06"), Property("Story", "US-03")]
     public async Task TC06_NewPatientRegistersAndSignsIn()
     {

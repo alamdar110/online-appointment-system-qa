@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Automated Test Report - Online Appointment System</title><style>
+body{font-family:Segoe UI,Arial,sans-serif;margin:24px auto;max-width:1100px;color:#1c2733}h1{margin-bottom:0}.sub{color:#667;margin-top:4px}
+.cards{display:flex;gap:16px;flex-wrap:wrap;margin:20px 0}.card{flex:1;min-width:300px;border:1px solid #d0d7de;border-radius:8px;padding:14px 18px}
+.big{font-size:34px;font-weight:700}.ok{color:#1a7f37}.bad{color:#cf222e}
+table{border-collapse:collapse;width:100%;margin:8px 0 24px;font-size:14px}th,td{border:1px solid #d0d7de;padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#f0f4f8}.b{padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600}.p{background:#dafbe1;color:#1a7f37}.f{background:#ffebe9;color:#cf222e}
+h2{margin-top:32px;border-bottom:2px solid #d0d7de;padding-bottom:4px}code{background:#f3f4f6;padding:1px 4px;border-radius:4px}pre{background:#f6f8fa;padding:10px;overflow:auto;font-size:12px}
+</style></head><body>
+<h1>Automated Test Report</h1>
+<p class="sub">Online Appointment System (MediBook) &middot; Playwright C# + NUnit &middot; generated 2026-12-10 12:52 UTC from the TRX output of both runs</p>
+<div class="cards">
+<div class="card"><b>Run 1 - Baseline (original app)</b><div class="big ok">100.0%</div><div>40 passed &middot; 0 failed &middot; 40 total &middot; 23s test time</div><div><a href="../reports/run-1-baseline/report.html">HTML report</a> &middot; <a href="../reports/run-1-baseline/results.trx">TRX</a> &middot; <a href="../reports/run-1-baseline/console.log">console log</a></div></div>
+<div class="card"><b>Run 2 - Fault injected (slot-conflict check removed)</b><div class="big bad">95.0%</div><div>38 passed &middot; 2 failed &middot; 40 total &middot; 39s test time</div><div><a href="../reports/run-2-fault-injected/report.html">HTML report</a> &middot; <a href="../reports/run-2-fault-injected/results.trx">TRX</a> &middot; <a href="../reports/run-2-fault-injected/console.log">console log</a></div></div>
+</div>
+<p>All <b>40</b> designed test cases are automated (no manual testing). Epics covered: 8; user stories: 20.</p>
+<h2>Results by epic</h2><table><tr><th>Epic</th><th>Tests</th><th>Run 1 passed</th><th>Run 2 passed</th></tr>
+<tr><td>EP-01 Authentication</td><td>8</td><td>8/8</td><td>8/8</td></tr>
+<tr><td>EP-02 Role-Based Access</td><td>5</td><td>5/5</td><td>5/5</td></tr>
+<tr><td>EP-03 Provider Search</td><td>4</td><td>4/4</td><td>4/4</td></tr>
+<tr><td>EP-04 Slot Viewing</td><td>3</td><td>3/3</td><td>3/3</td></tr>
+<tr><td>EP-05 Appointment Booking</td><td>7</td><td>7/7</td><td>5/7</td></tr>
+<tr><td>EP-06 Cancellation &amp; My Appointments</td><td>8</td><td>8/8</td><td>8/8</td></tr>
+<tr><td>EP-07 Provider Schedule</td><td>3</td><td>3/3</td><td>3/3</td></tr>
+<tr><td>EP-08 Admin Dashboard</td><td>2</td><td>2/2</td><td>2/2</td></tr>
+</table>
+<h2>All tests</h2><table><tr><th>TC</th><th>Story</th><th>Scenario</th><th>Type</th><th>Priority</th><th>Run 1</th><th>Run 2</th><th>Defect</th></tr>
+<tr><th colspan="8">EP-01 Authentication</th></tr>
+<tr><td>TC-01</td><td>US-01</td><td>Patient signs in with valid credentials<br><code>TC01_PatientSignsInWithValidCredentials</code></td><td>Positive</td><td>High</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-02</td><td>US-01</td><td>Sign in is rejected with a wrong password<br><code>TC02_SignInRejectedWithWrongPassword</code></td><td>Negative</td><td>High</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-03</td><td>US-01</td><td>Sign in with empty email and password<br><code>TC03_SignInWithEmptyFieldsShowsValidation</code></td><td>Edge</td><td>Medium</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-04</td><td>US-02</td><td>Sign out ends the session<br><code>TC04_SignOutEndsSession</code></td><td>Positive</td><td>Medium</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-05</td><td>US-02</td><td>Session cookie is HttpOnly, SameSite=Lax and removed on sign out<br><code>TC05_SessionCookieIsHttpOnlyAndClearedOnSignOut</code></td><td>Negative</td><td>Medium</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-06</td><td>US-03</td><td>New patient registers and signs in<br><code>TC06_NewPatientRegistersAndSignsIn</code></td><td>Positive</td><td>Medium</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-07</td><td>US-03</td><td>Registration with an existing email is rejected<br><code>TC07_RegistrationWithExistingEmailRejected</code></td><td>Negative</td><td>Medium</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-08</td><td>US-03</td><td>Password of 7 characters is rejected (boundary)<br><code>TC08_PasswordShorterThan8CharsRejected</code></td><td>Edge</td><td>Low</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><th colspan="8">EP-02 Role-Based Access</th></tr>
+<tr><td>TC-09</td><td>US-04</td><td>Provider lands on My schedule after sign in<br><code>TC09_ProviderLandsOnMySchedule</code></td><td>Positive</td><td>High</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-10</td><td>US-04</td><td>Admin lands on Admin dashboard after sign in<br><code>TC10_AdminLandsOnAdminDashboard</code></td><td>Positive</td><td>High</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-11</td><td>US-05</td><td>Anonymous user is sent to Sign in and returned to the requested page<br><code>TC11_AnonymousUserRedirectedAndReturned</code></td><td>Negative</td><td>High</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-12</td><td>US-05</td><td>Patient cannot open the Admin dashboard<br><code>TC12_PatientCannotOpenAdminDashboard</code></td><td>Negative</td><td>Critical</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-13</td><td>US-05</td><td>Patient cannot open the Provider schedule<br><code>TC13_PatientCannotOpenProviderSchedule</code></td><td>Negative</td><td>High</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><th colspan="8">EP-03 Provider Search</th></tr>
+<tr><td>TC-14</td><td>US-06</td><td>Search by specialty returns only matching providers<br><code>TC14_SearchBySpecialtyReturnsOnlyMatchingProviders</code></td><td>Positive</td><td>High</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-15</td><td>US-07</td><td>Search on the last day of the 7-day booking window<br><code>TC15_SearchOnLastDayOfBookingWindow</code></td><td>Edge</td><td>Medium</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-16</td><td>US-08</td><td>Search beyond the booking window shows no results<br><code>TC16_SearchBeyondWindowShowsNoResults</code></td><td>Edge</td><td>Medium</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-17</td><td>US-08</td><td>Search for a past date is rejected<br><code>TC17_SearchForPastDateRejected</code></td><td>Negative</td><td>Medium</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><th colspan="8">EP-04 Slot Viewing</th></tr>
+<tr><td>TC-18</td><td>US-09</td><td>Open slots are listed in time order<br><code>TC18_OpenSlotsListedInTimeOrder</code></td><td>Positive</td><td>High</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-19</td><td>US-10</td><td>A booked slot is hidden from other patients<br><code>TC19_BookedSlotHiddenFromOtherPatients</code></td><td>Positive</td><td>High</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-20</td><td>US-10</td><td>Today&#x27;s slots that already started are hidden<br><code>TC20_SlotsThatAlreadyStartedAreHiddenToday</code></td><td>Edge</td><td>Medium</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><th colspan="8">EP-05 Appointment Booking</th></tr>
+<tr><td>TC-21</td><td>US-11</td><td>Patient books an open slot and sees the confirmation<br><code>TC21_PatientBooksOpenSlotAndSeesConfirmation</code></td><td>Positive</td><td>Critical</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-22</td><td>US-12</td><td>Second patient confirming a slot just taken is rejected (slot conflict)<br><code>TC22_ConcurrentBookingOfSameSlotRejected</code></td><td>Negative</td><td>Critical</td><td><span class="b p">Passed</span></td><td><span class="b f">Failed</span></td><td>DEF-001</td></tr>
+<tr><td>TC-23</td><td>US-12</td><td>Opening the confirmation page of a booked slot warns and rejects<br><code>TC23_DirectConfirmOfBookedSlotRejected</code></td><td>Negative</td><td>High</td><td><span class="b p">Passed</span></td><td><span class="b f">Failed</span></td><td>DEF-001, DEF-002</td></tr>
+<tr><td>TC-24</td><td>US-13</td><td>Patient cannot book two providers at the same time<br><code>TC24_PatientCannotDoubleBookSameTime</code></td><td>Negative</td><td>High</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-25</td><td>US-14</td><td>Reason of exactly 200 characters is accepted (boundary)<br><code>TC25_ReasonOf200CharsAccepted</code></td><td>Edge</td><td>Low</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-26</td><td>US-14</td><td>Reason of 201 characters is rejected (boundary)<br><code>TC26_ReasonOf201CharsRejected</code></td><td>Edge</td><td>Medium</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-27</td><td>US-11</td><td>Booking flow is completable with the keyboard only<br><code>TC27_BookingFlowCompletableWithKeyboardOnly</code></td><td>Positive</td><td>Medium</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><th colspan="8">EP-06 Cancellation &amp; My Appointments</th></tr>
+<tr><td>TC-28</td><td>US-15</td><td>My appointments shows details and statuses<br><code>TC28_MyAppointmentsShowsDetailsAndStatuses</code></td><td>Positive</td><td>High</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-29</td><td>US-15</td><td>Patient with no appointments sees an empty-state message<br><code>TC29_NoAppointmentsShowsEmptyState</code></td><td>Edge</td><td>Low</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-30</td><td>US-15</td><td>Past appointment shows as Completed<br><code>TC30_PastAppointmentShowsAsCompleted</code></td><td>Edge</td><td>Medium</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-31</td><td>US-16</td><td>Patient cancels an appointment more than 2 hours ahead<br><code>TC31_CancelMoreThanTwoHoursAhead</code></td><td>Positive</td><td>Critical</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-32</td><td>US-16</td><td>Cancel just over the 2-hour cutoff is allowed (boundary)<br><code>TC32_CancelJustOverTwoHourCutoffAllowed</code></td><td>Edge</td><td>High</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-33</td><td>US-16</td><td>Cancelled slot becomes available again<br><code>TC33_CancelledSlotBecomesAvailableAgain</code></td><td>Positive</td><td>Medium</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-34</td><td>US-17</td><td>Cancel 90 minutes before start is blocked<br><code>TC34_CancelNinetyMinutesBeforeBlocked</code></td><td>Negative</td><td>Critical</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-35</td><td>US-17</td><td>Cancel just under the 2-hour cutoff is blocked (boundary)<br><code>TC35_CancelJustUnderTwoHourCutoffBlocked</code></td><td>Edge</td><td>High</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><th colspan="8">EP-07 Provider Schedule</th></tr>
+<tr><td>TC-36</td><td>US-18</td><td>Provider sees own bookings with patient and reason only<br><code>TC36_ProviderSeesOwnBookingsOnly</code></td><td>Positive</td><td>High</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-37</td><td>US-19</td><td>Provider adds an extra slot that patients can see<br><code>TC37_ProviderAddsSlotVisibleToPatients</code></td><td>Positive</td><td>Medium</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-38</td><td>US-19</td><td>Adding a duplicate slot is rejected<br><code>TC38_DuplicateSlotRejected</code></td><td>Negative</td><td>Medium</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><th colspan="8">EP-08 Admin Dashboard</th></tr>
+<tr><td>TC-39</td><td>US-20</td><td>Admin sees all appointments and summary counts<br><code>TC39_AdminSeesAllAppointmentsAndCounts</code></td><td>Positive</td><td>High</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-40</td><td>US-20</td><td>Admin filters appointments by status<br><code>TC40_AdminFiltersByStatus</code></td><td>Positive</td><td>Medium</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+</table>
+<h2>Failures</h2>
+<h3>TC-22 Second patient confirming a slot just taken is rejected (slot conflict) <small>(DEF-001)</small></h3><p>Run 2 error: <code>Microsoft.Playwright.PlaywrightException : Locator expected to have text &#x27;This slot is no longer available. Please choose another time.&#x27; / But was: &#x27;&lt;element(s) not found&gt;&#x27; / Call log:</code></p><p><a href="../reports/run-2-fault-injected/artifacts/TC22_ConcurrentBookingOfSameSlotRejected.png">failure screenshot</a> &middot; <a href="../reports/run-2-fault-injected/artifacts/TC22_ConcurrentBookingOfSameSlotRejected.trace.zip">Playwright trace</a></p>
+<h3>TC-23 Opening the confirmation page of a booked slot warns and rejects <small>(DEF-001, DEF-002)</small></h3><p>Run 2 error: <code>Microsoft.Playwright.PlaywrightException : Locator expected to contain text &#x27;This slot is no longer available&#x27; / But was: &#x27;&lt;element(s) not found&gt;&#x27; / Call log:</code></p><p><a href="../reports/run-2-fault-injected/artifacts/TC23_DirectConfirmOfBookedSlotRejected.png">failure screenshot</a> &middot; <a href="../reports/run-2-fault-injected/artifacts/TC23_DirectConfirmOfBookedSlotRejected.trace.zip">Playwright trace</a></p>
+<h2>Defects</h2><table><tr><th>ID</th><th>Title</th><th>Severity</th><th>Priority</th><th>Linked test cases</th></tr>
+<tr><td>DEF-001</td><td>A slot that is already booked can be booked again by a second patient (double booking)</td><td>Critical</td><td>P1</td><td>TC-22, TC-23</td></tr>
+<tr><td>DEF-002</td><td>&#x27;Confirm booking&#x27; stays enabled after the page warns that the slot is no longer available</td><td>Minor</td><td>P3</td><td>TC-23</td></tr>
+</table>
+<p class="sub">Run 2 deliberately removes the slot-conflict check from <code>Store.book()</code> (fault-injection/remove-slot-conflict-check.patch) to prove the suite detects regressions.</p></body></html>

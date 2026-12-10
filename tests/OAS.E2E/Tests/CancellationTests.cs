@@ -3,7 +3,7 @@ using OAS.E2E.Pages;
 
 namespace OAS.E2E.Tests;
 
-/// <summary>EP-06 Cancellation &amp; My Appointments (US-15, US-16, US-17). TC-30 is manual (needs time to pass).</summary>
+/// <summary>EP-06 Cancellation &amp; My Appointments (US-15, US-16, US-17).</summary>
 [TestFixture]
 [Category("EP-06")]
 public class CancellationTests : BaseTest
@@ -41,6 +41,20 @@ public class CancellationTests : BaseTest
         await mine.GotoAsync();
         await Expect(mine.EmptyState).ToBeVisibleAsync();
         await Expect(mine.Table).ToHaveCountAsync(0);
+    }
+
+    [Test, Property("TestCase", "TC-30"), Property("Story", "US-15")]
+    public async Task TC30_PastAppointmentShowsAsCompleted()
+    {
+        // Test-support hook creates a booked appointment whose start time was 5 minutes ago.
+        var appt = await Api.CreateAppointmentInMinutesAsync(Accounts.Patient1, Providers.KhanId, -5);
+        var reference = appt.GetProperty("reference").GetString()!;
+        await SignInAsync(Accounts.Patient1);
+        var mine = new MyAppointmentsPage(Page);
+        await mine.GotoAsync();
+
+        await Expect(mine.StatusCell(reference)).ToHaveTextAsync("Completed");
+        await Expect(mine.CancelButton(reference)).ToHaveCountAsync(0);
     }
 
     [Test, Property("TestCase", "TC-31"), Property("Story", "US-16")]

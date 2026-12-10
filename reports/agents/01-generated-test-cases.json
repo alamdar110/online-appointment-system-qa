@@ -547,7 +547,7 @@
       "expected": "slots whose start time has already passed are not listed",
       "type": "Negative",
       "priority": "Critical",
-      "execution": "Manual",
+      "execution": "Automated",
       "acceptanceCriterion": "AC-10.2"
     },
     {
@@ -803,7 +803,7 @@
       "expected": "its status shows Completed and it can no longer be cancelled",
       "type": "Negative",
       "priority": "High",
-      "execution": "Manual",
+      "execution": "Automated",
       "acceptanceCriterion": "AC-15.3"
     },
     {

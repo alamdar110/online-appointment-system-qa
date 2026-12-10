@@ -56,6 +56,17 @@ public abstract class BaseTest : PageTest
     /// <summary>Date string D+n (yyyy-MM-dd) relative to the server's today.</summary>
     protected string Day(int offset) => DateOnly.ParseExact(Today, "yyyy-MM-dd").AddDays(offset).ToString("yyyy-MM-dd");
 
+    /// <summary>Presses Tab until the focused element satisfies the JS predicate (keyboard-only navigation).</summary>
+    protected async Task TabToAsync(string jsPredicate, int maxTabs = 40)
+    {
+        for (var i = 0; i < maxTabs; i++)
+        {
+            await Page.Keyboard.PressAsync("Tab");
+            if (await Page.EvaluateAsync<bool>($"(() => {{ try {{ return !!({jsPredicate}); }} catch {{ return false; }} }})()")) return;
+        }
+        Assert.Fail($"Keyboard focus never reached the target within {maxTabs} Tab presses: {jsPredicate}");
+    }
+
     protected async Task SignInAsync(Accounts.Account account)
     {
         var login = new LoginPage(Page);

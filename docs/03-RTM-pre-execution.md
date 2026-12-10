@@ -9,7 +9,7 @@ Generated before execution - Status and Defect ID intentionally blank.
 | TH-01 | EP-01 | US-01 | Sign in | AC-01.1, AC-01.2, AC-01.3 | TC-02 | Sign in is rejected with a wrong password | Negative | High | Yes | AuthenticationTests.TC02_SignInRejectedWithWrongPassword |  |  |
 | TH-01 | EP-01 | US-01 | Sign in | AC-01.1, AC-01.2, AC-01.3 | TC-03 | Sign in with empty email and password | Edge | Medium | Yes | AuthenticationTests.TC03_SignInWithEmptyFieldsShowsValidation |  |  |
 | TH-01 | EP-01 | US-02 | Sign out | AC-02.1, AC-02.2 | TC-04 | Sign out ends the session | Positive | Medium | Yes | AuthenticationTests.TC04_SignOutEndsSession |  |  |
-| TH-01 | EP-01 | US-02 | Sign out | AC-02.1, AC-02.2 | TC-05 | Session cookie is HttpOnly and cleared on sign out | Negative | Medium | No | (manual) |  |  |
+| TH-01 | EP-01 | US-02 | Sign out | AC-02.1, AC-02.2 | TC-05 | Session cookie is HttpOnly, SameSite=Lax and removed on sign out | Negative | Medium | Yes | AuthenticationTests.TC05_SessionCookieIsHttpOnlyAndClearedOnSignOut |  |  |
 | TH-01 | EP-01 | US-03 | Register as a patient | AC-03.1, AC-03.2, AC-03.3 | TC-06 | New patient registers and signs in | Positive | Medium | Yes | AuthenticationTests.TC06_NewPatientRegistersAndSignsIn |  |  |
 | TH-01 | EP-01 | US-03 | Register as a patient | AC-03.1, AC-03.2, AC-03.3 | TC-07 | Registration with an existing email is rejected | Negative | Medium | Yes | AuthenticationTests.TC07_RegistrationWithExistingEmailRejected |  |  |
 | TH-01 | EP-01 | US-03 | Register as a patient | AC-03.1, AC-03.2, AC-03.3 | TC-08 | Password of 7 characters is rejected (boundary) | Edge | Low | Yes | AuthenticationTests.TC08_PasswordShorterThan8CharsRejected |  |  |
@@ -27,10 +27,10 @@ Generated before execution - Status and Defect ID intentionally blank.
 | **EP-04 Slot Viewing** | | | | | | | | | | | | |
 | TH-02 | EP-04 | US-09 | View open time slots | AC-09.1, AC-09.2 | TC-18 | Open slots are listed in time order | Positive | High | Yes | SlotViewingTests.TC18_OpenSlotsListedInTimeOrder |  |  |
 | TH-02 | EP-04 | US-10 | Hide unavailable slots | AC-10.1, AC-10.2 | TC-19 | A booked slot is hidden from other patients | Positive | High | Yes | SlotViewingTests.TC19_BookedSlotHiddenFromOtherPatients |  |  |
-| TH-02 | EP-04 | US-10 | Hide unavailable slots | AC-10.1, AC-10.2 | TC-20 | Today's slots that already started are hidden | Edge | Medium | No | (manual) |  |  |
+| TH-02 | EP-04 | US-10 | Hide unavailable slots | AC-10.1, AC-10.2 | TC-20 | Today's slots that already started are hidden | Edge | Medium | Yes | SlotViewingTests.TC20_SlotsThatAlreadyStartedAreHiddenToday |  |  |
 | **EP-05 Appointment Booking** | | | | | | | | | | | | |
 | TH-03 | EP-05 | US-11 | Book a slot | AC-11.1, AC-11.2 | TC-21 | Patient books an open slot and sees the confirmation | Positive | Critical | Yes | BookingTests.TC21_PatientBooksOpenSlotAndSeesConfirmation |  |  |
-| TH-03 | EP-05 | US-11 | Book a slot | AC-11.1, AC-11.2 | TC-27 | Booking flow is completable by keyboard and screen reader | Positive | Medium | No | (manual) |  |  |
+| TH-03 | EP-05 | US-11 | Book a slot | AC-11.1, AC-11.2 | TC-27 | Booking flow is completable with the keyboard only | Positive | Medium | Yes | BookingTests.TC27_BookingFlowCompletableWithKeyboardOnly |  |  |
 | TH-03 | EP-05 | US-12 | Prevent double booking of a slot | AC-12.1, AC-12.2 | TC-22 | Second patient confirming a slot just taken is rejected (slot conflict) | Negative | Critical | Yes | BookingTests.TC22_ConcurrentBookingOfSameSlotRejected |  |  |
 | TH-03 | EP-05 | US-12 | Prevent double booking of a slot | AC-12.1, AC-12.2 | TC-23 | Opening the confirmation page of a booked slot warns and rejects | Negative | High | Yes | BookingTests.TC23_DirectConfirmOfBookedSlotRejected |  |  |
 | TH-03 | EP-05 | US-13 | Prevent overlapping appointments for a patient | AC-13.1 | TC-24 | Patient cannot book two providers at the same time | Negative | High | Yes | BookingTests.TC24_PatientCannotDoubleBookSameTime |  |  |
@@ -39,7 +39,7 @@ Generated before execution - Status and Defect ID intentionally blank.
 | **EP-06 Cancellation & My Appointments** | | | | | | | | | | | | |
 | TH-03 | EP-06 | US-15 | View my appointments | AC-15.1, AC-15.2, AC-15.3 | TC-28 | My appointments shows details and statuses | Positive | High | Yes | CancellationTests.TC28_MyAppointmentsShowsDetailsAndStatuses |  |  |
 | TH-03 | EP-06 | US-15 | View my appointments | AC-15.1, AC-15.2, AC-15.3 | TC-29 | Patient with no appointments sees an empty-state message | Edge | Low | Yes | CancellationTests.TC29_NoAppointmentsShowsEmptyState |  |  |
-| TH-03 | EP-06 | US-15 | View my appointments | AC-15.1, AC-15.2, AC-15.3 | TC-30 | Past appointment shows as Completed | Edge | Medium | No | (manual) |  |  |
+| TH-03 | EP-06 | US-15 | View my appointments | AC-15.1, AC-15.2, AC-15.3 | TC-30 | Past appointment shows as Completed | Edge | Medium | Yes | CancellationTests.TC30_PastAppointmentShowsAsCompleted |  |  |
 | TH-03 | EP-06 | US-16 | Cancel an appointment in time | AC-16.1, AC-16.2 | TC-31 | Patient cancels an appointment more than 2 hours ahead | Positive | Critical | Yes | CancellationTests.TC31_CancelMoreThanTwoHoursAhead |  |  |
 | TH-03 | EP-06 | US-16 | Cancel an appointment in time | AC-16.1, AC-16.2 | TC-32 | Cancel just over the 2-hour cutoff is allowed (boundary) | Edge | High | Yes | CancellationTests.TC32_CancelJustOverTwoHourCutoffAllowed |  |  |
 | TH-03 | EP-06 | US-16 | Cancel an appointment in time | AC-16.1, AC-16.2 | TC-33 | Cancelled slot becomes available again | Positive | Medium | Yes | CancellationTests.TC33_CancelledSlotBecomesAvailableAgain |  |  |

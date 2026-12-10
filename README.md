@@ -2,6 +2,8 @@
 
 Final project for *Advance Quality Assurance*. A small **Online Appointment System (MediBook)** is the system under test; around it sits a complete QA workflow: user stories -> test design -> traceability matrix -> Playwright C# automation (Page Object Model) -> MCP agents -> runs and defect log.
 
+See [DEMO.md](DEMO.md) for how to demonstrate each deliverable and [CREDENTIALS.md](CREDENTIALS.md) for logins, links and boot up/down commands.
+
 Everything runs in Docker (built and run from WSL Ubuntu); nothing needs to be installed on the host except Docker.
 
 ## Quick start
@@ -37,7 +39,7 @@ Demo accounts (test data): `patient1@demo.test` / `Passw0rd!`, `dr.smith@demo.te
 | 7 Run and report | Baseline and fault-injected runs: HTML report + TRX | `reports/run-1-baseline/`, `reports/run-2-fault-injected/` |
 | 8 Defect log | Reviewed defect reports; RTM updated | `docs/04-Defect-Log.*`, `docs/03-RTM.*` |
 
-Automated vs manual and pass rates: [`docs/05-Automation-Coverage-and-Run-Summary.md`](docs/05-Automation-Coverage-and-Run-Summary.md).
+Every test case is automated. Pass rates and per-test results: [`docs/05-Automated-Test-Report.html`](docs/05-Automated-Test-Report.html) (generated from the TRX files of both runs).
 
 ## MCP agents (Phase 6)
 

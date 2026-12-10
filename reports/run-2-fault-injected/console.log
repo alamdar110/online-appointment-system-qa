@@ -8,22 +8,23 @@ Starting test execution, please wait...
 A total of 1 test files matched the specified pattern.
 NUnit Adapter 4.6.0.0: Test execution started
 Running all tests in /work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll
-   NUnit3TestExecutor discovered 36 of 36 NUnit test cases using Current Discovery mode, Non-Explicit run
+   NUnit3TestExecutor discovered 40 of 40 NUnit test cases using Current Discovery mode, Non-Explicit run
   Passed TC39_AdminSeesAllAppointmentsAndCounts [2 s]
-  Passed TC40_AdminFiltersByStatus [823 ms]
-  Passed TC01_PatientSignsInWithValidCredentials [487 ms]
-  Passed TC02_SignInRejectedWithWrongPassword [416 ms]
-  Passed TC03_SignInWithEmptyFieldsShowsValidation [446 ms]
-  Passed TC04_SignOutEndsSession [845 ms]
-  Passed TC06_NewPatientRegistersAndSignsIn [769 ms]
-  Passed TC07_RegistrationWithExistingEmailRejected [413 ms]
-  Passed TC08_PasswordShorterThan8CharsRejected [794 ms]
-  Passed TC21_PatientBooksOpenSlotAndSeesConfirmation [2 s]
+  Passed TC40_AdminFiltersByStatus [610 ms]
+  Passed TC01_PatientSignsInWithValidCredentials [416 ms]
+  Passed TC02_SignInRejectedWithWrongPassword [328 ms]
+  Passed TC03_SignInWithEmptyFieldsShowsValidation [350 ms]
+  Passed TC04_SignOutEndsSession [609 ms]
+  Passed TC05_SessionCookieIsHttpOnlyAndClearedOnSignOut [608 ms]
+  Passed TC06_NewPatientRegistersAndSignsIn [585 ms]
+  Passed TC07_RegistrationWithExistingEmailRejected [693 ms]
+  Passed TC08_PasswordShorterThan8CharsRejected [1 s]
+  Passed TC21_PatientBooksOpenSlotAndSeesConfirmation [1 s]
 SCREENSHOT: /work/reports/run-2-fault-injected/artifacts/TC22_ConcurrentBookingOfSameSlotRejected.png
 TRACE: /work/reports/run-2-fault-injected/artifacts/TC22_ConcurrentBookingOfSameSlotRejected.trace.zip
 URL AT FAILURE: http://app:3000/confirm?slotId=p-1_2026-12-11_0900
 
-  Failed TC22_ConcurrentBookingOfSameSlotRejected [6 s]
+  Failed TC22_ConcurrentBookingOfSameSlotRejected [5 s]
   Error Message:
    Microsoft.Playwright.PlaywrightException : Locator expected to have text 'This slot is no longer available. Please choose another time.'
 But was: '<element(s) not found>' 
@@ -81,36 +82,39 @@ Call log:
  URL AT FAILURE: http://app:3000/confirm?slotId=p-1_2026-12-11_0900
 
 
-  Passed TC24_PatientCannotDoubleBookSameTime [825 ms]
-  Passed TC25_ReasonOf200CharsAccepted [739 ms]
-  Passed TC26_ReasonOf201CharsRejected [697 ms]
-  Passed TC28_MyAppointmentsShowsDetailsAndStatuses [668 ms]
-  Passed TC29_NoAppointmentsShowsEmptyState [526 ms]
-  Passed TC31_CancelMoreThanTwoHoursAhead [561 ms]
-  Passed TC32_CancelJustOverTwoHourCutoffAllowed [546 ms]
-  Passed TC33_CancelledSlotBecomesAvailableAgain [932 ms]
-  Passed TC34_CancelNinetyMinutesBeforeBlocked [623 ms]
-  Passed TC35_CancelJustUnderTwoHourCutoffBlocked [552 ms]
-  Passed TC36_ProviderSeesOwnBookingsOnly [534 ms]
-  Passed TC37_ProviderAddsSlotVisibleToPatients [1 s]
-  Passed TC38_DuplicateSlotRejected [551 ms]
-  Passed TC14_SearchBySpecialtyReturnsOnlyMatchingProviders [554 ms]
-  Passed TC15_SearchOnLastDayOfBookingWindow [534 ms]
-  Passed TC16_SearchBeyondWindowShowsNoResults [645 ms]
-  Passed TC17_SearchForPastDateRejected [558 ms]
-  Passed TC09_ProviderLandsOnMySchedule [447 ms]
-  Passed TC10_AdminLandsOnAdminDashboard [442 ms]
-  Passed TC11_AnonymousUserRedirectedAndReturned [435 ms]
-  Passed TC12_PatientCannotOpenAdminDashboard [480 ms]
-  Passed TC13_PatientCannotOpenProviderSchedule [537 ms]
-  Passed TC18_OpenSlotsListedInTimeOrder [719 ms]
+  Passed TC24_PatientCannotDoubleBookSameTime [1 s]
+  Passed TC25_ReasonOf200CharsAccepted [706 ms]
+  Passed TC26_ReasonOf201CharsRejected [928 ms]
+  Passed TC27_BookingFlowCompletableWithKeyboardOnly [1 s]
+  Passed TC28_MyAppointmentsShowsDetailsAndStatuses [770 ms]
+  Passed TC29_NoAppointmentsShowsEmptyState [822 ms]
+  Passed TC30_PastAppointmentShowsAsCompleted [916 ms]
+  Passed TC31_CancelMoreThanTwoHoursAhead [694 ms]
+  Passed TC32_CancelJustOverTwoHourCutoffAllowed [555 ms]
+  Passed TC33_CancelledSlotBecomesAvailableAgain [697 ms]
+  Passed TC34_CancelNinetyMinutesBeforeBlocked [500 ms]
+  Passed TC35_CancelJustUnderTwoHourCutoffBlocked [561 ms]
+  Passed TC36_ProviderSeesOwnBookingsOnly [411 ms]
+  Passed TC37_ProviderAddsSlotVisibleToPatients [789 ms]
+  Passed TC38_DuplicateSlotRejected [427 ms]
+  Passed TC14_SearchBySpecialtyReturnsOnlyMatchingProviders [445 ms]
+  Passed TC15_SearchOnLastDayOfBookingWindow [433 ms]
+  Passed TC16_SearchBeyondWindowShowsNoResults [423 ms]
+  Passed TC17_SearchForPastDateRejected [489 ms]
+  Passed TC09_ProviderLandsOnMySchedule [459 ms]
+  Passed TC10_AdminLandsOnAdminDashboard [373 ms]
+  Passed TC11_AnonymousUserRedirectedAndReturned [374 ms]
+  Passed TC12_PatientCannotOpenAdminDashboard [407 ms]
+  Passed TC13_PatientCannotOpenProviderSchedule [452 ms]
+  Passed TC18_OpenSlotsListedInTimeOrder [692 ms]
 NUnit Adapter 4.6.0.0: Test execution complete
-  Passed TC19_BookedSlotHiddenFromOtherPatients [611 ms]
+  Passed TC19_BookedSlotHiddenFromOtherPatients [592 ms]
+  Passed TC20_SlotsThatAlreadyStartedAreHiddenToday [1 s]
 Results File: /work/reports/run-2-fault-injected/results.trx
 Html test results file : /work/reports/run-2-fault-injected/report.html
 
 Test Run Failed.
-Total tests: 36
-     Passed: 34
+Total tests: 40
+     Passed: 38
      Failed: 2
- Total time: 38.9892 Seconds
+ Total time: 39.7824 Seconds

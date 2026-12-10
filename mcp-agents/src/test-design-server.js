@@ -22,7 +22,6 @@ const StorySchema = z.object({
 const NEGATIVE = /(error|denied|refused|rejected|no longer available|cannot|can no longer|not created|no account|stays|redirected|not listed|hidden|not allowed|does not allow)/i;
 const NEG_INPUT = /(wrong|unknown|empty|shorter|longer than|in the past|already|existing|invalid|late)/i;
 const EDGE = /(no open slots|no providers|no appointments|empty|default|last day|exactly|at least|up to|7 days|2 hours|200 char|8 char|chronological)/i;
-const MANUAL = /(screen reader|keyboard|cookie|wait until|passed|announce)/i;
 const LIMIT = /(\d+)\s*(characters|hours|days|minutes)/i;
 const SECURITY = /(access denied|role|admin|sign in|slot|double|conflict|already|no longer available)/i;
 
@@ -61,7 +60,6 @@ export function generateTestCases(userStories, startId = 1) {
     for (const ac of story.criteria) {
       const type = classify(ac);
       const text = `${ac.given} ${ac.when} ${ac.then}`;
-      const manual = MANUAL.test(text);
       out.push({
         id: next(),
         storyId: story.id,
@@ -73,7 +71,7 @@ export function generateTestCases(userStories, startId = 1) {
         expected: ac.then,
         type,
         priority: priorityFor(story, type, text),
-        execution: manual ? 'Manual' : 'Automated',
+        execution: 'Automated',
         acceptanceCriterion: ac.id,
       });
       const b = boundaryCase(ac);
@@ -113,7 +111,7 @@ server.registerTool(
     description:
       'Takes user stories with Given/When/Then acceptance criteria and returns draft test cases in the project schema ' +
       '(Test Case ID, Related User Story ID, Scenario, Preconditions, Steps, Test Data, Expected Result, Type, Priority). ' +
-      'Produces positive, negative and edge/boundary cases. Output is a DRAFT for human review.',
+      'Produces positive, negative and edge/boundary cases. Output is a DRAFT.',
     inputSchema: { userStories: z.array(StorySchema).min(1), startId: z.number().int().positive().optional() },
     outputSchema: { count: z.number(), testCases: z.array(TestCaseSchema.passthrough()) },
   },

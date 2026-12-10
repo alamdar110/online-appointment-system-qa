@@ -3,7 +3,7 @@ using OAS.E2E.Pages;
 
 namespace OAS.E2E.Tests;
 
-/// <summary>EP-04 Slot Viewing (US-09, US-10). TC-20 is manual (depends on wall-clock time).</summary>
+/// <summary>EP-04 Slot Viewing (US-09, US-10).</summary>
 [TestFixture]
 [Category("EP-04")]
 public class SlotViewingTests : BaseTest
@@ -21,6 +21,22 @@ public class SlotViewingTests : BaseTest
         await Expect(slots.MainHeading).ToHaveTextAsync("Available slots");
         await Expect(Page.GetByText("Dr. John Smith — Cardiology")).ToBeVisibleAsync();
         Assert.That(await slots.SlotTimesAsync(), Is.EqualTo(AllDaySlots));
+    }
+
+    [Test, Property("TestCase", "TC-20"), Property("Story", "US-10")]
+    public async Task TC20_SlotsThatAlreadyStartedAreHiddenToday()
+    {
+        await SignInAsync(Accounts.Patient1);
+        var slots = new SlotPickerPage(Page);
+        await slots.GotoAsync(Providers.SmithId, Today);
+        await Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+
+        // Browser and server both run in UTC inside the containers, so compare against the browser clock.
+        var now = await Page.EvaluateAsync<string>("(() => { const d = new Date(); return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); })()");
+        var times = (await slots.SlotButtons.AllInnerTextsAsync()).Select(t => t.Trim()).ToList();
+        Assert.That(times.All(t => string.CompareOrdinal(t, now) > 0), Is.True,
+            $"slots listed for today must start after now ({now}); got: {string.Join(", ", times)}");
+        if (times.Count == 0) await Expect(slots.StatusMessage).ToContainTextAsync("No open slots on this date");
     }
 
     [Test, Property("TestCase", "TC-19"), Property("Story", "US-10")]

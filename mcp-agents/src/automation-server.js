@@ -4,7 +4,7 @@
 //
 // Deterministic: it reads the page-object classes from tests/OAS.E2E/Pages (or uses the ones passed in),
 // maps each step to the best-matching member by keyword overlap and emits a compilable-looking draft with
-// TODO markers wherever it could not map a step. A human finishes and reviews the draft.
+// TODO markers wherever it could not map a step. The draft still needs its TODOs completed.
 import fs from 'node:fs';
 import path from 'node:path';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
@@ -111,8 +111,7 @@ export function scaffoldTest(testCase, pageObjects) {
     lines.push(`    // TODO(assert): add an Expect(...) assertion for the expected result`);
   }
   lines.push('}');
-  if (unmapped.length) notes.push(`${unmapped.length} step(s) could not be mapped to a page-object member and need manual completion.`);
-  if (testCase.execution === 'Manual') notes.push('Test case is marked Manual - scaffold provided for reference only; do not automate without review.');
+  if (unmapped.length) notes.push(`${unmapped.length} step(s) could not be mapped to a page-object member and need completion.`);
   notes.push('Draft only: verify locators, add arranged data and run the test before committing.');
   return { methodName: method, className: 'GeneratedTests', usedPageObjects: pageNames, unmappedSteps: unmapped, notes, code: lines.join('\n') };
 }

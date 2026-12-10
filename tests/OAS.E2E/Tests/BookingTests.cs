@@ -4,7 +4,7 @@ using OAS.E2E.Pages;
 
 namespace OAS.E2E.Tests;
 
-/// <summary>EP-05 Appointment Booking (US-11 .. US-14). TC-27 is manual (keyboard / screen-reader).</summary>
+/// <summary>EP-05 Appointment Booking (US-11 .. US-14).</summary>
 [TestFixture]
 [Category("EP-05")]
 public class BookingTests : BaseTest
@@ -108,5 +108,30 @@ public class BookingTests : BaseTest
 
         await Expect(confirm.ErrorAlert).ToHaveTextAsync("Reason must be 200 characters or fewer");
         await Expect(confirm.ConfirmedHeading).ToHaveCountAsync(0);
+    }
+
+    [Test, Property("TestCase", "TC-27"), Property("Story", "US-11")]
+    public async Task TC27_BookingFlowCompletableWithKeyboardOnly()
+    {
+        await SignInAsync(Accounts.Patient1);
+        var slots = new SlotPickerPage(Page);
+        await slots.GotoAsync(Providers.SmithId, Day(1));
+        await Expect(slots.SlotButtons.First).ToBeVisibleAsync();
+
+        // Reach the 11:00 slot using only Tab / Enter.
+        await TabToAsync("document.activeElement.getAttribute('aria-label') && document.activeElement.getAttribute('aria-label').startsWith('Book 11:00')");
+        await Page.Keyboard.PressAsync("Enter");
+        var confirm = new BookingConfirmationPage(Page);
+        await Expect(confirm.MainHeading).ToHaveTextAsync("Confirm your booking");
+        await Expect(confirm.Details).ToContainTextAsync("Provider");
+
+        await TabToAsync("document.activeElement.id === 'reason'");
+        await Page.Keyboard.TypeAsync("Keyboard-only booking");
+        await TabToAsync("document.activeElement.innerText.trim() === 'Confirm booking'");
+        await Page.Keyboard.PressAsync("Enter");
+
+        await Expect(confirm.ConfirmedHeading).ToBeVisibleAsync();
+        // The result is exposed as role=status so assistive technology announces it.
+        await Expect(confirm.StatusMessage).ToContainTextAsync("Your appointment is booked");
     }
 }

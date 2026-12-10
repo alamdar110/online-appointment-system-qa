@@ -1,6 +1,6 @@
 # Defect Log
 
-Source: failing run 'run-2-fault-injected' (reports/run-2-fault-injected/report.html and results.trx; 34/36 passed). The fault was INJECTED DELIBERATELY for Phase 7 by removing the slot-conflict check from Store.book() (fault-injection/remove-slot-conflict-check.patch), so DEF-001 is a seeded defect, not a naturally occurring one. Drafts were produced by the Defect-Analysis Agent (reports/agents/03-defect-drafts.json: DEF-DRAFT-01, DEF-DRAFT-02) and then reviewed and corrected by the AI assistant (Claude), not by a human tester. DEF-002 was found during that review of the TC-23 failure screenshot and the confirm page source; it exists in the unmodified baseline app.
+Source: failing run 'run-2-fault-injected' (reports/run-2-fault-injected/report.html and results.trx; 38/40 passed). The fault was INJECTED DELIBERATELY for Phase 7 by removing the slot-conflict check from Store.book() (fault-injection/remove-slot-conflict-check.patch), so DEF-001 is a seeded defect, not a naturally occurring one. Drafts were produced by the Defect-Analysis Agent (reports/agents/03-defect-drafts.json: DEF-DRAFT-01, DEF-DRAFT-02) and then reviewed and corrected by the AI assistant (Claude), not by a human tester. DEF-002 was found during that review of the TC-23 failure screenshot and the confirm page source; it exists in the unmodified baseline app.
 
 ## DEF-001 - A slot that is already booked can be booked again by a second patient (double booking)
 

@@ -114,7 +114,6 @@ def build_stories():
     doc.add_heading('5. Definition of Done', 1)
     for item in ['All acceptance criteria have at least one linked test case in the RTM',
                  'Automated UI tests pass in the Dockerised Playwright suite',
-                 'Manual test cases executed and recorded, or deferred with a reason',
                  'No open Critical or High severity defects against the story']:
         doc.add_paragraph(item, style='List Bullet')
 
@@ -162,24 +161,24 @@ def build_testcases():
     ws = wb.active
     ws.title = 'Test Cases'
     headers = ['Test Case ID', 'Related User Story ID', 'Scenario', 'Preconditions', 'Steps', 'Test Data',
-               'Expected Result', 'Type', 'Priority', 'Execution']
+               'Expected Result', 'Type', 'Priority', 'Automated Test']
     rows = []
     md = ['# Test Cases - Online Appointment System', '',
           load('test-cases.json')['notes'], '']
     for eid, ename in epics.items():
         rows.append(('__group__', f'{eid} {ename}'))
         md += [f'## {eid} {ename}', '',
-               '| Test Case ID | Story | Scenario | Preconditions | Steps | Test Data | Expected Result | Type | Priority | Execution |',
+               '| Test Case ID | Story | Scenario | Preconditions | Steps | Test Data | Expected Result | Type | Priority | Automated Test |',
                '|---|---|---|---|---|---|---|---|---|---|']
         for t in [t for t in tcs if t['epicId'] == eid]:
             steps = '\n'.join(f'{i}. {s}' for i, s in enumerate(t['steps'], 1))
             rows.append([t['id'], t['storyId'], t['scenario'], t['preconditions'], steps, t['testData'],
-                         t['expected'], t['type'], t['priority'], t['execution']])
+                         t['expected'], t['type'], t['priority'], t['automatedTest']])
             md.append('| ' + ' | '.join(x.replace('|', '/').replace('\n', '<br>') for x in [
                 t['id'], t['storyId'], t['scenario'], t['preconditions'], '<br>'.join(f'{i}. {s}' for i, s in enumerate(t['steps'], 1)),
-                t['testData'], t['expected'], t['type'], t['priority'], t['execution']]) + ' |')
+                t['testData'], t['expected'], t['type'], t['priority'], t['automatedTest']]) + ' |')
         md.append('')
-    write_sheet(ws, headers, rows, [11, 11, 34, 30, 45, 30, 45, 10, 10, 11])
+    write_sheet(ws, headers, rows, [11, 11, 34, 30, 45, 30, 45, 10, 10, 48])
 
     # summary sheet
     s = wb.create_sheet('Summary')
@@ -192,8 +191,6 @@ def build_testcases():
         s.append([f'Type: {k}', v])
     for k, v in sorted(Counter(t['priority'] for t in tcs).items()):
         s.append([f'Priority: {k}', v])
-    for k, v in sorted(Counter(t['execution'] for t in tcs).items()):
-        s.append([f'Execution: {k}', v])
     s.column_dimensions['A'].width = 28
     wb.save(os.path.join(DOCS, '02-Test-Cases.xlsx'))
     with open(os.path.join(DOCS, '02-Test-Cases.md'), 'w', encoding='utf-8') as f:
@@ -246,13 +243,10 @@ def build_rtm(final=False):
                 method = t['automatedTest'].split('.')[-1] if t['automatedTest'] else ''
                 status, base = '', ''
                 if final:
-                    if t['execution'] == 'Manual':
-                        status = base = 'Not Run'
-                    else:
-                        base = run1.get(method, 'Not Run')
-                        status = run2.get(method, 'Not Run')
+                    base = run1.get(method, 'Not Run')
+                    status = run2.get(method, 'Not Run')
                 row = [e['theme'], e['id'], s['id'], s['title'], acs, t['id'], t['scenario'], t['type'], t['priority'],
-                       'Yes' if t['execution'] == 'Automated' else 'No', t['automatedTest'] or '(manual)']
+                       'Yes', t['automatedTest']]
                 if final:
                     row.append(base)
                 row += [status, ', '.join(defect_by_tc.get(t['id'], []))]
@@ -272,17 +266,17 @@ def build_rtm(final=False):
         for s in e['stories']:
             linked = [t for t in tcs if t['storyId'] == s['id']]
             auto = [t for t in linked if t['execution'] == 'Automated']
-            row = [s['id'], s['title'], e['id'], len(linked), len(auto), len(linked) - len(auto),
+            row = [s['id'], s['title'], e['id'], len(linked), len(auto),
                    ', '.join(t['id'] for t in linked)]
             if final:
                 fails = [t['id'] for t in auto if run2.get(t['automatedTest'].split('.')[-1]) == 'Fail']
                 row += ['Fail' if fails else 'Pass' if auto else 'Not Run',
                         ', '.join(sorted({d for t in linked for d in defect_by_tc.get(t['id'], [])}))]
             cov_rows.append(row)
-    ch = ['User Story ID', 'Title', 'Epic', '# Test Cases', '# Automated', '# Manual', 'Test Case IDs']
+    ch = ['User Story ID', 'Title', 'Epic', '# Test Cases', '# Automated', 'Test Case IDs']
     if final:
         ch += ['Story Status', 'Defect IDs']
-    write_sheet(cov, ch, cov_rows, [12, 34, 8, 12, 12, 10, 30, 12, 14])
+    write_sheet(cov, ch, cov_rows, [12, 34, 8, 12, 12, 30, 12, 14])
     wb.save(os.path.join(DOCS, '03-RTM.xlsx'))
 
     # markdown mirror

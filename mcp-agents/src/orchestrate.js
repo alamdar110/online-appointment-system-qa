@@ -55,14 +55,14 @@ export async function runScaffold(design) {
   const client = await connect('automation-server.js');
   try {
     const drafts = [];
-    for (const tc of design.testCases.filter((t) => t.execution !== 'Manual')) {
+    for (const tc of design.testCases) {
       drafts.push({ tc: tc.id, ...(await call(client, 'scaffold_test', { testCase: tc })) });
     }
     const body = drafts.map((d) => `// ${d.tc}  pages: ${d.usedPageObjects.join(', ')}  unmapped steps: ${d.unmappedSteps.length}\n${d.code}`).join('\n\n');
     const file = write('02-scaffolds/GeneratedTests.cs.txt', `// AGENT DRAFTS - not compiled. Review, complete the TODOs and move into tests/OAS.E2E/Tests.\n\n${body}\n`);
     write('02-scaffolds/summary.json', drafts.map(({ code, ...rest }) => rest));
     const withTodos = drafts.filter((d) => d.unmappedSteps.length).length;
-    console.log(`[agent 2] scaffold_test: ${drafts.length} NUnit method drafts (${withTodos} need manual TODO completion) -> ${file}`);
+    console.log(`[agent 2] scaffold_test: ${drafts.length} NUnit method drafts (${withTodos} need TODO completion) -> ${file}`);
     return drafts;
   } finally { await client.close(); }
 }
