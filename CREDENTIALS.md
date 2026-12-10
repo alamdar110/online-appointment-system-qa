@@ -35,6 +35,39 @@ Run the full Playwright suite (needs the app up):
 wsl --cd ~/projects/online-appointment-system-qa -e bash scripts/run-tests.sh run-3-demo
 ```
 
+## Commands for the WSL Ubuntu terminal (if you open Ubuntu directly)
+
+Open the Ubuntu app, then:
+
+```bash
+cd ~/projects/online-appointment-system-qa
+```
+
+Boot up (app on http://localhost:3300):
+```bash
+bash scripts/up.sh
+```
+
+Boot down:
+```bash
+bash scripts/down.sh
+```
+
+Other useful commands (same folder):
+```bash
+bash scripts/run-tests.sh run-3-demo      # run all 40 Playwright tests (app must be up) -> reports/run-3-demo/
+bash scripts/run-both.sh                  # baseline + fault-injected runs (about 3 min)
+bash scripts/mcp.sh selftest              # MCP agents self-test
+bash scripts/smoke.sh                     # quick API check of the running app
+docker ps                                 # see running containers
+```
+
+First time on a new machine only:
+```bash
+docker compose --profile tools build workbench
+bash scripts/install-mcp-deps.sh
+```
+
 Notes
 - Data is in memory: it resets every time the app container restarts.
 - Jira API token is NOT stored here. It lives only in `.env.jira` (gitignored); revoke it at https://id.atlassian.com/manage-profile/security/api-tokens.
