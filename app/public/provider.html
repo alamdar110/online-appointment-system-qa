@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My schedule - MediBook</title>
+  <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<header id="nav"></header>
+<main class="container">
+  <h1 class="h3 mb-3">My schedule</h1>
+  <div id="alerts" aria-live="polite"></div>
+  <div id="content">
+    <section class="mb-4" aria-labelledby="add-h">
+      <h2 class="h5" id="add-h">Add availability</h2>
+      <form id="slot-form" class="row g-3 align-items-end" aria-label="Add availability">
+        <div class="col-md-4"><label for="slot-date" class="form-label">Slot date</label><input id="slot-date" type="date" class="form-control"></div>
+        <div class="col-md-3"><label for="slot-time" class="form-label">Slot time</label><input id="slot-time" type="time" class="form-control" step="1800"></div>
+        <div class="col-md-3"><button type="submit" class="btn btn-primary">Add slot</button></div>
+      </form>
+    </section>
+    <section aria-labelledby="appt-h">
+      <h2 class="h5" id="appt-h">Booked appointments</h2>
+      <div id="table-wrap"></div>
+    </section>
+  </div>
+</main>
+<script src="/js/common.js"></script>
+<script>
+  async function render() {
+    const { appointments } = await OAS.api('/api/provider/appointments');
+    const wrap = document.getElementById('table-wrap');
+    if (!appointments.length) { wrap.innerHTML = '<p>No appointments booked yet.</p>'; return; }
+    wrap.innerHTML = `<table class="table table-striped" aria-label="Schedule">
+      <thead><tr><th scope="col">Reference</th><th scope="col">Patient</th><th scope="col">Date</th><th scope="col">Time</th><th scope="col">Status</th><th scope="col">Reason</th></tr></thead>
+      <tbody>${appointments.map((a) => `<tr><td>${a.reference}</td><td>${OAS.esc(a.patientName)}</td><td>${a.date}</td><td>${a.time}</td><td>${a.status}</td><td>${OAS.esc(a.reason)}</td></tr>`).join('')}</tbody></table>`;
+  }
+  (async () => {
+    const user = await OAS.requireUser(['Provider']);
+    if (!user) return;
+    await render();
+    document.getElementById('slot-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      OAS.clearAlert();
+      try {
+        const { slot } = await OAS.api('/api/provider/slots', { method: 'POST', body: { date: document.getElementById('slot-date').value, time: document.getElementById('slot-time').value } });
+        OAS.showAlert(`Slot added for ${slot.date} at ${slot.time}.`, 'success');
+      } catch (err) {
+        OAS.showAlert(err.message);
+      }
+    });
+  })();
+</script>
+</body>
+</html>

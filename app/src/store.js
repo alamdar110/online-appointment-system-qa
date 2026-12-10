@@ -1,0 +1,282 @@
+'use strict';
+// In-memory data store + business rules for the Online Appointment System.
+// Deliberately simple: this is a system under test, not a production app.
+
+const crypto = require('crypto');
+
+const CANCEL_CUTOFF_MINUTES = 120; // cancel allowed up to 2 hours before start
+const SLOT_HOURS = [9, 10, 11, 12, 13, 14, 15, 16];
+const DAYS_AHEAD = 7;
+
+class AppError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+  }
+}
+
+const pad = (n) => String(n).padStart(2, '0');
+const toDateStr = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const toTimeStr = (d) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const parseLocal = (date, time) => {
+  const [y, m, d] = date.split('-').map(Number);
+  const [hh, mm] = time.split(':').map(Number);
+  return new Date(y, m - 1, d, hh, mm, 0, 0);
+};
+const hashPassword = (pw) => crypto.createHash('sha256').update(pw).digest('hex');
+
+const SEED_USERS = [
+  { id: 'u-pat-1', role: 'Patient', name: 'Ali Khan', email: 'patient1@demo.test', password: 'Passw0rd!' },
+  { id: 'u-pat-2', role: 'Patient', name: 'Sara Ahmed', email: 'patient2@demo.test', password: 'Passw0rd!' },
+  { id: 'u-prv-1', role: 'Provider', name: 'Dr. John Smith', email: 'dr.smith@demo.test', password: 'Passw0rd!', providerId: 'p-1' },
+  { id: 'u-prv-2', role: 'Provider', name: 'Dr. Emily Lee', email: 'dr.lee@demo.test', password: 'Passw0rd!', providerId: 'p-2' },
+  { id: 'u-prv-3', role: 'Provider', name: 'Dr. Raj Patel', email: 'dr.patel@demo.test', password: 'Passw0rd!', providerId: 'p-3' },
+  { id: 'u-prv-4', role: 'Provider', name: 'Dr. Ayesha Khan', email: 'dr.khan@demo.test', password: 'Passw0rd!', providerId: 'p-4' },
+  { id: 'u-adm-1', role: 'Admin', name: 'Site Admin', email: 'admin@demo.test', password: 'Admin#2026' },
+];
+
+const SEED_PROVIDERS = [
+  { id: 'p-1', name: 'Dr. John Smith', specialty: 'Cardiology', location: 'Karachi Heart Centre' },
+  { id: 'p-2', name: 'Dr. Emily Lee', specialty: 'Dermatology', location: 'Skin Care Clinic' },
+  { id: 'p-3', name: 'Dr. Raj Patel', specialty: 'Cardiology', location: 'City Hospital' },
+  { id: 'p-4', name: 'Dr. Ayesha Khan', specialty: 'Pediatrics', location: 'Children First Clinic' },
+];
+
+class Store {
+  constructor(clock = () => new Date()) {
+    this.now = clock;
+    this.reset();
+  }
+
+  reset() {
+    this.users = SEED_USERS.map((u) => ({ ...u, passwordHash: hashPassword(u.password), password: undefined }));
+    this.providers = SEED_PROVIDERS.map((p) => ({ ...p }));
+    this.slots = [];
+    this.appointments = [];
+    this.sessions = new Map();
+    this.apptSeq = 1000;
+    const today = this.now();
+    for (const p of this.providers) {
+      for (let day = 0; day <= DAYS_AHEAD; day++) {
+        const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + day);
+        for (const h of SLOT_HOURS) {
+          this.addSlotInternal(p.id, toDateStr(d), `${pad(h)}:00`);
+        }
+      }
+    }
+  }
+
+  addSlotInternal(providerId, date, time) {
+    const slot = { id: `${providerId}_${date}_${time.replace(':', '')}`, providerId, date, time, start: parseLocal(date, time) };
+    this.slots.push(slot);
+    return slot;
+  }
+
+  // ---------- helpers ----------
+  publicUser(u) {
+    return u && { id: u.id, name: u.name, email: u.email, role: u.role, providerId: u.providerId };
+  }
+  provider(id) {
+    return this.providers.find((p) => p.id === id);
+  }
+  activeAppointmentForSlot(slotId) {
+    return this.appointments.find((a) => a.slotId === slotId && a.status === 'Booked');
+  }
+  isOpen(slot) {
+    return slot.start > this.now() && !this.activeAppointmentForSlot(slot.id);
+  }
+  apptView(a) {
+    const slot = this.slots.find((s) => s.id === a.slotId);
+    const prov = this.provider(slot.providerId);
+    const patient = this.users.find((u) => u.id === a.patientId);
+    let status = a.status;
+    if (status === 'Booked' && slot.start <= this.now()) status = 'Completed';
+    return {
+      id: a.id,
+      reference: a.reference,
+      status,
+      reason: a.reason,
+      date: slot.date,
+      time: slot.time,
+      start: slot.start.toISOString(),
+      providerId: prov.id,
+      providerName: prov.name,
+      specialty: prov.specialty,
+      location: prov.location,
+      patientName: patient ? patient.name : 'Unknown',
+      patientEmail: patient ? patient.email : '',
+      createdAt: a.createdAt,
+      cancelledAt: a.cancelledAt || null,
+      canCancel: a.status === 'Booked' && slot.start - this.now() >= CANCEL_CUTOFF_MINUTES * 60000,
+    };
+  }
+
+  // ---------- auth ----------
+  login(email, password) {
+    if (!email || !password) throw new AppError(400, 'Email and password are required');
+    const u = this.users.find((x) => x.email.toLowerCase() === String(email).trim().toLowerCase());
+    if (!u || u.passwordHash !== hashPassword(password)) throw new AppError(401, 'Invalid email or password');
+    const token = crypto.randomBytes(24).toString('hex');
+    this.sessions.set(token, u.id);
+    return { token, user: this.publicUser(u) };
+  }
+  logout(token) {
+    this.sessions.delete(token);
+  }
+  userForToken(token) {
+    const id = token && this.sessions.get(token);
+    return id ? this.users.find((u) => u.id === id) : null;
+  }
+  register({ name, email, password }) {
+    name = String(name || '').trim();
+    email = String(email || '').trim().toLowerCase();
+    if (!name || !email || !password) throw new AppError(400, 'Name, email and password are required');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new AppError(400, 'Please enter a valid email address');
+    if (String(password).length < 8) throw new AppError(400, 'Password must be at least 8 characters');
+    if (this.users.some((u) => u.email === email)) throw new AppError(409, 'An account with this email already exists');
+    const u = { id: `u-pat-${crypto.randomBytes(4).toString('hex')}`, role: 'Patient', name, email, passwordHash: hashPassword(password) };
+    this.users.push(u);
+    return this.publicUser(u);
+  }
+
+  // ---------- search ----------
+  specialties() {
+    return [...new Set(this.providers.map((p) => p.specialty))].sort();
+  }
+  searchProviders({ specialty, date }) {
+    if (date) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new AppError(400, 'Please enter a valid date');
+      if (date < toDateStr(this.now())) throw new AppError(400, 'Date cannot be in the past');
+    }
+    return this.providers
+      .filter((p) => !specialty || p.specialty.toLowerCase() === String(specialty).toLowerCase())
+      .map((p) => {
+        const open = this.slots.filter((s) => s.providerId === p.id && (!date || s.date === date) && this.isOpen(s));
+        return { ...p, openSlots: open.length };
+      })
+      .filter((p) => p.openSlots > 0);
+  }
+  openSlots(providerId, date) {
+    const p = this.provider(providerId);
+    if (!p) throw new AppError(404, 'Provider not found');
+    return {
+      provider: p,
+      slots: this.slots
+        .filter((s) => s.providerId === providerId && (!date || s.date === date) && this.isOpen(s))
+        .sort((a, b) => a.start - b.start)
+        .map((s) => ({ id: s.id, date: s.date, time: s.time })),
+    };
+  }
+  slotDetails(slotId) {
+    const s = this.slots.find((x) => x.id === slotId);
+    if (!s) throw new AppError(404, 'Slot not found');
+    const p = this.provider(s.providerId);
+    return { id: s.id, date: s.date, time: s.time, providerId: p.id, providerName: p.name, specialty: p.specialty, location: p.location, open: this.isOpen(s) };
+  }
+
+  // ---------- booking ----------
+  book(user, { slotId, reason }) {
+    if (!user || user.role !== 'Patient') throw new AppError(403, 'Only patients can book appointments');
+    const slot = this.slots.find((s) => s.id === slotId);
+    if (!slot) throw new AppError(404, 'Slot not found');
+    if (slot.start <= this.now()) throw new AppError(400, 'Cannot book a slot in the past');
+    reason = String(reason || '').trim();
+    if (reason.length > 200) throw new AppError(400, 'Reason must be 200 characters or fewer');
+    // Slot-conflict check: a slot can hold only one active appointment.
+    if (this.activeAppointmentForSlot(slot.id)) {
+      throw new AppError(409, 'This slot is no longer available. Please choose another time.');
+    }
+    // Patient double-booking check: one active appointment per patient per start time.
+    const clash = this.appointments.find((a) => {
+      if (a.patientId !== user.id || a.status !== 'Booked') return false;
+      const s = this.slots.find((x) => x.id === a.slotId);
+      return s.start.getTime() === slot.start.getTime();
+    });
+    if (clash) throw new AppError(409, 'You already have an appointment at this time');
+    const appt = {
+      id: `a-${++this.apptSeq}`,
+      reference: `APT-${this.apptSeq}`,
+      slotId: slot.id,
+      patientId: user.id,
+      reason,
+      status: 'Booked',
+      createdAt: this.now().toISOString(),
+    };
+    this.appointments.push(appt);
+    return this.apptView(appt);
+  }
+
+  cancel(user, apptId) {
+    const a = this.appointments.find((x) => x.id === apptId);
+    if (!a) throw new AppError(404, 'Appointment not found');
+    if (!user || a.patientId !== user.id) throw new AppError(403, 'You can only cancel your own appointments');
+    if (a.status === 'Cancelled') throw new AppError(400, 'Appointment is already cancelled');
+    const slot = this.slots.find((s) => s.id === a.slotId);
+    const minutesLeft = (slot.start - this.now()) / 60000;
+    if (minutesLeft < CANCEL_CUTOFF_MINUTES) {
+      throw new AppError(400, 'Appointments can only be cancelled at least 2 hours before the start time');
+    }
+    a.status = 'Cancelled';
+    a.cancelledAt = this.now().toISOString();
+    return this.apptView(a);
+  }
+
+  myAppointments(user) {
+    return this.appointments
+      .filter((a) => a.patientId === user.id)
+      .map((a) => this.apptView(a))
+      .sort((x, y) => x.start.localeCompare(y.start));
+  }
+
+  // ---------- provider ----------
+  providerSchedule(user, date) {
+    if (!user || user.role !== 'Provider') throw new AppError(403, 'Provider access required');
+    return this.appointments
+      .map((a) => this.apptView(a))
+      .filter((v) => v.providerId === user.providerId && (!date || v.date === date))
+      .sort((x, y) => x.start.localeCompare(y.start));
+  }
+  addProviderSlot(user, { date, time }) {
+    if (!user || user.role !== 'Provider') throw new AppError(403, 'Provider access required');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '') || !/^\d{2}:\d{2}$/.test(time || '')) throw new AppError(400, 'Date and time are required');
+    const start = parseLocal(date, time);
+    if (start <= this.now()) throw new AppError(400, 'Cannot add a slot in the past');
+    if (this.slots.some((s) => s.providerId === user.providerId && s.date === date && s.time === time)) {
+      throw new AppError(409, 'A slot already exists at this date and time');
+    }
+    const s = this.addSlotInternal(user.providerId, date, time);
+    return { id: s.id, date: s.date, time: s.time };
+  }
+
+  // ---------- admin ----------
+  allAppointments(user, status) {
+    if (!user || user.role !== 'Admin') throw new AppError(403, 'Admin access required');
+    return this.appointments
+      .map((a) => this.apptView(a))
+      .filter((v) => !status || v.status === status)
+      .sort((x, y) => x.start.localeCompare(y.start));
+  }
+
+  // ---------- test support ----------
+  createAppointmentAt({ patientEmail, providerId, minutesFromNow }) {
+    const user = this.users.find((u) => u.email === patientEmail);
+    if (!user) throw new AppError(404, 'Patient not found');
+    if (!this.provider(providerId)) throw new AppError(404, 'Provider not found');
+    const start = new Date(this.now().getTime() + Number(minutesFromNow) * 60000);
+    start.setSeconds(0, 0);
+    const slot = this.addSlotInternal(providerId, toDateStr(start), toTimeStr(start));
+    const appt = {
+      id: `a-${++this.apptSeq}`,
+      reference: `APT-${this.apptSeq}`,
+      slotId: slot.id,
+      patientId: user.id,
+      reason: 'Seeded by test support',
+      status: 'Booked',
+      createdAt: this.now().toISOString(),
+    };
+    this.appointments.push(appt);
+    return this.apptView(appt);
+  }
+}
+
+module.exports = { Store, AppError, toDateStr, CANCEL_CUTOFF_MINUTES };

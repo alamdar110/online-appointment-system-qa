@@ -1,0 +1,30 @@
+name: oas-qa
+services:
+  app:
+    build: ./app
+    image: oas-app:latest
+    environment:
+      TEST_SUPPORT: "1"
+      TZ: UTC
+    ports:
+      - "3300:3000"   # host port 3300 to avoid clashing with other local projects
+
+  workbench:
+    build:
+      context: .
+      dockerfile: docker/workbench.Dockerfile
+    image: oas-workbench:latest
+    working_dir: /work
+    volumes:
+      - .:/work
+      - nuget-cache:/root/.nuget/packages
+    environment:
+      BASE_URL: http://app:3000
+      TZ: UTC
+    depends_on:
+      app:
+        condition: service_healthy
+    profiles: ["tools"]
+
+volumes:
+  nuget-cache:

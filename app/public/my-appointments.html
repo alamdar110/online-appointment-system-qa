@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My appointments - MediBook</title>
+  <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<header id="nav"></header>
+<main class="container">
+  <h1 class="h3 mb-3">My appointments</h1>
+  <div id="alerts" aria-live="polite"></div>
+  <div id="content"><div id="table-wrap"></div></div>
+</main>
+<script src="/js/common.js"></script>
+<script>
+  const BADGE = { Booked: 'primary', Cancelled: 'secondary', Completed: 'success' };
+  async function render() {
+    const wrap = document.getElementById('table-wrap');
+    const { appointments } = await OAS.api('/api/appointments/mine');
+    if (!appointments.length) {
+      wrap.innerHTML = '<p>You have no appointments yet. <a href="/search">Find a provider</a></p>';
+      return;
+    }
+    wrap.innerHTML = `<table class="table table-striped align-middle" aria-label="My appointments">
+      <thead><tr><th scope="col">Reference</th><th scope="col">Provider</th><th scope="col">Specialty</th><th scope="col">Date</th><th scope="col">Time</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+      <tbody>${appointments.map((a) => `<tr>
+        <td>${a.reference}</td><td>${OAS.esc(a.providerName)}</td><td>${OAS.esc(a.specialty)}</td><td>${a.date}</td><td>${a.time}</td>
+        <td><span class="badge text-bg-${BADGE[a.status]}">${a.status}</span></td>
+        <td>${a.status === 'Booked' ? `<button type="button" class="btn btn-sm btn-outline-danger" data-id="${a.id}" data-ref="${a.reference}" aria-label="Cancel ${a.reference}">Cancel</button>` : ''}</td>
+      </tr>`).join('')}</tbody></table>`;
+    wrap.querySelectorAll('button[data-id]').forEach((b) => b.addEventListener('click', async () => {
+      OAS.clearAlert();
+      try {
+        await OAS.api(`/api/appointments/${b.dataset.id}/cancel`, { method: 'POST' });
+        await render();
+        OAS.showAlert(`Appointment ${b.dataset.ref} cancelled.`, 'success');
+      } catch (err) {
+        OAS.showAlert(err.message);
+      }
+    }));
+  }
+  (async () => {
+    const user = await OAS.requireUser(['Patient']);
+    if (user) await render();
+  })();
+</script>
+</body>
+</html>

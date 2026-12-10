@@ -1,0 +1,15 @@
+{
+  "name": "online-appointment-system",
+  "version": "1.0.0",
+  "description": "Minimal Online Appointment System - system under test for the AQA final project",
+  "main": "src/server.js",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "bootstrap": "5.3.3",
+    "express": "4.21.2"
+  }
+}

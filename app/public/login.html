@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in - MediBook</title>
+  <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<header id="nav"></header>
+<main class="container" style="max-width:480px">
+  <h1 class="h3 mb-3">Sign in</h1>
+  <div id="alerts" aria-live="polite"></div>
+  <div id="content">
+    <form id="login-form" novalidate aria-label="Sign in form">
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input id="email" name="email" type="email" class="form-control" autocomplete="username" required>
+      </div>
+      <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input id="password" name="password" type="password" class="form-control" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Sign in</button>
+    </form>
+    <p class="mt-3">New patient? <a href="/register">Create an account</a></p>
+    <details class="mt-4 small text-muted"><summary>Demo accounts</summary>
+      <ul><li>Patient: patient1@demo.test / Passw0rd!</li><li>Provider: dr.smith@demo.test / Passw0rd!</li><li>Admin: admin@demo.test / Admin#2026</li></ul>
+    </details>
+  </div>
+</main>
+<script src="/js/common.js"></script>
+<script>
+  const HOME = { Patient: '/search', Provider: '/provider', Admin: '/admin' };
+  OAS.renderNav(null);
+  document.getElementById('login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    OAS.clearAlert();
+    try {
+      const { user } = await OAS.api('/api/login', { method: 'POST', body: { email: e.target.email.value, password: e.target.password.value } });
+      const next = OAS.qs('next');
+      location.href = next && next.startsWith('/') ? next : HOME[user.role];
+    } catch (err) {
+      OAS.showAlert(err.message);
+    }
+  });
+</script>
+</body>
+</html>

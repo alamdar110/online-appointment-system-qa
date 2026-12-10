@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confirm booking - MediBook</title>
+  <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<header id="nav"></header>
+<main class="container" style="max-width:640px">
+  <h1 class="h3 mb-3" id="page-title">Confirm your booking</h1>
+  <div id="alerts" aria-live="polite"></div>
+  <div id="content">
+    <dl class="row" id="slot-details" aria-label="Appointment details"></dl>
+    <form id="confirm-form" aria-label="Confirm booking">
+      <div class="mb-3">
+        <label for="reason" class="form-label">Reason for visit (optional)</label>
+        <textarea id="reason" class="form-control" rows="3" maxlength="250"></textarea>
+        <div class="form-text">Maximum 200 characters.</div>
+      </div>
+      <button type="submit" class="btn btn-primary">Confirm booking</button>
+      <a class="btn btn-link" href="/search">Cancel</a>
+    </form>
+  </div>
+</main>
+<script src="/js/common.js"></script>
+<script>
+  (async () => {
+    const user = await OAS.requireUser(['Patient']);
+    if (!user) return;
+    const slotId = OAS.qs('slotId');
+    try {
+      const { slot } = await OAS.api(`/api/slots/${encodeURIComponent(slotId)}`);
+      document.getElementById('slot-details').innerHTML = `
+        <dt class="col-sm-4">Provider</dt><dd class="col-sm-8">${OAS.esc(slot.providerName)}</dd>
+        <dt class="col-sm-4">Specialty</dt><dd class="col-sm-8">${OAS.esc(slot.specialty)}</dd>
+        <dt class="col-sm-4">Location</dt><dd class="col-sm-8">${OAS.esc(slot.location)}</dd>
+        <dt class="col-sm-4">Date</dt><dd class="col-sm-8">${slot.date}</dd>
+        <dt class="col-sm-4">Time</dt><dd class="col-sm-8">${slot.time}</dd>`;
+      if (!slot.open) OAS.showAlert('This slot is no longer available. Please choose another time.');
+    } catch (err) {
+      OAS.showAlert(err.message);
+      document.getElementById('confirm-form').hidden = true;
+      return;
+    }
+    document.getElementById('confirm-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      OAS.clearAlert();
+      try {
+        const { appointment } = await OAS.api('/api/appointments', { method: 'POST', body: { slotId, reason: document.getElementById('reason').value } });
+        document.getElementById('page-title').textContent = 'Booking confirmed';
+        document.getElementById('content').innerHTML = `
+          <div class="alert alert-success" role="status">Your appointment is booked. Reference: <strong data-testid="booking-reference">${appointment.reference}</strong></div>
+          <dl class="row" aria-label="Booked appointment">
+            <dt class="col-sm-4">Provider</dt><dd class="col-sm-8">${OAS.esc(appointment.providerName)}</dd>
+            <dt class="col-sm-4">Date</dt><dd class="col-sm-8">${appointment.date}</dd>
+            <dt class="col-sm-4">Time</dt><dd class="col-sm-8">${appointment.time}</dd>
+            <dt class="col-sm-4">Status</dt><dd class="col-sm-8">${appointment.status}</dd>
+          </dl>
+          <a class="btn btn-primary" href="/my-appointments">View my appointments</a>`;
+      } catch (err) {
+        OAS.showAlert(err.message);
+      }
+    });
+  })();
+</script>
+</body>
+</html>

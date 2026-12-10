@@ -1,0 +1,8 @@
+node_modules/
+bin/
+obj/
+*.swp
+.vs/
+.idea/
+tests/**/TestResults/
+reports/_tmp/

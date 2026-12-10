@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin dashboard - MediBook</title>
+  <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<header id="nav"></header>
+<main class="container">
+  <h1 class="h3 mb-3">Admin dashboard</h1>
+  <div id="alerts" aria-live="polite"></div>
+  <div id="content">
+    <section aria-label="Summary" class="row g-3 mb-4" id="summary"></section>
+    <form class="row g-3 align-items-end mb-3" id="filter-form" aria-label="Filter appointments">
+      <div class="col-md-4"><label for="status" class="form-label">Status</label>
+        <select id="status" class="form-select">
+          <option value="">All statuses</option><option>Booked</option><option>Cancelled</option><option>Completed</option>
+        </select></div>
+      <div class="col-md-3"><button type="submit" class="btn btn-secondary">Apply filter</button></div>
+    </form>
+    <div id="table-wrap"></div>
+  </div>
+</main>
+<script src="/js/common.js"></script>
+<script>
+  async function render() {
+    const all = (await OAS.api('/api/admin/appointments')).appointments;
+    const count = (s) => all.filter((a) => a.status === s).length;
+    document.getElementById('summary').innerHTML = [['Total', all.length], ['Booked', count('Booked')], ['Cancelled', count('Cancelled')], ['Completed', count('Completed')]]
+      .map(([k, v]) => `<div class="col-6 col-md-3"><div class="card text-center"><div class="card-body"><div class="text-muted">${k}</div><div class="fs-3" aria-label="${k} appointments">${v}</div></div></div></div>`).join('');
+    const status = document.getElementById('status').value;
+    const { appointments } = await OAS.api(`/api/admin/appointments${status ? `?status=${status}` : ''}`);
+    const wrap = document.getElementById('table-wrap');
+    if (!appointments.length) { wrap.innerHTML = '<p>No appointments found.</p>'; return; }
+    wrap.innerHTML = `<table class="table table-striped" aria-label="All appointments">
+      <thead><tr><th scope="col">Reference</th><th scope="col">Patient</th><th scope="col">Provider</th><th scope="col">Specialty</th><th scope="col">Date</th><th scope="col">Time</th><th scope="col">Status</th></tr></thead>
+      <tbody>${appointments.map((a) => `<tr><td>${a.reference}</td><td>${OAS.esc(a.patientName)}</td><td>${OAS.esc(a.providerName)}</td><td>${OAS.esc(a.specialty)}</td><td>${a.date}</td><td>${a.time}</td><td>${a.status}</td></tr>`).join('')}</tbody></table>`;
+  }
+  (async () => {
+    const user = await OAS.requireUser(['Admin']);
+    if (!user) return;
+    await render();
+    document.getElementById('filter-form').addEventListener('submit', (e) => { e.preventDefault(); render(); });
+  })();
+</script>
+</body>
+</html>

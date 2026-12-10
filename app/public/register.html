@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account - MediBook</title>
+  <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<header id="nav"></header>
+<main class="container" style="max-width:480px">
+  <h1 class="h3 mb-3">Create patient account</h1>
+  <div id="alerts" aria-live="polite"></div>
+  <div id="content">
+    <form id="register-form" novalidate aria-label="Registration form">
+      <div class="mb-3"><label for="name" class="form-label">Full name</label><input id="name" class="form-control" required></div>
+      <div class="mb-3"><label for="email" class="form-label">Email</label><input id="email" type="email" class="form-control" required></div>
+      <div class="mb-3"><label for="password" class="form-label">Password</label><input id="password" type="password" class="form-control" required>
+        <div class="form-text">At least 8 characters.</div></div>
+      <button type="submit" class="btn btn-primary w-100">Create account</button>
+    </form>
+  </div>
+</main>
+<script src="/js/common.js"></script>
+<script>
+  OAS.renderNav(null);
+  document.getElementById('register-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    OAS.clearAlert();
+    try {
+      await OAS.api('/api/register', { method: 'POST', body: { name: e.target.name.value, email: e.target.email.value, password: e.target.password.value } });
+      e.target.reset();
+      OAS.showAlert('Account created. You can now sign in.', 'success');
+    } catch (err) {
+      OAS.showAlert(err.message);
+    }
+  });
+</script>
+</body>
+</html>
