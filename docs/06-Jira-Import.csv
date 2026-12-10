@@ -1,0 +1,340 @@
+Issue Id,Parent Id,Issue Type,Summary,Description,Priority,Labels,Story Points
+1,,Epic,EP-01 Authentication,"Users sign in and out; new patients can self-register.
+
+Theme: TH-01 Access & Identity",Medium,TH-01 EP-01,
+2,1,Story,US-01 Sign in,"As a registered user (Patient, Provider or Admin), I want to sign in with my email and password, so that I can use the features for my role.
+
+Priority (MoSCoW): Must
+
+Acceptance Criteria:
+*AC-01.1*
+Given I am on the Sign in page and have a valid account
+When I enter my correct email and password and press Sign in
+Then I am signed in and taken to my role's home page, and the header shows 'Signed in as <name> (<role>)'
+
+*AC-01.2*
+Given I am on the Sign in page
+When I enter a wrong password (or an unknown email)
+Then I stay on the Sign in page and see the error 'Invalid email or password'
+
+*AC-01.3*
+Given I am on the Sign in page
+When I press Sign in with the email or password empty
+Then I see the error 'Email and password are required'
+",High,TH-01 EP-01 US-01,2
+3,1,Story,US-02 Sign out,"As a signed-in user, I want to sign out, so that nobody else can use my session on a shared computer.
+
+Priority (MoSCoW): Must
+
+Acceptance Criteria:
+*AC-02.1*
+Given I am signed in
+When I press Log out
+Then my session ends and I am returned to the Sign in page
+
+*AC-02.2*
+Given I have signed out
+When I open a protected page such as My appointments
+Then I am redirected to the Sign in page
+",High,TH-01 EP-01 US-02,1
+4,1,Story,US-03 Register as a patient,"As a new patient, I want to create an account with my name, email and password, so that I can book appointments online.
+
+Priority (MoSCoW): Should
+
+Acceptance Criteria:
+*AC-03.1*
+Given I am on the Create patient account page
+When I submit a name, a new email and a password of at least 8 characters
+Then I see 'Account created. You can now sign in.' and can sign in with the new account
+
+*AC-03.2*
+Given an account already exists for an email
+When I try to register with that email
+Then I see 'An account with this email already exists'
+
+*AC-03.3*
+Given I am on the Create patient account page
+When I submit a password shorter than 8 characters
+Then I see 'Password must be at least 8 characters' and no account is created
+",Medium,TH-01 EP-01 US-03,3
+5,,Epic,EP-02 Role-Based Access,"Each role sees only its own pages; anonymous users must sign in first.
+
+Theme: TH-01 Access & Identity",Medium,TH-01 EP-02,
+6,5,Story,US-04 Role-specific home page,"As a signed-in user, I want to land on the page that matches my role after signing in, so that I can start my main task immediately.
+
+Priority (MoSCoW): Must
+
+Acceptance Criteria:
+*AC-04.1*
+Given I am a Patient
+When I sign in
+Then I land on 'Find a provider'
+
+*AC-04.2*
+Given I am a Provider
+When I sign in
+Then I land on 'My schedule'
+
+*AC-04.3*
+Given I am an Admin
+When I sign in
+Then I land on 'Admin dashboard'
+",High,TH-01 EP-02 US-04,2
+7,5,Story,US-05 Protect pages by role,"As a clinic administrator, I want pages to be restricted to the roles that need them, so that patient data is not exposed to the wrong users.
+
+Priority (MoSCoW): Must
+
+Acceptance Criteria:
+*AC-05.1*
+Given I am not signed in
+When I open any protected page
+Then I am redirected to Sign in and, after signing in, returned to the page I asked for
+
+*AC-05.2*
+Given I am signed in as a Patient or Provider
+When I open the Admin dashboard
+Then I see 'Access denied' and no appointment data
+
+*AC-05.3*
+Given I am signed in as a Patient
+When I open the Provider schedule page
+Then I see 'Access denied' and no schedule data
+",High,TH-01 EP-02 US-05,3
+8,,Epic,EP-03 Provider Search,"Patients search providers by specialty and date.
+
+Theme: TH-02 Appointment Discovery",Medium,TH-02 EP-03,
+9,8,Story,US-06 Search by specialty,"As a patient, I want to filter providers by specialty, so that I only see doctors who can treat my problem.
+
+Priority (MoSCoW): Must
+
+Acceptance Criteria:
+*AC-06.1*
+Given I am on Find a provider
+When I choose a specialty and press Search
+Then only providers of that specialty with open slots are listed, each with name, location and open-slot count
+
+*AC-06.2*
+Given I am on Find a provider
+When I keep 'All specialties' and press Search
+Then all providers with open slots on the date are listed
+",High,TH-02 EP-03 US-06,2
+10,8,Story,US-07 Search by date,"As a patient, I want to search for providers available on a specific date, so that I can find an appointment on a day that suits me.
+
+Priority (MoSCoW): Must
+
+Acceptance Criteria:
+*AC-07.1*
+Given slots are published up to 7 days ahead
+When I search for a date within that window
+Then providers with open slots on that date are listed with the number of open slots
+
+*AC-07.2*
+Given I am on Find a provider
+When I look at the date field
+Then it defaults to today and does not allow earlier dates
+",High,TH-02 EP-03 US-07,2
+11,8,Story,US-08 Handle empty and invalid searches,"As a patient, I want clear feedback when my search has no results or is invalid, so that I know to change my criteria.
+
+Priority (MoSCoW): Should
+
+Acceptance Criteria:
+*AC-08.1*
+Given no provider has open slots that match my criteria
+When I search
+Then I see 'No providers found for your search'
+
+*AC-08.2*
+Given I request a search for a date in the past
+When the search runs
+Then I see 'Date cannot be in the past' and no results
+",Medium,TH-02 EP-03 US-08,1
+12,,Epic,EP-04 Slot Viewing,"Patients see the open time slots of a provider for a date.
+
+Theme: TH-02 Appointment Discovery",Medium,TH-02 EP-04,
+13,12,Story,US-09 View open time slots,"As a patient, I want to see a provider's open time slots for a date, so that I can pick a convenient time.
+
+Priority (MoSCoW): Must
+
+Acceptance Criteria:
+*AC-09.1*
+Given I selected 'View slots' for a provider
+When the Available slots page loads
+Then I see the provider's name and specialty and each open slot as a time button in chronological order
+
+*AC-09.2*
+Given the provider has no open slots on the chosen date
+When I view slots
+Then I see 'No open slots on this date'
+",High,TH-02 EP-04 US-09,2
+14,12,Story,US-10 Hide unavailable slots,"As a patient, I want booked and past slots to be hidden, so that I never try to book a time I cannot have.
+
+Priority (MoSCoW): Must
+
+Acceptance Criteria:
+*AC-10.1*
+Given a slot is already booked by someone
+When I view that provider's slots
+Then the booked slot is not listed
+
+*AC-10.2*
+Given I view today's slots
+When the page loads
+Then slots whose start time has already passed are not listed
+",High,TH-02 EP-04 US-10,2
+15,,Epic,EP-05 Appointment Booking,"Patients book an open slot and receive a confirmation; the system prevents conflicts.
+
+Theme: TH-03 Appointment Management",Medium,TH-03 EP-05,
+16,15,Story,US-11 Book a slot,"As a patient, I want to book an open slot and get a confirmation reference, so that I am sure my appointment is reserved.
+
+Priority (MoSCoW): Must
+
+Acceptance Criteria:
+*AC-11.1*
+Given I chose an open slot
+When I press Confirm booking
+Then I see 'Booking confirmed' with a reference like APT-1001, the provider, date, time and status Booked
+
+*AC-11.2*
+Given I have just booked
+When I open My appointments
+Then the new appointment is listed with status Booked
+",High,TH-03 EP-05 US-11,3
+17,15,Story,US-12 Prevent double booking of a slot,"As a clinic, I want each slot to be booked by at most one patient, so that providers are never double-booked.
+
+Priority (MoSCoW): Must
+
+Acceptance Criteria:
+*AC-12.1*
+Given two patients have the same open slot on screen
+When the second patient confirms after the first has booked it
+Then the second patient sees 'This slot is no longer available' and no second appointment is created
+
+*AC-12.2*
+Given a slot is already booked
+When a patient opens its confirmation page directly
+Then a 'no longer available' warning is shown and confirming is rejected
+",High,TH-03 EP-05 US-12,3
+18,15,Story,US-13 Prevent overlapping appointments for a patient,"As a patient, I want the system to stop me booking two appointments at the same time, so that I don't accidentally miss one.
+
+Priority (MoSCoW): Should
+
+Acceptance Criteria:
+*AC-13.1*
+Given I already have a booked appointment at a time
+When I try to book another provider at the same date and time
+Then I see 'You already have an appointment at this time'
+",Medium,TH-03 EP-05 US-13,2
+19,15,Story,US-14 Optional reason for visit,"As a patient, I want to add a short reason for my visit, so that the provider can prepare.
+
+Priority (MoSCoW): Could
+
+Acceptance Criteria:
+*AC-14.1*
+Given I am confirming a booking
+When I enter a reason of up to 200 characters
+Then the booking succeeds and the provider can see the reason
+
+*AC-14.2*
+Given I am confirming a booking
+When I enter a reason longer than 200 characters
+Then I see 'Reason must be 200 characters or fewer' and nothing is booked
+",Low,TH-03 EP-05 US-14,1
+20,,Epic,EP-06 Cancellation & My Appointments,"Patients review their appointments and cancel up to 2 hours before the start time.
+
+Theme: TH-03 Appointment Management",Medium,TH-03 EP-06,
+21,20,Story,US-15 View my appointments,"As a patient, I want to see all my appointments with their status, so that I can keep track of my visits.
+
+Priority (MoSCoW): Must
+
+Acceptance Criteria:
+*AC-15.1*
+Given I have appointments
+When I open My appointments
+Then I see a table with reference, provider, specialty, date, time and status (Booked, Cancelled or Completed)
+
+*AC-15.2*
+Given I have no appointments
+When I open My appointments
+Then I see 'You have no appointments yet'
+
+*AC-15.3*
+Given a booked appointment's start time has passed
+When I open My appointments
+Then its status shows Completed and it can no longer be cancelled
+",High,TH-03 EP-06 US-15,2
+22,20,Story,US-16 Cancel an appointment in time,"As a patient, I want to cancel an appointment at least 2 hours before it starts, so that the slot is freed for someone else.
+
+Priority (MoSCoW): Must
+
+Acceptance Criteria:
+*AC-16.1*
+Given my appointment starts 2 hours or more from now
+When I press Cancel
+Then I see 'Appointment <ref> cancelled.' and its status becomes Cancelled
+
+*AC-16.2*
+Given I cancelled an appointment
+When any patient views that provider's slots for the date
+Then the freed slot is listed as open again
+",High,TH-03 EP-06 US-16,3
+23,20,Story,US-17 Block late cancellation,"As a clinic, I want cancellations within 2 hours of the start time to be refused, so that providers are not left with last-minute gaps.
+
+Priority (MoSCoW): Must
+
+Acceptance Criteria:
+*AC-17.1*
+Given my appointment starts in less than 2 hours
+When I press Cancel
+Then I see 'Appointments can only be cancelled at least 2 hours before the start time' and the status stays Booked
+",High,TH-03 EP-06 US-17,2
+24,,Epic,EP-07 Provider Schedule,"Providers see who is booked with them and publish extra availability.
+
+Theme: TH-04 Operations & Oversight",Medium,TH-04 EP-07,
+25,24,Story,US-18 View my schedule,"As a provider, I want to see the appointments patients booked with me, so that I can plan my day.
+
+Priority (MoSCoW): Must
+
+Acceptance Criteria:
+*AC-18.1*
+Given patients have booked with me
+When I open My schedule
+Then I see each appointment's reference, patient, date, time, status and reason, and only my own appointments
+",High,TH-04 EP-07 US-18,2
+26,24,Story,US-19 Add availability,"As a provider, I want to add an extra open slot, so that patients can book me outside the default hours.
+
+Priority (MoSCoW): Should
+
+Acceptance Criteria:
+*AC-19.1*
+Given I am on My schedule
+When I add a future date and time that has no slot
+Then I see 'Slot added for <date> at <time>.' and patients can see that slot
+
+*AC-19.2*
+Given a slot already exists at that date and time
+When I add it again
+Then I see 'A slot already exists at this date and time'
+
+*AC-19.3*
+Given I am on My schedule
+When I add a slot in the past
+Then I see 'Cannot add a slot in the past'
+",Medium,TH-04 EP-07 US-19,2
+27,,Epic,EP-08 Admin Dashboard,"Admins oversee every appointment in the system.
+
+Theme: TH-04 Operations & Oversight",Medium,TH-04 EP-08,
+28,27,Story,US-20 Monitor all appointments,"As a admin, I want a dashboard listing every appointment with summary counts and a status filter, so that I can monitor clinic activity.
+
+Priority (MoSCoW): Must
+
+Acceptance Criteria:
+*AC-20.1*
+Given patients have booked with several providers
+When I open the Admin dashboard
+Then I see every appointment (reference, patient, provider, specialty, date, time, status) and Total/Booked/Cancelled/Completed counts
+
+*AC-20.2*
+Given appointments have different statuses
+When I filter by a status and press Apply filter
+Then only appointments with that status are listed
+",High,TH-04 EP-08 US-20,3

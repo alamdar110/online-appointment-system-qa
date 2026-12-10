@@ -330,8 +330,42 @@ def build_defects():
     print(f"wrote docs/04-Defect-Log.xlsx and .md ({len(d['defects'])} defects)")
 
 
+# --------------------------------------------------------------------------- Jira import
+def build_jira():
+    """CSV for Jira's external CSV importer (Issue Id / Parent Id hierarchy) + JSON payload for the Atlassian MCP."""
+    import csv
+    data = load('user-stories.json')
+    themes = {t['id']: t['name'] for t in data['themes']}
+    prio = {'Must': 'High', 'Should': 'Medium', 'Could': 'Low'}
+    rows, payload = [], []
+    n = 0
+    for e in data['epics']:
+        n += 1
+        eid = n
+        edesc = f"{e['description']}\n\nTheme: {e['theme']} {themes[e['theme']]}"
+        rows.append([eid, '', 'Epic', f"{e['id']} {e['name']}", edesc, 'Medium', f"{e['theme']} {e['id']}", ''])
+        pe = {'key': e['id'], 'issueType': 'Epic', 'summary': f"{e['id']} {e['name']}", 'description': edesc, 'stories': []}
+        for s in e['stories']:
+            n += 1
+            ac = '\n'.join(f"*{a['id']}*\nGiven {a['given']}\nWhen {a['when']}\nThen {a['then']}\n" for a in s['criteria'])
+            desc = f"As a {s['role']}, I want {s['want']}, so that {s['benefit']}.\n\nPriority (MoSCoW): {s['priority']}\n\nAcceptance Criteria:\n{ac}"
+            rows.append([n, eid, 'Story', f"{s['id']} {s['title']}", desc, prio[s['priority']], f"{e['theme']} {e['id']} {s['id']}", s['points']])
+            pe['stories'].append({'key': s['id'], 'issueType': 'Story', 'summary': f"{s['id']} {s['title']}", 'description': desc,
+                                  'priority': prio[s['priority']], 'labels': [e['id'], s['id']], 'storyPoints': s['points']})
+        payload.append(pe)
+    with open(os.path.join(DOCS, '06-Jira-Import.csv'), 'w', newline='', encoding='utf-8') as f:
+        w = csv.writer(f)
+        w.writerow(['Issue Id', 'Parent Id', 'Issue Type', 'Summary', 'Description', 'Priority', 'Labels', 'Story Points'])
+        w.writerows(rows)
+    with open(os.path.join(DATA, 'jira-payload.json'), 'w', encoding='utf-8') as f:
+        json.dump({'epics': payload}, f, indent=2)
+    print(f"wrote docs/06-Jira-Import.csv and docs/data/jira-payload.json ({len(payload)} epics, {n - len(payload)} stories)")
+
+
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'all'
+    if cmd == 'jira':
+        build_jira()
     if cmd in ('stories', 'all'):
         build_stories()
     if cmd in ('testcases', 'all'):
