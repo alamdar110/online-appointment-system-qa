@@ -57,7 +57,7 @@ Agent 3 consumes the TRX of the real suite, not the scaffolds from agent 2.
 - The agents are deterministic and rule-based (keyword/heuristic logic, **no LLM API call**), so they run offline and reproducibly. Their output is a *draft*.
 - The 40 test cases in `docs/data/test-cases.json` were written by the AI assistant (Claude) in Phase 3, *before* the agents existed. The agent's 57 draft cases (`reports/agents/01-generated-test-cases.json`) are a separate, later rule-based output kept for comparison; they were not used to produce the 40.
 - The defect review (merging the agent's 2 drafts into DEF-001, rewriting Actual from the screenshots, adding DEF-002) was done by the AI assistant, not by a human tester. If your course requires human review, do your own pass over `docs/04-Defect-Log.*` and the test cases.
-- To use the agents from an MCP client, point it at e.g. `node mcp-agents/src/test-design-server.js` (stdio).
+- **Use from Claude Code / Claude Desktop:** `.mcp.json` registers the three servers (`oas-test-design`, `oas-automation`, `oas-defect-analysis`). Start Claude Code from the repo root after the one-time setup (`docker compose --profile tools build workbench` and `scripts/install-mcp-deps.sh`); it launches them through Docker, so Node is not needed on the host. This lets an LLM client call the tools, but the tools themselves remain rule-based. `scripts/test-mcp-json.sh` checks the handshake.
 
 ## Fault injection (Phase 7)
 

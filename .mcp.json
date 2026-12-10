@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "oas-test-design": {
+      "command": "docker",
+      "args": ["compose", "--profile", "tools", "run", "--rm", "-T", "--no-deps", "-w", "/work/mcp-agents", "workbench", "node", "src/test-design-server.js"]
+    },
+    "oas-automation": {
+      "command": "docker",
+      "args": ["compose", "--profile", "tools", "run", "--rm", "-T", "--no-deps", "-w", "/work/mcp-agents", "workbench", "node", "src/automation-server.js"]
+    },
+    "oas-defect-analysis": {
+      "command": "docker",
+      "args": ["compose", "--profile", "tools", "run", "--rm", "-T", "--no-deps", "-w", "/work/mcp-agents", "workbench", "node", "src/defect-analysis-server.js"]
+    }
+  }
+}
