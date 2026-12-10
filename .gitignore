@@ -7,3 +7,4 @@ obj/
 tests/**/TestResults/
 reports/_tmp/
 reports/**/_*/
+.env.jira
