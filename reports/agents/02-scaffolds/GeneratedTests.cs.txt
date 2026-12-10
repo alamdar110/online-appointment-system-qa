@@ -1,0 +1,1118 @@
+// AGENT DRAFTS - not compiled. Review, complete the TODOs and move into tests/OAS.E2E/Tests.
+
+// TCG-001  pages: LoginPage  unmapped steps: 0
+[Test, Property("TestCase", "TCG-001"), Property("Story", "US-01")]
+public async Task TC001_SignInEnterMyCorrectEmailAndPassword()
+{
+    // Scenario     : Sign in - enter my correct email and password and press Sign in
+    // Preconditions: I am on the Sign in page and have a valid account
+    // Test data    : Signed in as <name> (<role>)
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var login = new LoginPage(Page);
+    // Step 1: Arrange: I am on the Sign in page and have a valid account
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: enter my correct email and password
+    await login.EmailInput.FillAsync("<TODO value>");
+    // Step 3: press Sign in
+    await login.SignInButton.ClickAsync();
+    // Step 4: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: I am signed in and taken to my role's home page, and the header shows 'Signed in as <name> (<role>)'
+    await Expect(login.StatusMessage).ToContainTextAsync("Signed in as  ()");
+}
+
+// TCG-002  pages: LoginPage  unmapped steps: 0
+[Test, Property("TestCase", "TCG-002"), Property("Story", "US-01")]
+public async Task TC002_SignInEnterAWrongPasswordOrAn()
+{
+    // Scenario     : Sign in - enter a wrong password (or an unknown email)
+    // Preconditions: I am on the Sign in page
+    // Test data    : Invalid email or password
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var login = new LoginPage(Page);
+    // Step 1: Arrange: I am on the Sign in page
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: enter a wrong password (or an unknown email)
+    await login.EmailInput.FillAsync("<TODO value>");
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: I stay on the Sign in page and see the error 'Invalid email or password'
+    await Expect(login.ErrorAlert).ToContainTextAsync("Invalid email or password");
+}
+
+// TCG-003  pages: LoginPage  unmapped steps: 0
+[Test, Property("TestCase", "TCG-003"), Property("Story", "US-01")]
+public async Task TC003_SignInPressSignInWithTheEmail()
+{
+    // Scenario     : Sign in - press Sign in with the email or password empty
+    // Preconditions: I am on the Sign in page
+    // Test data    : Email and password are required
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var login = new LoginPage(Page);
+    // Step 1: Arrange: I am on the Sign in page
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: press Sign in with the email or password empty
+    await login.SignInButton.ClickAsync();
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: I see the error 'Email and password are required'
+    await Expect(login.ErrorAlert).ToContainTextAsync("Email and password are required");
+}
+
+// TCG-004  pages: LoginPage  unmapped steps: 1
+[Test, Property("TestCase", "TCG-004"), Property("Story", "US-02")]
+public async Task TC004_SignOutPressLogOut()
+{
+    // Scenario     : Sign out - press Log out
+    // Preconditions: I am signed in
+    // Test data    : Use seeded demo data (see docs/data/test-cases.json notes)
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var login = new LoginPage(Page);
+    // Step 1: Arrange: I am signed in
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: press Log out
+    // TODO: no page-object member matches this step
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: my session ends and I am returned to the Sign in page
+    // TODO(assert): add an Expect(...) assertion for the expected result
+}
+
+// TCG-005  pages: LoginPage, MyAppointmentsPage  unmapped steps: 1
+[Test, Property("TestCase", "TCG-005"), Property("Story", "US-02")]
+public async Task TC005_SignOutOpenAProtectedPageSuchAs()
+{
+    // Scenario     : Sign out - open a protected page such as My appointments
+    // Preconditions: I have signed out
+    // Test data    : Use seeded demo data (see docs/data/test-cases.json notes)
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var login = new LoginPage(Page);
+    var myAppointments = new MyAppointmentsPage(Page);
+    // Step 1: Arrange: I have signed out
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: open a protected page such as My appointments
+    // TODO: no page-object member matches this step
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: I am redirected to the Sign in page
+    // TODO(assert): add an Expect(...) assertion for the expected result
+}
+
+// TCG-006  pages: LoginPage, RegisterPage  unmapped steps: 1
+[Test, Property("TestCase", "TCG-006"), Property("Story", "US-03")]
+public async Task TC006_RegisterAsAPatientSubmitANameA()
+{
+    // Scenario     : Register as a patient - submit a name, a new email and a password of at least 8 characters
+    // Preconditions: I am on the Create patient account page
+    // Test data    : 8 characters; Account created. You can now sign in.
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var login = new LoginPage(Page);
+    var register = new RegisterPage(Page);
+    // Step 1: Arrange: I am on the Create patient account page
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: submit a name, a new email and a password of at least 8 characters
+    // TODO: unclear action for login.EmailInput
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: I see 'Account created. You can now sign in.' and can sign in with the new account
+    await Expect(login.StatusMessage).ToContainTextAsync("Account created. You can now sign in.");
+}
+
+// TCG-007  pages: LoginPage, RegisterPage  unmapped steps: 2
+[Test, Property("TestCase", "TCG-007"), Property("Story", "US-03")]
+public async Task TC007_RegisterAsAPatientBoundary8CharactersAt()
+{
+    // Scenario     : Register as a patient - boundary: 8 characters (at the limit)
+    // Preconditions: I am on the Create patient account page
+    // Test data    : 8 characters
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var login = new LoginPage(Page);
+    var register = new RegisterPage(Page);
+    // Step 1: Arrange: I am on the Create patient account page
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: Use a value of 8 characters
+    // TODO: no page-object member matches this step
+    // Step 3: Submit / perform the action
+    // TODO: no page-object member matches this step
+    // Step 4: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: The boundary value is accepted consistently with: I see 'Account created. You can now sign in.' and can sign in with the new account
+    await Expect(login.StatusMessage).ToContainTextAsync("Account created. You can now sign in.");
+}
+
+// TCG-008  pages: LoginPage, RegisterPage  unmapped steps: 2
+[Test, Property("TestCase", "TCG-008"), Property("Story", "US-03")]
+public async Task TC008_RegisterAsAPatientBoundary7CharactersJust()
+{
+    // Scenario     : Register as a patient - boundary: 7 characters (just beyond the limit)
+    // Preconditions: I am on the Create patient account page
+    // Test data    : 7 characters
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var login = new LoginPage(Page);
+    var register = new RegisterPage(Page);
+    // Step 1: Arrange: I am on the Create patient account page
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: Use a value of 7 characters
+    // TODO: no page-object member matches this step
+    // Step 3: Submit / perform the action
+    // TODO: no page-object member matches this step
+    // Step 4: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: The boundary value is rejected consistently with: I see 'Account created. You can now sign in.' and can sign in with the new account
+    await Expect(login.StatusMessage).ToContainTextAsync("Account created. You can now sign in.");
+}
+
+// TCG-009  pages: RegisterPage  unmapped steps: 1
+[Test, Property("TestCase", "TCG-009"), Property("Story", "US-03")]
+public async Task TC009_RegisterAsAPatientTryToRegisterWith()
+{
+    // Scenario     : Register as a patient - try to register with that email
+    // Preconditions: an account already exists for an email
+    // Test data    : An account with this email already exists
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var register = new RegisterPage(Page);
+    // Step 1: Arrange: an account already exists for an email
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: try to register with that email
+    // TODO: unclear action for register.EmailInput
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: I see 'An account with this email already exists'
+    await Expect(register.StatusMessage).ToContainTextAsync("An account with this email already exists");
+}
+
+// TCG-010  pages: LoginPage, RegisterPage  unmapped steps: 1
+[Test, Property("TestCase", "TCG-010"), Property("Story", "US-03")]
+public async Task TC010_RegisterAsAPatientSubmitAPasswordShorter()
+{
+    // Scenario     : Register as a patient - submit a password shorter than 8 characters
+    // Preconditions: I am on the Create patient account page
+    // Test data    : 8 characters; Password must be at least 8 characters
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var login = new LoginPage(Page);
+    var register = new RegisterPage(Page);
+    // Step 1: Arrange: I am on the Create patient account page
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: submit a password shorter than 8 characters
+    // TODO: unclear action for login.PasswordInput
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: I see 'Password must be at least 8 characters' and no account is created
+    await Expect(login.ErrorAlert).ToContainTextAsync("Password must be at least 8 characters");
+}
+
+// TCG-011  pages: LoginPage, RegisterPage  unmapped steps: 2
+[Test, Property("TestCase", "TCG-011"), Property("Story", "US-03")]
+public async Task TC011_RegisterAsAPatientBoundary8CharactersAt()
+{
+    // Scenario     : Register as a patient - boundary: 8 characters (at the limit)
+    // Preconditions: I am on the Create patient account page
+    // Test data    : 8 characters
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var login = new LoginPage(Page);
+    var register = new RegisterPage(Page);
+    // Step 1: Arrange: I am on the Create patient account page
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: Use a value of 8 characters
+    // TODO: no page-object member matches this step
+    // Step 3: Submit / perform the action
+    // TODO: no page-object member matches this step
+    // Step 4: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: The boundary value is accepted consistently with: I see 'Password must be at least 8 characters' and no account is created
+    await Expect(login.StatusMessage).ToContainTextAsync("Password must be at least 8 characters");
+}
+
+// TCG-012  pages: LoginPage, RegisterPage  unmapped steps: 2
+[Test, Property("TestCase", "TCG-012"), Property("Story", "US-03")]
+public async Task TC012_RegisterAsAPatientBoundary7CharactersJust()
+{
+    // Scenario     : Register as a patient - boundary: 7 characters (just beyond the limit)
+    // Preconditions: I am on the Create patient account page
+    // Test data    : 7 characters
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var login = new LoginPage(Page);
+    var register = new RegisterPage(Page);
+    // Step 1: Arrange: I am on the Create patient account page
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: Use a value of 7 characters
+    // TODO: no page-object member matches this step
+    // Step 3: Submit / perform the action
+    // TODO: no page-object member matches this step
+    // Step 4: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: The boundary value is rejected consistently with: I see 'Password must be at least 8 characters' and no account is created
+    await Expect(login.StatusMessage).ToContainTextAsync("Password must be at least 8 characters");
+}
+
+// TCG-013  pages: LoginPage, SearchPage  unmapped steps: 1
+[Test, Property("TestCase", "TCG-013"), Property("Story", "US-04")]
+public async Task TC013_RoleSpecificHomePageSignIn()
+{
+    // Scenario     : Role-specific home page - sign in
+    // Preconditions: I am a Patient
+    // Test data    : Find a provider
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var login = new LoginPage(Page);
+    var search = new SearchPage(Page);
+    // Step 1: Arrange: I am a Patient
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: sign in
+    // TODO: unclear action for login.SignInButton
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: I land on 'Find a provider'
+    await Expect(login.StatusMessage).ToContainTextAsync("Find a provider");
+}
+
+// TCG-014  pages: LoginPage, ProviderSchedulePage  unmapped steps: 1
+[Test, Property("TestCase", "TCG-014"), Property("Story", "US-04")]
+public async Task TC014_RoleSpecificHomePageSignIn()
+{
+    // Scenario     : Role-specific home page - sign in
+    // Preconditions: I am a Provider
+    // Test data    : My schedule
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var login = new LoginPage(Page);
+    var providerSchedule = new ProviderSchedulePage(Page);
+    // Step 1: Arrange: I am a Provider
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: sign in
+    // TODO: unclear action for login.SignInButton
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: I land on 'My schedule'
+    await Expect(login.StatusMessage).ToContainTextAsync("My schedule");
+}
+
+// TCG-015  pages: AdminDashboardPage, LoginPage  unmapped steps: 1
+[Test, Property("TestCase", "TCG-015"), Property("Story", "US-04")]
+public async Task TC015_RoleSpecificHomePageSignIn()
+{
+    // Scenario     : Role-specific home page - sign in
+    // Preconditions: I am an Admin
+    // Test data    : Admin dashboard
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var adminDashboard = new AdminDashboardPage(Page);
+    var login = new LoginPage(Page);
+    // Step 1: Arrange: I am an Admin
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: sign in
+    // TODO: unclear action for login.SignInButton
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: I land on 'Admin dashboard'
+    await Expect(adminDashboard.StatusMessage).ToContainTextAsync("Admin dashboard");
+}
+
+// TCG-016  pages: LoginPage  unmapped steps: 1
+[Test, Property("TestCase", "TCG-016"), Property("Story", "US-05")]
+public async Task TC016_ProtectPagesByRoleOpenAnyProtectedPage()
+{
+    // Scenario     : Protect pages by role - open any protected page
+    // Preconditions: I am not signed in
+    // Test data    : Use seeded demo data (see docs/data/test-cases.json notes)
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var login = new LoginPage(Page);
+    // Step 1: Arrange: I am not signed in
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: open any protected page
+    // TODO: no page-object member matches this step
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: I am redirected to Sign in and, after signing in, returned to the page I asked for
+    // TODO(assert): add an Expect(...) assertion for the expected result
+}
+
+// TCG-017  pages: AdminDashboardPage  unmapped steps: 1
+[Test, Property("TestCase", "TCG-017"), Property("Story", "US-05")]
+public async Task TC017_ProtectPagesByRoleOpenTheAdminDashboard()
+{
+    // Scenario     : Protect pages by role - open the Admin dashboard
+    // Preconditions: I am signed in as a Patient or Provider
+    // Test data    : Access denied
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var adminDashboard = new AdminDashboardPage(Page);
+    // Step 1: Arrange: I am signed in as a Patient or Provider
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: open the Admin dashboard
+    // TODO: no page-object member matches this step
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: I see 'Access denied' and no appointment data
+    await Expect(adminDashboard.ErrorAlert).ToContainTextAsync("Access denied");
+}
+
+// TCG-018  pages: ProviderSchedulePage  unmapped steps: 1
+[Test, Property("TestCase", "TCG-018"), Property("Story", "US-05")]
+public async Task TC018_ProtectPagesByRoleOpenTheProviderSchedule()
+{
+    // Scenario     : Protect pages by role - open the Provider schedule page
+    // Preconditions: I am signed in as a Patient
+    // Test data    : Access denied
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var providerSchedule = new ProviderSchedulePage(Page);
+    // Step 1: Arrange: I am signed in as a Patient
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: open the Provider schedule page
+    // TODO: unclear action for providerSchedule.ScheduleTable
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: I see 'Access denied' and no schedule data
+    await Expect(providerSchedule.ErrorAlert).ToContainTextAsync("Access denied");
+}
+
+// TCG-019  pages: SearchPage, SlotPickerPage  unmapped steps: 1
+[Test, Property("TestCase", "TCG-019"), Property("Story", "US-06")]
+public async Task TC019_SearchBySpecialtyChooseASpecialtyAndPress()
+{
+    // Scenario     : Search by specialty - choose a specialty and press Search
+    // Preconditions: I am on Find a provider
+    // Test data    : Use seeded demo data (see docs/data/test-cases.json notes)
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var search = new SearchPage(Page);
+    var slotPicker = new SlotPickerPage(Page);
+    // Step 1: Arrange: I am on Find a provider
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: choose a specialty
+    // TODO: unclear action for search.SpecialtySelect
+    // Step 3: press Search
+    await search.SearchButton.ClickAsync();
+    // Step 4: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: only providers of that specialty with open slots are listed, each with name, location and open-slot count
+    // TODO(assert): add an Expect(...) assertion for the expected result
+}
+
+// TCG-020  pages: SearchPage, SlotPickerPage  unmapped steps: 1
+[Test, Property("TestCase", "TCG-020"), Property("Story", "US-06")]
+public async Task TC020_SearchBySpecialtyKeepAllSpecialtiesAndPress()
+{
+    // Scenario     : Search by specialty - keep 'All specialties' and press Search
+    // Preconditions: I am on Find a provider
+    // Test data    : All specialties
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var search = new SearchPage(Page);
+    var slotPicker = new SlotPickerPage(Page);
+    // Step 1: Arrange: I am on Find a provider
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: keep 'All specialties'
+    // TODO: no page-object member matches this step
+    // Step 3: press Search
+    await search.SearchButton.ClickAsync();
+    // Step 4: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: all providers with open slots on the date are listed
+    // TODO(assert): add an Expect(...) assertion for the expected result
+}
+
+// TCG-021  pages: SearchPage, SlotPickerPage  unmapped steps: 1
+[Test, Property("TestCase", "TCG-021"), Property("Story", "US-07")]
+public async Task TC021_SearchByDateSearchForADateWithin()
+{
+    // Scenario     : Search by date - search for a date within that window
+    // Preconditions: slots are published up to 7 days ahead
+    // Test data    : 7 days
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var search = new SearchPage(Page);
+    var slotPicker = new SlotPickerPage(Page);
+    // Step 1: Arrange: slots are published up to 7 days ahead
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: search for a date within that window
+    // TODO: unclear action for search.DateInput
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: providers with open slots on that date are listed with the number of open slots
+    // TODO(assert): add an Expect(...) assertion for the expected result
+}
+
+// TCG-022  pages: SearchPage, SlotPickerPage  unmapped steps: 2
+[Test, Property("TestCase", "TCG-022"), Property("Story", "US-07")]
+public async Task TC022_SearchByDateBoundary7DaysAtThe()
+{
+    // Scenario     : Search by date - boundary: 7 days (at the limit)
+    // Preconditions: slots are published up to 7 days ahead
+    // Test data    : 7 days
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var search = new SearchPage(Page);
+    var slotPicker = new SlotPickerPage(Page);
+    // Step 1: Arrange: slots are published up to 7 days ahead
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: Use a value of 7 days
+    // TODO: no page-object member matches this step
+    // Step 3: Submit / perform the action
+    // TODO: no page-object member matches this step
+    // Step 4: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: The boundary value is accepted consistently with: providers with open slots on that date are listed with the number of open slots
+    // TODO(assert): add an Expect(...) assertion for the expected result
+}
+
+// TCG-023  pages: SearchPage, SlotPickerPage  unmapped steps: 2
+[Test, Property("TestCase", "TCG-023"), Property("Story", "US-07")]
+public async Task TC023_SearchByDateBoundary8DaysJustBeyond()
+{
+    // Scenario     : Search by date - boundary: 8 days (just beyond the limit)
+    // Preconditions: slots are published up to 7 days ahead
+    // Test data    : 8 days
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var search = new SearchPage(Page);
+    var slotPicker = new SlotPickerPage(Page);
+    // Step 1: Arrange: slots are published up to 7 days ahead
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: Use a value of 8 days
+    // TODO: no page-object member matches this step
+    // Step 3: Submit / perform the action
+    // TODO: no page-object member matches this step
+    // Step 4: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: The boundary value is rejected consistently with: providers with open slots on that date are listed with the number of open slots
+    // TODO(assert): add an Expect(...) assertion for the expected result
+}
+
+// TCG-024  pages: SearchPage  unmapped steps: 1
+[Test, Property("TestCase", "TCG-024"), Property("Story", "US-07")]
+public async Task TC024_SearchByDateLookAtTheDateField()
+{
+    // Scenario     : Search by date - look at the date field
+    // Preconditions: I am on Find a provider
+    // Test data    : Use seeded demo data (see docs/data/test-cases.json notes)
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var search = new SearchPage(Page);
+    // Step 1: Arrange: I am on Find a provider
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: look at the date field
+    // TODO: unclear action for search.DateInput
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: it defaults to today and does not allow earlier dates
+    // TODO(assert): add an Expect(...) assertion for the expected result
+}
+
+// TCG-025  pages: SearchPage, SlotPickerPage  unmapped steps: 1
+[Test, Property("TestCase", "TCG-025"), Property("Story", "US-08")]
+public async Task TC025_HandleEmptyAndInvalidSearchesSearch()
+{
+    // Scenario     : Handle empty and invalid searches - search
+    // Preconditions: no provider has open slots that match my criteria
+    // Test data    : No providers found for your search
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var search = new SearchPage(Page);
+    var slotPicker = new SlotPickerPage(Page);
+    // Step 1: Arrange: no provider has open slots that match my criteria
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: search
+    // TODO: unclear action for search.SearchButton
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: I see 'No providers found for your search'
+    await Expect(search.StatusMessage).ToContainTextAsync("No providers found for your search");
+}
+
+// TCG-026  pages: SearchPage  unmapped steps: 1
+[Test, Property("TestCase", "TCG-026"), Property("Story", "US-08")]
+public async Task TC026_HandleEmptyAndInvalidSearchesTheSearchRuns()
+{
+    // Scenario     : Handle empty and invalid searches - the search runs
+    // Preconditions: I request a search for a date in the past
+    // Test data    : Date cannot be in the past
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var search = new SearchPage(Page);
+    // Step 1: Arrange: I request a search for a date in the past
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: the search runs
+    // TODO: unclear action for search.SearchButton
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: I see 'Date cannot be in the past' and no results
+    await Expect(search.ErrorAlert).ToContainTextAsync("Date cannot be in the past");
+}
+
+// TCG-027  pages: SearchPage, SlotPickerPage  unmapped steps: 1
+[Test, Property("TestCase", "TCG-027"), Property("Story", "US-09")]
+public async Task TC027_ViewOpenTimeSlotsTheAvailableSlotsPage()
+{
+    // Scenario     : View open time slots - the Available slots page loads
+    // Preconditions: I selected 'View slots' for a provider
+    // Test data    : View slots
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var search = new SearchPage(Page);
+    var slotPicker = new SlotPickerPage(Page);
+    // Step 1: Arrange: I selected 'View slots' for a provider
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: the Available slots page loads
+    // TODO: unclear action for search.ViewSlotsLink
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: I see the provider's name and specialty and each open slot as a time button in chronological order
+    // TODO(assert): add an Expect(...) assertion for the expected result
+}
+
+// TCG-028  pages: SlotPickerPage  unmapped steps: 0
+[Test, Property("TestCase", "TCG-028"), Property("Story", "US-09")]
+public async Task TC028_ViewOpenTimeSlotsViewSlots()
+{
+    // Scenario     : View open time slots - view slots
+    // Preconditions: the provider has no open slots on the chosen date
+    // Test data    : No open slots on this date
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var slotPicker = new SlotPickerPage(Page);
+    // Step 1: Arrange: the provider has no open slots on the chosen date
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: view slots
+    await slotPicker.ShowSlotsButton.ClickAsync();
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: I see 'No open slots on this date'
+    await Expect(slotPicker.StatusMessage).ToContainTextAsync("No open slots on this date");
+}
+
+// TCG-029  pages: BookingConfirmationPage, SlotPickerPage  unmapped steps: 0
+[Test, Property("TestCase", "TCG-029"), Property("Story", "US-10")]
+public async Task TC029_HideUnavailableSlotsViewThatProviderSSlots()
+{
+    // Scenario     : Hide unavailable slots - view that provider's slots
+    // Preconditions: a slot is already booked by someone
+    // Test data    : Use seeded demo data (see docs/data/test-cases.json notes)
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var bookingConfirmation = new BookingConfirmationPage(Page);
+    var slotPicker = new SlotPickerPage(Page);
+    // Step 1: Arrange: a slot is already booked by someone
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: view that provider's slots
+    await bookingConfirmation.ViewMyAppointmentsLink.ClickAsync();
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: the booked slot is not listed
+    // TODO(assert): add an Expect(...) assertion for the expected result
+}
+
+// TCG-031  pages: BookingConfirmationPage, SlotPickerPage  unmapped steps: 0
+[Test, Property("TestCase", "TCG-031"), Property("Story", "US-11")]
+public async Task TC031_BookASlotPressConfirmBooking()
+{
+    // Scenario     : Book a slot - press Confirm booking
+    // Preconditions: I chose an open slot
+    // Test data    : Booking confirmed
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var bookingConfirmation = new BookingConfirmationPage(Page);
+    var slotPicker = new SlotPickerPage(Page);
+    // Step 1: Arrange: I chose an open slot
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: press Confirm booking
+    await bookingConfirmation.ConfirmButton.ClickAsync();
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: I see 'Booking confirmed' with a reference like APT-1001, the provider, date, time and status Booked
+    await Expect(bookingConfirmation.StatusMessage).ToContainTextAsync("Booking confirmed");
+}
+
+// TCG-032  pages: BookingConfirmationPage, MyAppointmentsPage, SlotPickerPage  unmapped steps: 0
+[Test, Property("TestCase", "TCG-032"), Property("Story", "US-11")]
+public async Task TC032_BookASlotOpenMyAppointments()
+{
+    // Scenario     : Book a slot - open My appointments
+    // Preconditions: I have just booked
+    // Test data    : Use seeded demo data (see docs/data/test-cases.json notes)
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var bookingConfirmation = new BookingConfirmationPage(Page);
+    var myAppointments = new MyAppointmentsPage(Page);
+    var slotPicker = new SlotPickerPage(Page);
+    // Step 1: Arrange: I have just booked
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: open My appointments
+    await bookingConfirmation.ViewMyAppointmentsLink.ClickAsync();
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: the new appointment is listed with status Booked
+    // TODO(assert): add an Expect(...) assertion for the expected result
+}
+
+// TCG-033  pages: BookingConfirmationPage, SlotPickerPage  unmapped steps: 1
+[Test, Property("TestCase", "TCG-033"), Property("Story", "US-12")]
+public async Task TC033_PreventDoubleBookingOfASlotTheSecond()
+{
+    // Scenario     : Prevent double booking of a slot - the second patient confirms after the first has booked it
+    // Preconditions: two patients have the same open slot on screen
+    // Test data    : This slot is no longer available
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var bookingConfirmation = new BookingConfirmationPage(Page);
+    var slotPicker = new SlotPickerPage(Page);
+    // Step 1: Arrange: two patients have the same open slot on screen
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: the second patient confirms after the first has booked it
+    // TODO: unclear action for bookingConfirmation.BookedDetails
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: the second patient sees 'This slot is no longer available' and no second appointment is created
+    await Expect(bookingConfirmation.ErrorAlert).ToContainTextAsync("This slot is no longer available");
+}
+
+// TCG-034  pages: BookingConfirmationPage, SlotPickerPage  unmapped steps: 1
+[Test, Property("TestCase", "TCG-034"), Property("Story", "US-12")]
+public async Task TC034_PreventDoubleBookingOfASlotAPatient()
+{
+    // Scenario     : Prevent double booking of a slot - a patient opens its confirmation page directly
+    // Preconditions: a slot is already booked
+    // Test data    : no longer available
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var bookingConfirmation = new BookingConfirmationPage(Page);
+    var slotPicker = new SlotPickerPage(Page);
+    // Step 1: Arrange: a slot is already booked
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: a patient opens its confirmation page directly
+    // TODO: no page-object member matches this step
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: a 'no longer available' warning is shown and confirming is rejected
+    await Expect(bookingConfirmation.ErrorAlert).ToContainTextAsync("no longer available");
+}
+
+// TCG-035  pages: BookingConfirmationPage  unmapped steps: 1
+[Test, Property("TestCase", "TCG-035"), Property("Story", "US-13")]
+public async Task TC035_PreventOverlappingAppointmentsForAPatientTryTo()
+{
+    // Scenario     : Prevent overlapping appointments for a patient - try to book another provider at the same date and time
+    // Preconditions: I already have a booked appointment at a time
+    // Test data    : You already have an appointment at this time
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var bookingConfirmation = new BookingConfirmationPage(Page);
+    // Step 1: Arrange: I already have a booked appointment at a time
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: try to book another provider at the same date and time
+    // TODO: no page-object member matches this step
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: I see 'You already have an appointment at this time'
+    await Expect(bookingConfirmation.StatusMessage).ToContainTextAsync("You already have an appointment at this time");
+}
+
+// TCG-036  pages: BookingConfirmationPage  unmapped steps: 0
+[Test, Property("TestCase", "TCG-036"), Property("Story", "US-14")]
+public async Task TC036_OptionalReasonForVisitEnterAReasonOf()
+{
+    // Scenario     : Optional reason for visit - enter a reason of up to 200 characters
+    // Preconditions: I am confirming a booking
+    // Test data    : 200 characters
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var bookingConfirmation = new BookingConfirmationPage(Page);
+    // Step 1: Arrange: I am confirming a booking
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: enter a reason of up to 200 characters
+    await bookingConfirmation.ReasonInput.FillAsync("<TODO value>");
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: the booking succeeds and the provider can see the reason
+    // TODO(assert): add an Expect(...) assertion for the expected result
+}
+
+// TCG-037  pages: BookingConfirmationPage  unmapped steps: 2
+[Test, Property("TestCase", "TCG-037"), Property("Story", "US-14")]
+public async Task TC037_OptionalReasonForVisitBoundary200CharactersAt()
+{
+    // Scenario     : Optional reason for visit - boundary: 200 characters (at the limit)
+    // Preconditions: I am confirming a booking
+    // Test data    : 200 characters
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var bookingConfirmation = new BookingConfirmationPage(Page);
+    // Step 1: Arrange: I am confirming a booking
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: Use a value of 200 characters
+    // TODO: no page-object member matches this step
+    // Step 3: Submit / perform the action
+    // TODO: no page-object member matches this step
+    // Step 4: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: The boundary value is accepted consistently with: the booking succeeds and the provider can see the reason
+    // TODO(assert): add an Expect(...) assertion for the expected result
+}
+
+// TCG-038  pages: BookingConfirmationPage  unmapped steps: 2
+[Test, Property("TestCase", "TCG-038"), Property("Story", "US-14")]
+public async Task TC038_OptionalReasonForVisitBoundary201CharactersJust()
+{
+    // Scenario     : Optional reason for visit - boundary: 201 characters (just beyond the limit)
+    // Preconditions: I am confirming a booking
+    // Test data    : 201 characters
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var bookingConfirmation = new BookingConfirmationPage(Page);
+    // Step 1: Arrange: I am confirming a booking
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: Use a value of 201 characters
+    // TODO: no page-object member matches this step
+    // Step 3: Submit / perform the action
+    // TODO: no page-object member matches this step
+    // Step 4: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: The boundary value is rejected consistently with: the booking succeeds and the provider can see the reason
+    // TODO(assert): add an Expect(...) assertion for the expected result
+}
+
+// TCG-039  pages: BookingConfirmationPage  unmapped steps: 0
+[Test, Property("TestCase", "TCG-039"), Property("Story", "US-14")]
+public async Task TC039_OptionalReasonForVisitEnterAReasonLonger()
+{
+    // Scenario     : Optional reason for visit - enter a reason longer than 200 characters
+    // Preconditions: I am confirming a booking
+    // Test data    : 200 characters; Reason must be 200 characters or fewer
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var bookingConfirmation = new BookingConfirmationPage(Page);
+    // Step 1: Arrange: I am confirming a booking
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: enter a reason longer than 200 characters
+    await bookingConfirmation.ReasonInput.FillAsync("<TODO value>");
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: I see 'Reason must be 200 characters or fewer' and nothing is booked
+    await Expect(bookingConfirmation.ErrorAlert).ToContainTextAsync("Reason must be 200 characters or fewer");
+}
+
+// TCG-040  pages: BookingConfirmationPage  unmapped steps: 2
+[Test, Property("TestCase", "TCG-040"), Property("Story", "US-14")]
+public async Task TC040_OptionalReasonForVisitBoundary200CharactersAt()
+{
+    // Scenario     : Optional reason for visit - boundary: 200 characters (at the limit)
+    // Preconditions: I am confirming a booking
+    // Test data    : 200 characters
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var bookingConfirmation = new BookingConfirmationPage(Page);
+    // Step 1: Arrange: I am confirming a booking
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: Use a value of 200 characters
+    // TODO: no page-object member matches this step
+    // Step 3: Submit / perform the action
+    // TODO: no page-object member matches this step
+    // Step 4: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: The boundary value is accepted consistently with: I see 'Reason must be 200 characters or fewer' and nothing is booked
+    await Expect(bookingConfirmation.StatusMessage).ToContainTextAsync("Reason must be 200 characters or fewer");
+}
+
+// TCG-041  pages: BookingConfirmationPage  unmapped steps: 2
+[Test, Property("TestCase", "TCG-041"), Property("Story", "US-14")]
+public async Task TC041_OptionalReasonForVisitBoundary201CharactersJust()
+{
+    // Scenario     : Optional reason for visit - boundary: 201 characters (just beyond the limit)
+    // Preconditions: I am confirming a booking
+    // Test data    : 201 characters
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var bookingConfirmation = new BookingConfirmationPage(Page);
+    // Step 1: Arrange: I am confirming a booking
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: Use a value of 201 characters
+    // TODO: no page-object member matches this step
+    // Step 3: Submit / perform the action
+    // TODO: no page-object member matches this step
+    // Step 4: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: The boundary value is rejected consistently with: I see 'Reason must be 200 characters or fewer' and nothing is booked
+    await Expect(bookingConfirmation.StatusMessage).ToContainTextAsync("Reason must be 200 characters or fewer");
+}
+
+// TCG-042  pages: BookingConfirmationPage, MyAppointmentsPage, SearchPage  unmapped steps: 0
+[Test, Property("TestCase", "TCG-042"), Property("Story", "US-15")]
+public async Task TC042_ViewMyAppointmentsOpenMyAppointments()
+{
+    // Scenario     : View my appointments - open My appointments
+    // Preconditions: I have appointments
+    // Test data    : Use seeded demo data (see docs/data/test-cases.json notes)
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var bookingConfirmation = new BookingConfirmationPage(Page);
+    var myAppointments = new MyAppointmentsPage(Page);
+    var search = new SearchPage(Page);
+    // Step 1: Arrange: I have appointments
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: open My appointments
+    await bookingConfirmation.ViewMyAppointmentsLink.ClickAsync();
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: I see a table with reference, provider, specialty, date, time and status (Booked, Cancelled or Completed)
+    // TODO(assert): add an Expect(...) assertion for the expected result
+}
+
+// TCG-043  pages: MyAppointmentsPage  unmapped steps: 1
+[Test, Property("TestCase", "TCG-043"), Property("Story", "US-15")]
+public async Task TC043_ViewMyAppointmentsOpenMyAppointments()
+{
+    // Scenario     : View my appointments - open My appointments
+    // Preconditions: I have no appointments
+    // Test data    : You have no appointments yet
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var myAppointments = new MyAppointmentsPage(Page);
+    // Step 1: Arrange: I have no appointments
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: open My appointments
+    // TODO: no page-object member matches this step
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: I see 'You have no appointments yet'
+    await Expect(myAppointments.StatusMessage).ToContainTextAsync("You have no appointments yet");
+}
+
+// TCG-045  pages: MyAppointmentsPage  unmapped steps: 0
+[Test, Property("TestCase", "TCG-045"), Property("Story", "US-16")]
+public async Task TC045_CancelAnAppointmentInTimePressCancel()
+{
+    // Scenario     : Cancel an appointment in time - press Cancel
+    // Preconditions: my appointment starts 2 hours or more from now
+    // Test data    : 2 hours; Appointment <ref> cancelled.
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var myAppointments = new MyAppointmentsPage(Page);
+    // Step 1: Arrange: my appointment starts 2 hours or more from now
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: press Cancel
+    await myAppointments.CancelButton.ClickAsync();
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: I see 'Appointment <ref> cancelled.' and its status becomes Cancelled
+    await Expect(myAppointments.StatusMessage).ToContainTextAsync("Appointment  cancelled.");
+}
+
+// TCG-046  pages: MyAppointmentsPage  unmapped steps: 2
+[Test, Property("TestCase", "TCG-046"), Property("Story", "US-16")]
+public async Task TC046_CancelAnAppointmentInTimeBoundary2Hours()
+{
+    // Scenario     : Cancel an appointment in time - boundary: 2 hours (at the limit)
+    // Preconditions: my appointment starts 2 hours or more from now
+    // Test data    : 2 hours
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var myAppointments = new MyAppointmentsPage(Page);
+    // Step 1: Arrange: my appointment starts 2 hours or more from now
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: Use a value of 2 hours
+    // TODO: no page-object member matches this step
+    // Step 3: Submit / perform the action
+    // TODO: no page-object member matches this step
+    // Step 4: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: The boundary value is accepted consistently with: I see 'Appointment <ref> cancelled.' and its status becomes Cancelled
+    await Expect(myAppointments.StatusMessage).ToContainTextAsync("Appointment  cancelled.");
+}
+
+// TCG-047  pages: MyAppointmentsPage  unmapped steps: 2
+[Test, Property("TestCase", "TCG-047"), Property("Story", "US-16")]
+public async Task TC047_CancelAnAppointmentInTimeBoundary3Hours()
+{
+    // Scenario     : Cancel an appointment in time - boundary: 3 hours (just beyond the limit)
+    // Preconditions: my appointment starts 2 hours or more from now
+    // Test data    : 3 hours
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var myAppointments = new MyAppointmentsPage(Page);
+    // Step 1: Arrange: my appointment starts 2 hours or more from now
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: Use a value of 3 hours
+    // TODO: no page-object member matches this step
+    // Step 3: Submit / perform the action
+    // TODO: no page-object member matches this step
+    // Step 4: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: The boundary value is rejected consistently with: I see 'Appointment <ref> cancelled.' and its status becomes Cancelled
+    await Expect(myAppointments.StatusMessage).ToContainTextAsync("Appointment  cancelled.");
+}
+
+// TCG-048  pages: MyAppointmentsPage, SlotPickerPage  unmapped steps: 1
+[Test, Property("TestCase", "TCG-048"), Property("Story", "US-16")]
+public async Task TC048_CancelAnAppointmentInTimeAnyPatientViews()
+{
+    // Scenario     : Cancel an appointment in time - any patient views that provider's slots for the date
+    // Preconditions: I cancelled an appointment
+    // Test data    : Use seeded demo data (see docs/data/test-cases.json notes)
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var myAppointments = new MyAppointmentsPage(Page);
+    var slotPicker = new SlotPickerPage(Page);
+    // Step 1: Arrange: I cancelled an appointment
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: any patient views that provider's slots for the date
+    // TODO: unclear action for slotPicker.DateInput
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: the freed slot is listed as open again
+    // TODO(assert): add an Expect(...) assertion for the expected result
+}
+
+// TCG-049  pages: BookingConfirmationPage, MyAppointmentsPage  unmapped steps: 0
+[Test, Property("TestCase", "TCG-049"), Property("Story", "US-17")]
+public async Task TC049_BlockLateCancellationPressCancel()
+{
+    // Scenario     : Block late cancellation - press Cancel
+    // Preconditions: my appointment starts in less than 2 hours
+    // Test data    : 2 hours; Appointments can only be cancelled at least 2 hours before the start time
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var bookingConfirmation = new BookingConfirmationPage(Page);
+    var myAppointments = new MyAppointmentsPage(Page);
+    // Step 1: Arrange: my appointment starts in less than 2 hours
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: press Cancel
+    await myAppointments.CancelButton.ClickAsync();
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: I see 'Appointments can only be cancelled at least 2 hours before the start time' and the status stays Booked
+    await Expect(bookingConfirmation.ErrorAlert).ToContainTextAsync("Appointments can only be cancelled at least 2 hours before the start time");
+}
+
+// TCG-050  pages: BookingConfirmationPage, MyAppointmentsPage  unmapped steps: 2
+[Test, Property("TestCase", "TCG-050"), Property("Story", "US-17")]
+public async Task TC050_BlockLateCancellationBoundary2HoursAtThe()
+{
+    // Scenario     : Block late cancellation - boundary: 2 hours (at the limit)
+    // Preconditions: my appointment starts in less than 2 hours
+    // Test data    : 2 hours
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var bookingConfirmation = new BookingConfirmationPage(Page);
+    var myAppointments = new MyAppointmentsPage(Page);
+    // Step 1: Arrange: my appointment starts in less than 2 hours
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: Use a value of 2 hours
+    // TODO: no page-object member matches this step
+    // Step 3: Submit / perform the action
+    // TODO: no page-object member matches this step
+    // Step 4: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: The boundary value is accepted consistently with: I see 'Appointments can only be cancelled at least 2 hours before the start time' and the status stays Booked
+    await Expect(bookingConfirmation.StatusMessage).ToContainTextAsync("Appointments can only be cancelled at least 2 hours before the start time");
+}
+
+// TCG-051  pages: BookingConfirmationPage, MyAppointmentsPage  unmapped steps: 2
+[Test, Property("TestCase", "TCG-051"), Property("Story", "US-17")]
+public async Task TC051_BlockLateCancellationBoundary1HoursJustBeyond()
+{
+    // Scenario     : Block late cancellation - boundary: 1 hours (just beyond the limit)
+    // Preconditions: my appointment starts in less than 2 hours
+    // Test data    : 1 hours
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var bookingConfirmation = new BookingConfirmationPage(Page);
+    var myAppointments = new MyAppointmentsPage(Page);
+    // Step 1: Arrange: my appointment starts in less than 2 hours
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: Use a value of 1 hours
+    // TODO: no page-object member matches this step
+    // Step 3: Submit / perform the action
+    // TODO: no page-object member matches this step
+    // Step 4: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: The boundary value is rejected consistently with: I see 'Appointments can only be cancelled at least 2 hours before the start time' and the status stays Booked
+    await Expect(bookingConfirmation.StatusMessage).ToContainTextAsync("Appointments can only be cancelled at least 2 hours before the start time");
+}
+
+// TCG-052  pages: BookingConfirmationPage, ProviderSchedulePage  unmapped steps: 0
+[Test, Property("TestCase", "TCG-052"), Property("Story", "US-18")]
+public async Task TC052_ViewMyScheduleOpenMySchedule()
+{
+    // Scenario     : View my schedule - open My schedule
+    // Preconditions: patients have booked with me
+    // Test data    : Use seeded demo data (see docs/data/test-cases.json notes)
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var bookingConfirmation = new BookingConfirmationPage(Page);
+    var providerSchedule = new ProviderSchedulePage(Page);
+    // Step 1: Arrange: patients have booked with me
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: open My schedule
+    await bookingConfirmation.ViewMyAppointmentsLink.ClickAsync();
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: I see each appointment's reference, patient, date, time, status and reason, and only my own appointments
+    // TODO(assert): add an Expect(...) assertion for the expected result
+}
+
+// TCG-053  pages: ProviderSchedulePage, SlotPickerPage  unmapped steps: 1
+[Test, Property("TestCase", "TCG-053"), Property("Story", "US-19")]
+public async Task TC053_AddAvailabilityAddAFutureDateAndTime()
+{
+    // Scenario     : Add availability - add a future date and time that has no slot
+    // Preconditions: I am on My schedule
+    // Test data    : Slot added for <date> at <time>.
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var providerSchedule = new ProviderSchedulePage(Page);
+    var slotPicker = new SlotPickerPage(Page);
+    // Step 1: Arrange: I am on My schedule
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: add a future date and time that has no slot
+    // TODO: unclear action for providerSchedule.SlotDateInput
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: I see 'Slot added for <date> at <time>.' and patients can see that slot
+    await Expect(providerSchedule.StatusMessage).ToContainTextAsync("Slot added for  at .");
+}
+
+// TCG-054  pages: ProviderSchedulePage, SlotPickerPage  unmapped steps: 1
+[Test, Property("TestCase", "TCG-054"), Property("Story", "US-19")]
+public async Task TC054_AddAvailabilityAddItAgain()
+{
+    // Scenario     : Add availability - add it again
+    // Preconditions: a slot already exists at that date and time
+    // Test data    : A slot already exists at this date and time
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var providerSchedule = new ProviderSchedulePage(Page);
+    var slotPicker = new SlotPickerPage(Page);
+    // Step 1: Arrange: a slot already exists at that date and time
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: add it again
+    // TODO: unclear action for providerSchedule.AddSlotButton
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: I see 'A slot already exists at this date and time'
+    await Expect(providerSchedule.StatusMessage).ToContainTextAsync("A slot already exists at this date and time");
+}
+
+// TCG-055  pages: ProviderSchedulePage, SlotPickerPage  unmapped steps: 1
+[Test, Property("TestCase", "TCG-055"), Property("Story", "US-19")]
+public async Task TC055_AddAvailabilityAddASlotInThePast()
+{
+    // Scenario     : Add availability - add a slot in the past
+    // Preconditions: I am on My schedule
+    // Test data    : Cannot add a slot in the past
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var providerSchedule = new ProviderSchedulePage(Page);
+    var slotPicker = new SlotPickerPage(Page);
+    // Step 1: Arrange: I am on My schedule
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: add a slot in the past
+    // TODO: unclear action for providerSchedule.AddSlotButton
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: I see 'Cannot add a slot in the past'
+    await Expect(providerSchedule.ErrorAlert).ToContainTextAsync("Cannot add a slot in the past");
+}
+
+// TCG-056  pages: AdminDashboardPage, BookingConfirmationPage, MyAppointmentsPage, SearchPage  unmapped steps: 1
+[Test, Property("TestCase", "TCG-056"), Property("Story", "US-20")]
+public async Task TC056_MonitorAllAppointmentsOpenTheAdminDashboard()
+{
+    // Scenario     : Monitor all appointments - open the Admin dashboard
+    // Preconditions: patients have booked with several providers
+    // Test data    : Use seeded demo data (see docs/data/test-cases.json notes)
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var adminDashboard = new AdminDashboardPage(Page);
+    var bookingConfirmation = new BookingConfirmationPage(Page);
+    var myAppointments = new MyAppointmentsPage(Page);
+    var search = new SearchPage(Page);
+    // Step 1: Arrange: patients have booked with several providers
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: open the Admin dashboard
+    // TODO: no page-object member matches this step
+    // Step 3: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: I see every appointment (reference, patient, provider, specialty, date, time, status) and Total/Booked/Cancelled/Completed counts
+    // TODO(assert): add an Expect(...) assertion for the expected result
+}
+
+// TCG-057  pages: AdminDashboardPage  unmapped steps: 1
+[Test, Property("TestCase", "TCG-057"), Property("Story", "US-20")]
+public async Task TC057_MonitorAllAppointmentsFilterByAStatusAnd()
+{
+    // Scenario     : Monitor all appointments - filter by a status and press Apply filter
+    // Preconditions: appointments have different statuses
+    // Test data    : Use seeded demo data (see docs/data/test-cases.json notes)
+    // TODO(arrange): seed preconditions through Api (e.g. await Api.BookAsync(...)) and sign in with SignInAsync(...)
+    var adminDashboard = new AdminDashboardPage(Page);
+    // Step 1: Arrange: appointments have different statuses
+    // (no UI action - covered by arrange / assertion)
+    // Step 2: filter by a status
+    // TODO: unclear action for adminDashboard.StatusFilter
+    // Step 3: press Apply filter
+    await adminDashboard.ApplyFilterButton.ClickAsync();
+    // Step 4: Observe the result
+    // (no UI action - covered by arrange / assertion)
+    // Expected: only appointments with that status are listed
+    // TODO(assert): add an Expect(...) assertion for the expected result
+}

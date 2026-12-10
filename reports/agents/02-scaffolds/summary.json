@@ -1,0 +1,838 @@
+[
+  {
+    "tc": "TCG-001",
+    "methodName": "TC001_SignInEnterMyCorrectEmailAndPassword",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "LoginPage"
+    ],
+    "unmappedSteps": [],
+    "notes": [
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-002",
+    "methodName": "TC002_SignInEnterAWrongPasswordOrAn",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "LoginPage"
+    ],
+    "unmappedSteps": [],
+    "notes": [
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-003",
+    "methodName": "TC003_SignInPressSignInWithTheEmail",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "LoginPage"
+    ],
+    "unmappedSteps": [],
+    "notes": [
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-004",
+    "methodName": "TC004_SignOutPressLogOut",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "LoginPage"
+    ],
+    "unmappedSteps": [
+      "press Log out"
+    ],
+    "notes": [
+      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-005",
+    "methodName": "TC005_SignOutOpenAProtectedPageSuchAs",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "LoginPage",
+      "MyAppointmentsPage"
+    ],
+    "unmappedSteps": [
+      "open a protected page such as My appointments"
+    ],
+    "notes": [
+      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-006",
+    "methodName": "TC006_RegisterAsAPatientSubmitANameA",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "LoginPage",
+      "RegisterPage"
+    ],
+    "unmappedSteps": [
+      "submit a name, a new email and a password of at least 8 characters"
+    ],
+    "notes": [
+      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-007",
+    "methodName": "TC007_RegisterAsAPatientBoundary8CharactersAt",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "LoginPage",
+      "RegisterPage"
+    ],
+    "unmappedSteps": [
+      "Use a value of 8 characters",
+      "Submit / perform the action"
+    ],
+    "notes": [
+      "2 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-008",
+    "methodName": "TC008_RegisterAsAPatientBoundary7CharactersJust",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "LoginPage",
+      "RegisterPage"
+    ],
+    "unmappedSteps": [
+      "Use a value of 7 characters",
+      "Submit / perform the action"
+    ],
+    "notes": [
+      "2 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-009",
+    "methodName": "TC009_RegisterAsAPatientTryToRegisterWith",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "RegisterPage"
+    ],
+    "unmappedSteps": [
+      "try to register with that email"
+    ],
+    "notes": [
+      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-010",
+    "methodName": "TC010_RegisterAsAPatientSubmitAPasswordShorter",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "LoginPage",
+      "RegisterPage"
+    ],
+    "unmappedSteps": [
+      "submit a password shorter than 8 characters"
+    ],
+    "notes": [
+      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-011",
+    "methodName": "TC011_RegisterAsAPatientBoundary8CharactersAt",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "LoginPage",
+      "RegisterPage"
+    ],
+    "unmappedSteps": [
+      "Use a value of 8 characters",
+      "Submit / perform the action"
+    ],
+    "notes": [
+      "2 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-012",
+    "methodName": "TC012_RegisterAsAPatientBoundary7CharactersJust",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "LoginPage",
+      "RegisterPage"
+    ],
+    "unmappedSteps": [
+      "Use a value of 7 characters",
+      "Submit / perform the action"
+    ],
+    "notes": [
+      "2 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-013",
+    "methodName": "TC013_RoleSpecificHomePageSignIn",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "LoginPage",
+      "SearchPage"
+    ],
+    "unmappedSteps": [
+      "sign in"
+    ],
+    "notes": [
+      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-014",
+    "methodName": "TC014_RoleSpecificHomePageSignIn",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "LoginPage",
+      "ProviderSchedulePage"
+    ],
+    "unmappedSteps": [
+      "sign in"
+    ],
+    "notes": [
+      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-015",
+    "methodName": "TC015_RoleSpecificHomePageSignIn",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "AdminDashboardPage",
+      "LoginPage"
+    ],
+    "unmappedSteps": [
+      "sign in"
+    ],
+    "notes": [
+      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-016",
+    "methodName": "TC016_ProtectPagesByRoleOpenAnyProtectedPage",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "LoginPage"
+    ],
+    "unmappedSteps": [
+      "open any protected page"
+    ],
+    "notes": [
+      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-017",
+    "methodName": "TC017_ProtectPagesByRoleOpenTheAdminDashboard",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "AdminDashboardPage"
+    ],
+    "unmappedSteps": [
+      "open the Admin dashboard"
+    ],
+    "notes": [
+      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-018",
+    "methodName": "TC018_ProtectPagesByRoleOpenTheProviderSchedule",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "ProviderSchedulePage"
+    ],
+    "unmappedSteps": [
+      "open the Provider schedule page"
+    ],
+    "notes": [
+      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-019",
+    "methodName": "TC019_SearchBySpecialtyChooseASpecialtyAndPress",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "SearchPage",
+      "SlotPickerPage"
+    ],
+    "unmappedSteps": [
+      "choose a specialty"
+    ],
+    "notes": [
+      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-020",
+    "methodName": "TC020_SearchBySpecialtyKeepAllSpecialtiesAndPress",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "SearchPage",
+      "SlotPickerPage"
+    ],
+    "unmappedSteps": [
+      "keep 'All specialties'"
+    ],
+    "notes": [
+      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-021",
+    "methodName": "TC021_SearchByDateSearchForADateWithin",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "SearchPage",
+      "SlotPickerPage"
+    ],
+    "unmappedSteps": [
+      "search for a date within that window"
+    ],
+    "notes": [
+      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-022",
+    "methodName": "TC022_SearchByDateBoundary7DaysAtThe",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "SearchPage",
+      "SlotPickerPage"
+    ],
+    "unmappedSteps": [
+      "Use a value of 7 days",
+      "Submit / perform the action"
+    ],
+    "notes": [
+      "2 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-023",
+    "methodName": "TC023_SearchByDateBoundary8DaysJustBeyond",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "SearchPage",
+      "SlotPickerPage"
+    ],
+    "unmappedSteps": [
+      "Use a value of 8 days",
+      "Submit / perform the action"
+    ],
+    "notes": [
+      "2 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-024",
+    "methodName": "TC024_SearchByDateLookAtTheDateField",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "SearchPage"
+    ],
+    "unmappedSteps": [
+      "look at the date field"
+    ],
+    "notes": [
+      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-025",
+    "methodName": "TC025_HandleEmptyAndInvalidSearchesSearch",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "SearchPage",
+      "SlotPickerPage"
+    ],
+    "unmappedSteps": [
+      "search"
+    ],
+    "notes": [
+      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-026",
+    "methodName": "TC026_HandleEmptyAndInvalidSearchesTheSearchRuns",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "SearchPage"
+    ],
+    "unmappedSteps": [
+      "the search runs"
+    ],
+    "notes": [
+      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-027",
+    "methodName": "TC027_ViewOpenTimeSlotsTheAvailableSlotsPage",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "SearchPage",
+      "SlotPickerPage"
+    ],
+    "unmappedSteps": [
+      "the Available slots page loads"
+    ],
+    "notes": [
+      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-028",
+    "methodName": "TC028_ViewOpenTimeSlotsViewSlots",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "SlotPickerPage"
+    ],
+    "unmappedSteps": [],
+    "notes": [
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-029",
+    "methodName": "TC029_HideUnavailableSlotsViewThatProviderSSlots",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "BookingConfirmationPage",
+      "SlotPickerPage"
+    ],
+    "unmappedSteps": [],
+    "notes": [
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-031",
+    "methodName": "TC031_BookASlotPressConfirmBooking",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "BookingConfirmationPage",
+      "SlotPickerPage"
+    ],
+    "unmappedSteps": [],
+    "notes": [
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-032",
+    "methodName": "TC032_BookASlotOpenMyAppointments",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "BookingConfirmationPage",
+      "MyAppointmentsPage",
+      "SlotPickerPage"
+    ],
+    "unmappedSteps": [],
+    "notes": [
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-033",
+    "methodName": "TC033_PreventDoubleBookingOfASlotTheSecond",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "BookingConfirmationPage",
+      "SlotPickerPage"
+    ],
+    "unmappedSteps": [
+      "the second patient confirms after the first has booked it"
+    ],
+    "notes": [
+      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-034",
+    "methodName": "TC034_PreventDoubleBookingOfASlotAPatient",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "BookingConfirmationPage",
+      "SlotPickerPage"
+    ],
+    "unmappedSteps": [
+      "a patient opens its confirmation page directly"
+    ],
+    "notes": [
+      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-035",
+    "methodName": "TC035_PreventOverlappingAppointmentsForAPatientTryTo",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "BookingConfirmationPage"
+    ],
+    "unmappedSteps": [
+      "try to book another provider at the same date and time"
+    ],
+    "notes": [
+      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-036",
+    "methodName": "TC036_OptionalReasonForVisitEnterAReasonOf",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "BookingConfirmationPage"
+    ],
+    "unmappedSteps": [],
+    "notes": [
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-037",
+    "methodName": "TC037_OptionalReasonForVisitBoundary200CharactersAt",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "BookingConfirmationPage"
+    ],
+    "unmappedSteps": [
+      "Use a value of 200 characters",
+      "Submit / perform the action"
+    ],
+    "notes": [
+      "2 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-038",
+    "methodName": "TC038_OptionalReasonForVisitBoundary201CharactersJust",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "BookingConfirmationPage"
+    ],
+    "unmappedSteps": [
+      "Use a value of 201 characters",
+      "Submit / perform the action"
+    ],
+    "notes": [
+      "2 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-039",
+    "methodName": "TC039_OptionalReasonForVisitEnterAReasonLonger",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "BookingConfirmationPage"
+    ],
+    "unmappedSteps": [],
+    "notes": [
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-040",
+    "methodName": "TC040_OptionalReasonForVisitBoundary200CharactersAt",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "BookingConfirmationPage"
+    ],
+    "unmappedSteps": [
+      "Use a value of 200 characters",
+      "Submit / perform the action"
+    ],
+    "notes": [
+      "2 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-041",
+    "methodName": "TC041_OptionalReasonForVisitBoundary201CharactersJust",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "BookingConfirmationPage"
+    ],
+    "unmappedSteps": [
+      "Use a value of 201 characters",
+      "Submit / perform the action"
+    ],
+    "notes": [
+      "2 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-042",
+    "methodName": "TC042_ViewMyAppointmentsOpenMyAppointments",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "BookingConfirmationPage",
+      "MyAppointmentsPage",
+      "SearchPage"
+    ],
+    "unmappedSteps": [],
+    "notes": [
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-043",
+    "methodName": "TC043_ViewMyAppointmentsOpenMyAppointments",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "MyAppointmentsPage"
+    ],
+    "unmappedSteps": [
+      "open My appointments"
+    ],
+    "notes": [
+      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-045",
+    "methodName": "TC045_CancelAnAppointmentInTimePressCancel",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "MyAppointmentsPage"
+    ],
+    "unmappedSteps": [],
+    "notes": [
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-046",
+    "methodName": "TC046_CancelAnAppointmentInTimeBoundary2Hours",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "MyAppointmentsPage"
+    ],
+    "unmappedSteps": [
+      "Use a value of 2 hours",
+      "Submit / perform the action"
+    ],
+    "notes": [
+      "2 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-047",
+    "methodName": "TC047_CancelAnAppointmentInTimeBoundary3Hours",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "MyAppointmentsPage"
+    ],
+    "unmappedSteps": [
+      "Use a value of 3 hours",
+      "Submit / perform the action"
+    ],
+    "notes": [
+      "2 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-048",
+    "methodName": "TC048_CancelAnAppointmentInTimeAnyPatientViews",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "MyAppointmentsPage",
+      "SlotPickerPage"
+    ],
+    "unmappedSteps": [
+      "any patient views that provider's slots for the date"
+    ],
+    "notes": [
+      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-049",
+    "methodName": "TC049_BlockLateCancellationPressCancel",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "BookingConfirmationPage",
+      "MyAppointmentsPage"
+    ],
+    "unmappedSteps": [],
+    "notes": [
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-050",
+    "methodName": "TC050_BlockLateCancellationBoundary2HoursAtThe",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "BookingConfirmationPage",
+      "MyAppointmentsPage"
+    ],
+    "unmappedSteps": [
+      "Use a value of 2 hours",
+      "Submit / perform the action"
+    ],
+    "notes": [
+      "2 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-051",
+    "methodName": "TC051_BlockLateCancellationBoundary1HoursJustBeyond",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "BookingConfirmationPage",
+      "MyAppointmentsPage"
+    ],
+    "unmappedSteps": [
+      "Use a value of 1 hours",
+      "Submit / perform the action"
+    ],
+    "notes": [
+      "2 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-052",
+    "methodName": "TC052_ViewMyScheduleOpenMySchedule",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "BookingConfirmationPage",
+      "ProviderSchedulePage"
+    ],
+    "unmappedSteps": [],
+    "notes": [
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-053",
+    "methodName": "TC053_AddAvailabilityAddAFutureDateAndTime",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "ProviderSchedulePage",
+      "SlotPickerPage"
+    ],
+    "unmappedSteps": [
+      "add a future date and time that has no slot"
+    ],
+    "notes": [
+      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-054",
+    "methodName": "TC054_AddAvailabilityAddItAgain",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "ProviderSchedulePage",
+      "SlotPickerPage"
+    ],
+    "unmappedSteps": [
+      "add it again"
+    ],
+    "notes": [
+      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-055",
+    "methodName": "TC055_AddAvailabilityAddASlotInThePast",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "ProviderSchedulePage",
+      "SlotPickerPage"
+    ],
+    "unmappedSteps": [
+      "add a slot in the past"
+    ],
+    "notes": [
+      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-056",
+    "methodName": "TC056_MonitorAllAppointmentsOpenTheAdminDashboard",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "AdminDashboardPage",
+      "BookingConfirmationPage",
+      "MyAppointmentsPage",
+      "SearchPage"
+    ],
+    "unmappedSteps": [
+      "open the Admin dashboard"
+    ],
+    "notes": [
+      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  },
+  {
+    "tc": "TCG-057",
+    "methodName": "TC057_MonitorAllAppointmentsFilterByAStatusAnd",
+    "className": "GeneratedTests",
+    "usedPageObjects": [
+      "AdminDashboardPage"
+    ],
+    "unmappedSteps": [
+      "filter by a status"
+    ],
+    "notes": [
+      "1 step(s) could not be mapped to a page-object member and need manual completion.",
+      "Draft only: verify locators, add arranged data and run the test before committing."
+    ]
+  }
+]

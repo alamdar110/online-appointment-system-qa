@@ -1,0 +1,15 @@
+{
+  "name": "oas-mcp-agents",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Three MCP servers (test design, automation, defect analysis) plus an orchestrator for the OAS QA workflow",
+  "scripts": {
+    "orchestrate": "node src/orchestrate.js",
+    "selftest": "node test/agents.selftest.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  }
+}
