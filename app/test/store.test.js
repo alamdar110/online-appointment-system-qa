@@ -69,3 +69,12 @@ test('demo seed is populated, future-only, and supports both cancel outcomes', (
   assert.ok(views.some((v) => v.status === 'Booked' && !v.canCancel), 'a booking inside the 2h window exists');
   assert.ok(views.some((v) => v.status === 'Cancelled'));
 });
+
+test('reseeding keeps existing logins (no "Please log in" after scripts/reseed.sh)', () => {
+  const s = mk();
+  const { token } = s.login('patient1@demo.test', 'Passw0rd!');
+  s.seedDemoData();
+  assert.equal(s.userForToken(token)?.email, 'patient1@demo.test');
+  s.seedDemoData();
+  assert.equal(s.userForToken(token)?.email, 'patient1@demo.test');
+});

@@ -264,6 +264,7 @@ class Store {
   // appointment is in the future, so booking and cancellation (>= 2h) can both be demonstrated.
   // Not used by reset(), so automated tests keep their small deterministic dataset.
   seedDemoData({ daysAhead = 14 } = {}) {
+    const keptSessions = new Map(this.sessions); // reseeding must not log people out
     this.reset();
     const now = this.now();
     let seed = 42;
@@ -331,6 +332,7 @@ class Store {
       const a = cancellable.splice(Math.floor(rnd() * cancellable.length), 1)[0];
       this.cancel(this.users.find((u) => u.id === a.patientId), a.id);
     }
+    for (const [token, userId] of keptSessions) if (this.users.some((u) => u.id === userId)) this.sessions.set(token, userId);
     return { doctors: this.doctors.length, patients: patients.length, slots: this.slots.length, appointments: this.appointments.length };
   }
 
