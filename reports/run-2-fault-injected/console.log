@@ -10,16 +10,16 @@ NUnit Adapter 4.6.0.0: Test execution started
 Running all tests in /work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll
    NUnit3TestExecutor discovered 40 of 40 NUnit test cases using Current Discovery mode, Non-Explicit run
   Passed TC39_AdminSeesAllAppointmentsAndCounts [1 s]
-  Passed TC40_AdminFiltersByStatus [459 ms]
-  Passed TC01_PatientSignsInWithValidCredentials [337 ms]
-  Passed TC02_SignInRejectedWithWrongPassword [308 ms]
-  Passed TC03_SignInWithEmptyFieldsShowsValidation [205 ms]
-  Passed TC04_SignOutEndsSession [428 ms]
-  Passed TC05_SessionCookieIsHttpOnlyAndClearedOnSignOut [384 ms]
-  Passed TC06_NewPatientRegistersAndSignsIn [583 ms]
-  Passed TC07_RegistrationWithExistingEmailRejected [328 ms]
-  Passed TC08_PasswordShorterThan8CharsRejected [508 ms]
-  Passed TC21_PatientBooksOpenSlotAndSeesConfirmation [949 ms]
+  Passed TC40_AdminFiltersByStatus [610 ms]
+  Passed TC01_PatientSignsInWithValidCredentials [545 ms]
+  Passed TC02_SignInRejectedWithWrongPassword [430 ms]
+  Passed TC03_SignInWithEmptyFieldsShowsValidation [424 ms]
+  Passed TC04_SignOutEndsSession [664 ms]
+  Passed TC05_SessionCookieIsHttpOnlyAndClearedOnSignOut [475 ms]
+  Passed TC06_NewPatientRegistersAndSignsIn [530 ms]
+  Passed TC07_RegistrationWithExistingEmailRejected [324 ms]
+  Passed TC08_PasswordShorterThan8CharsRejected [491 ms]
+  Passed TC21_PatientBooksOpenSlotAndSeesConfirmation [913 ms]
 SCREENSHOT: /work/reports/run-2-fault-injected/artifacts/TC22_ConcurrentBookingOfSameSlotRejected.png
 TRACE: /work/reports/run-2-fault-injected/artifacts/TC22_ConcurrentBookingOfSameSlotRejected.trace.zip
 URL AT FAILURE: http://app:3000/confirm?slotId=p-1_2026-12-12_0900
@@ -82,34 +82,34 @@ Call log:
  URL AT FAILURE: http://app:3000/confirm?slotId=p-1_2026-12-12_0900
 
 
-  Passed TC24_PatientCannotDoubleBookSameTime [829 ms]
-  Passed TC25_ReasonOf200CharsAccepted [641 ms]
-  Passed TC26_ReasonOf201CharsRejected [655 ms]
-  Passed TC27_BookingFlowCompletableWithKeyboardOnly [926 ms]
-  Passed TC28_MyAppointmentsShowsDetailsAndStatuses [483 ms]
-  Passed TC29_NoAppointmentsShowsEmptyState [454 ms]
-  Passed TC30_PastAppointmentShowsAsCompleted [559 ms]
-  Passed TC31_CancelMoreThanTwoHoursAhead [648 ms]
-  Passed TC32_CancelJustOverTwoHourCutoffAllowed [620 ms]
-  Passed TC33_CancelledSlotBecomesAvailableAgain [1 s]
-  Passed TC34_CancelNinetyMinutesBeforeBlocked [689 ms]
-  Passed TC35_CancelJustUnderTwoHourCutoffBlocked [767 ms]
-  Passed TC36_DoctorSeesOwnBookingsOnly [452 ms]
-  Passed TC37_DoctorAddsSlotVisibleToPatients [811 ms]
-  Passed TC38_DuplicateSlotRejected [426 ms]
-  Passed TC14_SearchBySpecialtyReturnsOnlyMatchingDoctors [467 ms]
-  Passed TC15_SearchOnLastDayOfBookingWindow [440 ms]
-  Passed TC16_SearchBeyondWindowShowsNoResults [428 ms]
-  Passed TC17_SearchForPastDateRejected [400 ms]
-  Passed TC09_DoctorLandsOnMySchedule [444 ms]
-  Passed TC10_AdminLandsOnAdminDashboard [320 ms]
-  Passed TC11_AnonymousUserRedirectedAndReturned [328 ms]
-  Passed TC12_PatientCannotOpenAdminDashboard [395 ms]
-  Passed TC13_PatientCannotOpenDoctorSchedule [370 ms]
-  Passed TC18_OpenSlotsListedInTimeOrder [554 ms]
-  Passed TC19_BookedSlotHiddenFromOtherPatients [387 ms]
+  Passed TC24_PatientCannotDoubleBookSameTime [520 ms]
+  Passed TC25_ReasonOf200CharsAccepted [352 ms]
+  Passed TC26_ReasonOf201CharsRejected [349 ms]
+  Passed TC27_BookingFlowCompletableWithKeyboardOnly [699 ms]
+  Passed TC28_MyAppointmentsShowsDetailsAndStatuses [362 ms]
+  Passed TC29_NoAppointmentsShowsEmptyState [293 ms]
+  Passed TC30_PastAppointmentShowsAsCompleted [297 ms]
+  Passed TC31_CancelMoreThanTwoHoursAhead [377 ms]
+  Passed TC32_CancelJustOverTwoHourCutoffAllowed [418 ms]
+  Passed TC33_CancelledSlotBecomesAvailableAgain [620 ms]
+  Passed TC34_CancelNinetyMinutesBeforeBlocked [493 ms]
+  Passed TC35_CancelJustUnderTwoHourCutoffBlocked [449 ms]
+  Passed TC36_DoctorSeesOwnBookingsOnly [417 ms]
+  Passed TC37_DoctorAddsSlotVisibleToPatients [833 ms]
+  Passed TC38_DuplicateSlotRejected [402 ms]
+  Passed TC14_SearchBySpecialtyReturnsOnlyMatchingDoctors [490 ms]
+  Passed TC15_SearchOnLastDayOfBookingWindow [422 ms]
+  Passed TC16_SearchBeyondWindowShowsNoResults [450 ms]
+  Passed TC17_SearchForPastDateRejected [478 ms]
+  Passed TC09_DoctorLandsOnMySchedule [360 ms]
+  Passed TC10_AdminLandsOnAdminDashboard [324 ms]
+  Passed TC11_AnonymousUserRedirectedAndReturned [316 ms]
+  Passed TC12_PatientCannotOpenAdminDashboard [400 ms]
+  Passed TC13_PatientCannotOpenDoctorSchedule [455 ms]
+  Passed TC18_OpenSlotsListedInTimeOrder [587 ms]
+  Passed TC19_BookedSlotHiddenFromOtherPatients [404 ms]
 NUnit Adapter 4.6.0.0: Test execution complete
-  Passed TC20_SlotsThatAlreadyStartedAreHiddenToday [908 ms]
+  Passed TC20_SlotsThatAlreadyStartedAreHiddenToday [881 ms]
 Results File: /work/reports/run-2-fault-injected/results.trx
 Html test results file : /work/reports/run-2-fault-injected/report.html
 
@@ -117,4 +117,4 @@ Test Run Failed.
 Total tests: 40
      Passed: 38
      Failed: 2
- Total time: 33.1040 Seconds
+ Total time: 30.8799 Seconds

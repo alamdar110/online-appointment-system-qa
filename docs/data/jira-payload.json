@@ -66,7 +66,7 @@
           "key": "US-05",
           "issueType": "Story",
           "summary": "US-05 Protect pages by role",
-          "description": "As a clinic administrator, I want pages to be restricted to the roles that need them, so that patient data is not exposed to the wrong users.\n\nPriority (MoSCoW): Must\n\nAcceptance Criteria:\n*AC-05.1*\nGiven I am not signed in\nWhen I open any protected page\nThen I am redirected to Sign in and, after signing in, returned to the page I asked for\n\n*AC-05.2*\nGiven I am signed in as a Patient or Doctor\nWhen I open the Admin dashboard\nThen I see 'Access denied' and no appointment data\n\n*AC-05.3*\nGiven I am signed in as a Patient\nWhen I open the Doctor schedule page\nThen I see 'Access denied' and no schedule data\n",
+          "description": "As a clinic administrator, I want pages to be restricted to the roles that need them, so that patient data is not exposed to the wrong users.\n\nPriority (MoSCoW): Must\n\nAcceptance Criteria:\n*AC-05.1*\nGiven I am not signed in\nWhen I open any protected page\nThen I am redirected to Sign in and, after signing in, returned to the page I asked for\n\n*AC-05.2*\nGiven I am signed in as a Patient or Doctor\nWhen I open the Admin dashboard\nThen I am redirected to my own home page and no appointment data is shown\n\n*AC-05.3*\nGiven I am signed in as a Patient\nWhen I open the Doctor schedule page\nThen I am redirected to my own home page and no schedule data is shown\n",
           "priority": "High",
           "labels": [
             "EP-02",
