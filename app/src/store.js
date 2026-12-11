@@ -60,6 +60,8 @@ class Store {
       for (let day = 0; day <= DAYS_AHEAD; day++) {
         const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + day);
         for (const h of SLOT_HOURS) {
+          // Only future slots are ever offered: never generate a slot that has already started.
+          if (parseLocal(toDateStr(d), `${pad(h)}:00`) <= today) continue;
           this.addSlotInternal(p.id, toDateStr(d), `${pad(h)}:00`);
         }
       }
@@ -255,6 +257,81 @@ class Store {
       .map((a) => this.apptView(a))
       .filter((v) => !status || v.status === status)
       .sort((x, y) => x.start.localeCompare(y.start));
+  }
+
+  // ---------- demo seeding ----------
+  // Rich, repeatable demo data, always anchored on the CURRENT time: every slot and every
+  // appointment is in the future, so booking and cancellation (>= 2h) can both be demonstrated.
+  // Not used by reset(), so automated tests keep their small deterministic dataset.
+  seedDemoData({ daysAhead = 14 } = {}) {
+    this.reset();
+    const now = this.now();
+    let seed = 42;
+    const rnd = () => ((seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296);
+    const pick = (arr) => arr[Math.floor(rnd() * arr.length)];
+
+    const extraProviders = [
+      ['Dr. Sofia Rossi', 'Dentistry', 'Bright Smile Dental'],
+      ['Dr. Omar Farooq', 'Orthopedics', 'Bone & Joint Centre'],
+      ['Dr. Hina Malik', 'Gynecology', 'Women Care Hospital'],
+      ['Dr. David Chen', 'Neurology', 'NeuroCare Institute'],
+      ['Dr. Maria Lopez', 'Dermatology', 'Skin Care Clinic'],
+      ['Dr. Bilal Qureshi', 'ENT', 'City ENT Clinic'],
+      ['Dr. Anna Novak', 'Pediatrics', 'Children First Clinic'],
+      ['Dr. Kamran Sheikh', 'General Medicine', 'Family Health Centre'],
+    ];
+    const firstNew = this.providers.length;
+    extraProviders.forEach(([name, specialty, location], i) => {
+      const id = `p-${5 + i}`;
+      this.providers.push({ id, name, specialty, location });
+      this.users.push({ id: `u-prv-${5 + i}`, role: 'Provider', name, email: `dr${5 + i}@demo.test`, passwordHash: hashPassword('Passw0rd!'), providerId: id });
+    });
+    const names = ['Usman Raza', 'Fatima Noor', 'Hassan Ali', 'Zara Sheikh', 'Imran Baig', 'Noor Fatima', 'Bilal Ahmed', 'Mehreen Syed', 'Taha Siddiqui', 'Hira Javed'];
+    names.forEach((name, i) => {
+      this.users.push({ id: `u-pat-${3 + i}`, role: 'Patient', name, email: `patient${3 + i}@demo.test`, passwordHash: hashPassword('Passw0rd!') });
+    });
+
+    // calendars: new providers get the standard window, everyone is extended to `daysAhead` (future slots only)
+    for (const [idx, p] of this.providers.entries()) {
+      const from = idx >= firstNew ? 0 : DAYS_AHEAD + 1;
+      for (let day = from; day <= daysAhead; day++) {
+        const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + day);
+        for (const h of SLOT_HOURS) {
+          if (parseLocal(toDateStr(d), `${pad(h)}:00`) <= now) continue;
+          this.addSlotInternal(p.id, toDateStr(d), `${pad(h)}:00`);
+        }
+      }
+    }
+
+    const patients = this.users.filter((u) => u.role === 'Patient');
+    const reasons = ['Routine check-up', 'Follow-up visit', 'Persistent headache', 'Skin rash', 'Chest discomfort', 'Annual screening', 'Vaccination', 'Second opinion', 'Back pain', 'Blood test review'];
+
+    // (a) cancel-scenario fixtures relative to NOW: inside the 2h window (cancel refused) and outside it (cancel allowed)
+    const fixtures = [
+      ['patient1@demo.test', 'p-1', 150, 'Cardiac check (cancellable, starts in ~2.5h)'],
+      ['patient1@demo.test', 'p-2', 90, 'Skin review (starts in ~1.5h, too late to cancel)'],
+      ['patient2@demo.test', 'p-3', 180, 'ECG follow-up (cancellable, starts in ~3h)'],
+      ['patient2@demo.test', 'p-4', 60, 'Child wellness visit (starts in ~1h, too late to cancel)'],
+    ];
+    for (const [email, providerId, mins, reason] of fixtures) {
+      const v = this.createAppointmentAt({ patientEmail: email, providerId, minutesFromNow: mins });
+      this.appointments.find((a) => a.id === v.id).reason = reason;
+    }
+
+    // (b) many future bookings spread across the calendar
+    for (let n = 0; n < 70; n++) {
+      const open = this.slots.filter((s) => this.isOpen(s));
+      if (!open.length) break;
+      try { this.book(pick(patients), { slotId: pick(open).id, reason: pick(reasons) }); } catch (_) { /* clash: skip */ }
+    }
+
+    // (c) some cancelled history (the freed slots become available again)
+    const cancellable = this.appointments.filter((a) => a.status === 'Booked' && this.apptView(a).canCancel && !a.reason.includes('cancellable'));
+    for (let n = 0; n < 12 && cancellable.length; n++) {
+      const a = cancellable.splice(Math.floor(rnd() * cancellable.length), 1)[0];
+      this.cancel(this.users.find((u) => u.id === a.patientId), a.id);
+    }
+    return { providers: this.providers.length, patients: patients.length, slots: this.slots.length, appointments: this.appointments.length };
   }
 
   // ---------- test support ----------

@@ -31,7 +31,7 @@ public class SlotViewingTests : BaseTest
         await slots.GotoAsync(Providers.SmithId, Today);
         await Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
 
-        // Browser and server both run in UTC inside the containers, so compare against the browser clock.
+        // Browser and server both run in Asia/Karachi inside the containers, so compare against the browser clock.
         var now = await Page.EvaluateAsync<string>("(() => { const d = new Date(); return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); })()");
         var times = (await slots.SlotButtons.AllInnerTextsAsync()).Select(t => t.Trim()).ToList();
         Assert.That(times.All(t => string.CompareOrdinal(t, now) > 0), Is.True,

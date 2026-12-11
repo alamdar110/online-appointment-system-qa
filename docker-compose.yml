@@ -5,7 +5,7 @@ services:
     image: oas-app:latest
     environment:
       TEST_SUPPORT: "1"
-      TZ: UTC
+      TZ: Asia/Karachi
     ports:
       - "3300:3000"   # host port 3300 to avoid clashing with other local projects
 
@@ -20,7 +20,7 @@ services:
       - nuget-cache:/root/.nuget/packages
     environment:
       BASE_URL: http://app:3000
-      TZ: UTC
+      TZ: Asia/Karachi
     depends_on:
       app:
         condition: service_healthy

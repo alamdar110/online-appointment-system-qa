@@ -75,6 +75,7 @@ function createApp(store = new Store()) {
       store.reset();
       return { ok: true };
     }));
+    app.post('/api/test/seed-demo', wrap(() => ({ ok: true, ...store.seedDemoData() })));
     app.post('/api/test/appointments', wrap((req, res) => {
       res.status(201);
       return { appointment: store.createAppointmentAt(req.body) };
@@ -97,7 +98,9 @@ function createApp(store = new Store()) {
 
 if (require.main === module) {
   const port = Number(process.env.PORT || 3000);
-  createApp().listen(port, '0.0.0.0', () => console.log(`Online Appointment System listening on http://0.0.0.0:${port}`));
+  const store = new Store();
+  if (process.env.SEED_DEMO !== '0') console.log('Demo data seeded:', JSON.stringify(store.seedDemoData()));
+  createApp(store).listen(port, '0.0.0.0', () => console.log(`Online Appointment System listening on http://0.0.0.0:${port}`));
 }
 
 module.exports = { createApp };

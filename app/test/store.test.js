@@ -57,3 +57,15 @@ test('admin sees all appointments, others are refused', () => {
   assert.equal(s.allAppointments(admin).length, 2);
   assert.throws(() => s.allAppointments(patient(s)), /Admin access required/);
 });
+
+test('demo seed is populated, future-only, and supports both cancel outcomes', () => {
+  const s = mk();
+  const r = s.seedDemoData();
+  assert.ok(r.providers >= 10 && r.patients >= 10 && r.appointments >= 50);
+  assert.equal(s.slots.filter((x) => x.start <= fixedNow).length, 0, 'no past slots');
+  const views = s.appointments.map((a) => s.apptView(a));
+  assert.equal(views.filter((v) => v.status === 'Completed').length, 0, 'no past bookings');
+  assert.ok(views.some((v) => v.status === 'Booked' && v.canCancel), 'a cancellable booking exists');
+  assert.ok(views.some((v) => v.status === 'Booked' && !v.canCancel), 'a booking inside the 2h window exists');
+  assert.ok(views.some((v) => v.status === 'Cancelled'));
+});
