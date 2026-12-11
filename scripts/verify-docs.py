@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sanity-check the generated deliverables (counts, no blank Status in final RTM, blank in pre-execution RTM)."""
+"""Sanity-check the generated deliverables (counts, single living RTM with Run 1 / Run 2 columns, every test case mapped to a story)."""
 import os
 from docx import Document
 from openpyxl import load_workbook
@@ -24,14 +24,18 @@ def rtm(name):
     data = [dict(zip(hdr, r)) for r in ws.iter_rows(min_row=2, values_only=True) if r[5] and str(r[5]).startswith('TC-')]
     return hdr, data
 
-hdr, pre = rtm('03-RTM-pre-execution.xlsx')
-assert all(not r['Status'] and not r['Defect ID'] for r in pre), 'pre-execution RTM must have blank Status/Defect ID'
-print('pre-execution RTM:', len(pre), 'rows, Status/Defect ID blank:', True)
 hdr, fin = rtm('03-RTM.xlsx')
-assert all(r['Status'] for r in fin)
+assert 'Status' not in hdr and 'Baseline Run (Run 1)' in hdr and 'Fault-injected Run (Run 2)' in hdr, hdr
+assert all(r['Baseline Run (Run 1)'] and r['Fault-injected Run (Run 2)'] for r in fin)
+assert all(r['User Story ID'] and str(r['User Story ID']).startswith('US-') for r in fin), 'every test case must map to a story'
+assert len({r['Test Case ID'] for r in fin}) == len(fin) == len(rows), 'RTM must contain every test case exactly once'
 story_ids = {r['User Story ID'] for r in fin}
-print('final RTM:', len(fin), 'rows covering', len(story_ids), 'stories; statuses:',
-      {s: sum(1 for r in fin if r['Status'] == s) for s in {r['Status'] for r in fin}},
-      '| with defects:', [(r['Test Case ID'], r['Defect ID']) for r in fin if r['Defect ID']])
+by = {r['Test Case ID']: r for r in fin}
+for tcid in ('TC-22', 'TC-23'):
+    assert by[tcid]['Baseline Run (Run 1)'] == 'Pass' and by[tcid]['Fault-injected Run (Run 2)'] == 'Fail', by[tcid]
+assert by['TC-22']['Defect ID'] == 'DEF-001' and by['TC-23']['Defect ID'] == 'DEF-001, DEF-002', (by['TC-22']['Defect ID'], by['TC-23']['Defect ID'])
+for col in ('Baseline Run (Run 1)', 'Fault-injected Run (Run 2)'):
+    print(col + ':', {s: sum(1 for r in fin if r[col] == s) for s in {r[col] for r in fin}})
+print('RTM:', len(fin), 'test cases mapped to', len(story_ids), 'stories | with defects:', [(r['Test Case ID'], r['Defect ID']) for r in fin if r['Defect ID']])
 assert len(story_ids) == 20, 'every story must be traced'
 print('OK')

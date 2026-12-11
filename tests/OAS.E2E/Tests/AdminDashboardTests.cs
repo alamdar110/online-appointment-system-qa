@@ -13,9 +13,9 @@ public class AdminDashboardTests : BaseTest
     [SetUp]
     public async Task ArrangeAppointments()
     {
-        await Api.BookAsync(Accounts.Patient1, Providers.SlotId(Providers.SmithId, Day(1), "09:00"));
-        await Api.BookAsync(Accounts.Patient2, Providers.SlotId(Providers.LeeId, Day(1), "10:00"));
-        var c = await Api.BookAsync(Accounts.Patient1, Providers.SlotId(Providers.KhanId, Day(2), "11:00"));
+        await Api.BookAsync(Accounts.Patient1, Doctors.SlotId(Doctors.SmithId, Day(1), "09:00"));
+        await Api.BookAsync(Accounts.Patient2, Doctors.SlotId(Doctors.LeeId, Day(1), "10:00"));
+        var c = await Api.BookAsync(Accounts.Patient1, Doctors.SlotId(Doctors.KhanId, Day(2), "11:00"));
         await Api.CancelAsync(Accounts.Patient1, c.GetProperty("id").GetString()!);
         _cancelledRef = c.GetProperty("reference").GetString()!;
     }

@@ -16,9 +16,9 @@ test('login succeeds with valid credentials and fails otherwise', () => {
 
 test('search filters by specialty and date', () => {
   const s = mk();
-  const res = s.searchProviders({ specialty: 'Cardiology', date: '2026-12-11' });
+  const res = s.searchDoctors({ specialty: 'Cardiology', date: '2026-12-11' });
   assert.deepEqual(res.map((p) => p.name).sort(), ['Dr. John Smith', 'Dr. Raj Patel']);
-  assert.throws(() => s.searchProviders({ date: '2026-12-09' }), /past/);
+  assert.throws(() => s.searchDoctors({ date: '2026-12-09' }), /past/);
 });
 
 test('booking an already-booked slot is rejected (slot-conflict check)', () => {
@@ -35,9 +35,9 @@ test('patient cannot hold two appointments at the same time', () => {
 
 test('cancellation is allowed at >= 2h and blocked at < 2h', () => {
   const s = mk();
-  const ok = s.createAppointmentAt({ patientEmail: 'patient1@demo.test', providerId: 'p-1', minutesFromNow: 120 });
+  const ok = s.createAppointmentAt({ patientEmail: 'patient1@demo.test', doctorId: 'p-1', minutesFromNow: 120 });
   assert.equal(s.cancel(patient(s), ok.id).status, 'Cancelled');
-  const late = s.createAppointmentAt({ patientEmail: 'patient1@demo.test', providerId: 'p-2', minutesFromNow: 119 });
+  const late = s.createAppointmentAt({ patientEmail: 'patient1@demo.test', doctorId: 'p-2', minutesFromNow: 119 });
   assert.throws(() => s.cancel(patient(s), late.id), /at least 2 hours/);
 });
 
@@ -61,7 +61,7 @@ test('admin sees all appointments, others are refused', () => {
 test('demo seed is populated, future-only, and supports both cancel outcomes', () => {
   const s = mk();
   const r = s.seedDemoData();
-  assert.ok(r.providers >= 10 && r.patients >= 10 && r.appointments >= 50);
+  assert.ok(r.doctors >= 10 && r.patients >= 10 && r.appointments >= 50);
   assert.equal(s.slots.filter((x) => x.start <= fixedNow).length, 0, 'no past slots');
   const views = s.appointments.map((a) => s.apptView(a));
   assert.equal(views.filter((v) => v.status === 'Completed').length, 0, 'no past bookings');

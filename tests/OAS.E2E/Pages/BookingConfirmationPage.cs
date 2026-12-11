@@ -18,7 +18,7 @@ public class BookingConfirmationPage : BasePage
 
     public async Task ConfirmAsync(string? reason = null)
     {
-        await Assertions.Expect(Details).ToContainTextAsync("Provider");
+        await Assertions.Expect(Details).ToContainTextAsync("Doctor");
         if (reason is not null) await ReasonInput.FillAsync(reason);
         await ConfirmButton.ClickAsync();
     }

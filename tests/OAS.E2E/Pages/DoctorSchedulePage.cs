@@ -1,9 +1,9 @@
 namespace OAS.E2E.Pages;
 
-/// <summary>Provider's "My schedule" screen (booked appointments + add availability).</summary>
-public class ProviderSchedulePage : BasePage
+/// <summary>Doctor's "My schedule" screen (booked appointments + add availability).</summary>
+public class DoctorSchedulePage : BasePage
 {
-    public ProviderSchedulePage(IPage page) : base(page) { }
+    public DoctorSchedulePage(IPage page) : base(page) { }
 
     public ILocator SlotDateInput => Page.GetByLabel("Slot date");
     public ILocator SlotTimeInput => Page.GetByLabel("Slot time");
@@ -11,7 +11,7 @@ public class ProviderSchedulePage : BasePage
     public ILocator ScheduleTable => Page.GetByRole(AriaRole.Table, new() { Name = "Schedule" });
     public ILocator DataRows => ScheduleTable.GetByRole(AriaRole.Row).Filter(new() { Has = Page.GetByRole(AriaRole.Cell) });
 
-    public Task GotoAsync() => Page.GotoAsync("/provider");
+    public Task GotoAsync() => Page.GotoAsync("/doctor");
 
     public async Task AddSlotAsync(string date, string time)
     {

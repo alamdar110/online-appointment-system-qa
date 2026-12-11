@@ -32,8 +32,8 @@
   }
 
   const NAV = {
-    Patient: [['/search', 'Find a provider'], ['/my-appointments', 'My appointments']],
-    Provider: [['/provider', 'My schedule']],
+    Patient: [['/search', 'Find a doctor'], ['/my-appointments', 'My appointments']],
+    Doctor: [['/doctor', 'My schedule']],
     Admin: [['/admin', 'Admin dashboard']],
   };
 

@@ -13,8 +13,8 @@ public class CancellationTests : BaseTest
     [Test, Property("TestCase", "TC-28"), Property("Story", "US-15")]
     public async Task TC28_MyAppointmentsShowsDetailsAndStatuses()
     {
-        var booked = await Api.BookAsync(Accounts.Patient1, Providers.SlotId(Providers.SmithId, Day(1), "09:00"));
-        var toCancel = await Api.BookAsync(Accounts.Patient1, Providers.SlotId(Providers.LeeId, Day(2), "10:00"));
+        var booked = await Api.BookAsync(Accounts.Patient1, Doctors.SlotId(Doctors.SmithId, Day(1), "09:00"));
+        var toCancel = await Api.BookAsync(Accounts.Patient1, Doctors.SlotId(Doctors.LeeId, Day(2), "10:00"));
         await Api.CancelAsync(Accounts.Patient1, toCancel.GetProperty("id").GetString()!);
         var bookedRef = booked.GetProperty("reference").GetString()!;
         var cancelledRef = toCancel.GetProperty("reference").GetString()!;
@@ -23,7 +23,7 @@ public class CancellationTests : BaseTest
         var mine = new MyAppointmentsPage(Page);
         await mine.GotoAsync();
 
-        await Expect(mine.ColumnHeaders).ToHaveTextAsync(new[] { "Reference", "Provider", "Specialty", "Date", "Time", "Status", "Actions" });
+        await Expect(mine.ColumnHeaders).ToHaveTextAsync(new[] { "Reference", "Doctor", "Specialty", "Date", "Time", "Status", "Actions" });
         await Expect(mine.DataRows).ToHaveCountAsync(2);
         await Expect(mine.Row(bookedRef)).ToContainTextAsync("Dr. John Smith");
         await Expect(mine.Row(bookedRef)).ToContainTextAsync(Day(1));
@@ -47,7 +47,7 @@ public class CancellationTests : BaseTest
     public async Task TC30_PastAppointmentShowsAsCompleted()
     {
         // Test-support hook creates a booked appointment whose start time was 5 minutes ago.
-        var appt = await Api.CreateAppointmentInMinutesAsync(Accounts.Patient1, Providers.KhanId, -5);
+        var appt = await Api.CreateAppointmentInMinutesAsync(Accounts.Patient1, Doctors.KhanId, -5);
         var reference = appt.GetProperty("reference").GetString()!;
         await SignInAsync(Accounts.Patient1);
         var mine = new MyAppointmentsPage(Page);
@@ -60,7 +60,7 @@ public class CancellationTests : BaseTest
     [Test, Property("TestCase", "TC-31"), Property("Story", "US-16")]
     public async Task TC31_CancelMoreThanTwoHoursAhead()
     {
-        var appt = await Api.BookAsync(Accounts.Patient1, Providers.SlotId(Providers.SmithId, Day(1), "09:00"));
+        var appt = await Api.BookAsync(Accounts.Patient1, Doctors.SlotId(Doctors.SmithId, Day(1), "09:00"));
         var reference = appt.GetProperty("reference").GetString()!;
         await SignInAsync(Accounts.Patient1);
         var mine = new MyAppointmentsPage(Page);
@@ -75,7 +75,7 @@ public class CancellationTests : BaseTest
     [Test, Property("TestCase", "TC-32"), Property("Story", "US-16")]
     public async Task TC32_CancelJustOverTwoHourCutoffAllowed()
     {
-        var appt = await Api.CreateAppointmentInMinutesAsync(Accounts.Patient1, Providers.KhanId, 121);
+        var appt = await Api.CreateAppointmentInMinutesAsync(Accounts.Patient1, Doctors.KhanId, 121);
         var reference = appt.GetProperty("reference").GetString()!;
         await SignInAsync(Accounts.Patient1);
         var mine = new MyAppointmentsPage(Page);
@@ -88,12 +88,12 @@ public class CancellationTests : BaseTest
     [Test, Property("TestCase", "TC-33"), Property("Story", "US-16")]
     public async Task TC33_CancelledSlotBecomesAvailableAgain()
     {
-        var appt = await Api.BookAsync(Accounts.Patient1, Providers.SlotId(Providers.SmithId, Day(1), "09:00"));
+        var appt = await Api.BookAsync(Accounts.Patient1, Doctors.SlotId(Doctors.SmithId, Day(1), "09:00"));
         var reference = appt.GetProperty("reference").GetString()!;
         await SignInAsync(Accounts.Patient1);
 
         var slots = new SlotPickerPage(Page);
-        await slots.GotoAsync(Providers.SmithId, Day(1));
+        await slots.GotoAsync(Doctors.SmithId, Day(1));
         Assert.That(await slots.SlotTimesAsync(), Does.Not.Contain("09:00"));
 
         var mine = new MyAppointmentsPage(Page);
@@ -101,7 +101,7 @@ public class CancellationTests : BaseTest
         await mine.CancelAsync(reference);
         await Expect(mine.StatusCell(reference)).ToHaveTextAsync("Cancelled");
 
-        await slots.GotoAsync(Providers.SmithId, Day(1));
+        await slots.GotoAsync(Doctors.SmithId, Day(1));
         var times = await slots.SlotTimesAsync();
         Assert.That(times, Does.Contain("09:00"));
         Assert.That(times, Has.Count.EqualTo(8));
@@ -110,7 +110,7 @@ public class CancellationTests : BaseTest
     [Test, Property("TestCase", "TC-34"), Property("Story", "US-17")]
     public async Task TC34_CancelNinetyMinutesBeforeBlocked()
     {
-        var appt = await Api.CreateAppointmentInMinutesAsync(Accounts.Patient1, Providers.KhanId, 90);
+        var appt = await Api.CreateAppointmentInMinutesAsync(Accounts.Patient1, Doctors.KhanId, 90);
         var reference = appt.GetProperty("reference").GetString()!;
         await SignInAsync(Accounts.Patient1);
         var mine = new MyAppointmentsPage(Page);
@@ -125,7 +125,7 @@ public class CancellationTests : BaseTest
     [Test, Property("TestCase", "TC-35"), Property("Story", "US-17")]
     public async Task TC35_CancelJustUnderTwoHourCutoffBlocked()
     {
-        var appt = await Api.CreateAppointmentInMinutesAsync(Accounts.Patient1, Providers.KhanId, 119);
+        var appt = await Api.CreateAppointmentInMinutesAsync(Accounts.Patient1, Doctors.KhanId, 119);
         var reference = appt.GetProperty("reference").GetString()!;
         await SignInAsync(Accounts.Patient1);
         var mine = new MyAppointmentsPage(Page);

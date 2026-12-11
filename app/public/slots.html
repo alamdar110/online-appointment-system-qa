@@ -9,7 +9,7 @@
 <header id="nav"></header>
 <main class="container">
   <h1 class="h3 mb-1">Available slots</h1>
-  <p class="lead" id="provider-name"></p>
+  <p class="lead" id="doctor-name"></p>
   <div id="alerts" aria-live="polite"></div>
   <div id="content">
     <form id="date-form" class="row g-3 align-items-end mb-4" aria-label="Choose date">
@@ -25,7 +25,7 @@
   (async () => {
     const user = await OAS.requireUser(['Patient']);
     if (!user) return;
-    const providerId = OAS.qs('providerId');
+    const doctorId = OAS.qs('doctorId');
     const meta = await OAS.api('/api/meta');
     const dateInput = document.getElementById('date');
     dateInput.min = meta.today;
@@ -36,8 +36,8 @@
       const list = document.getElementById('slot-list');
       list.innerHTML = '';
       try {
-        const { provider, slots } = await OAS.api(`/api/providers/${encodeURIComponent(providerId)}/slots?date=${dateInput.value}`);
-        document.getElementById('provider-name').textContent = `${provider.name} — ${provider.specialty}`;
+        const { doctor, slots } = await OAS.api(`/api/doctors/${encodeURIComponent(doctorId)}/slots?date=${dateInput.value}`);
+        document.getElementById('doctor-name').textContent = `${doctor.name} — ${doctor.specialty}`;
         if (!slots.length) {
           OAS.showAlert('No open slots on this date. Please choose another date.', 'info');
           return;

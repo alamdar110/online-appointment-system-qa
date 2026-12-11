@@ -38,7 +38,7 @@ public class BookingTests : BaseTest
     [Test, Property("TestCase", "TC-22"), Property("Story", "US-12")]
     public async Task TC22_ConcurrentBookingOfSameSlotRejected()
     {
-        var slotId = Providers.SlotId(Providers.SmithId, Day(1), "09:00");
+        var slotId = Doctors.SlotId(Doctors.SmithId, Day(1), "09:00");
         await SignInAsync(Accounts.Patient1);
         var confirm = new BookingConfirmationPage(Page);
         await confirm.GotoAsync(slotId);
@@ -57,7 +57,7 @@ public class BookingTests : BaseTest
     [Test, Property("TestCase", "TC-23"), Property("Story", "US-12")]
     public async Task TC23_DirectConfirmOfBookedSlotRejected()
     {
-        var slotId = Providers.SlotId(Providers.SmithId, Day(1), "09:00");
+        var slotId = Doctors.SlotId(Doctors.SmithId, Day(1), "09:00");
         await Api.BookAsync(Accounts.Patient2, slotId);
         await SignInAsync(Accounts.Patient1);
 
@@ -74,11 +74,11 @@ public class BookingTests : BaseTest
     [Test, Property("TestCase", "TC-24"), Property("Story", "US-13")]
     public async Task TC24_PatientCannotDoubleBookSameTime()
     {
-        await Api.BookAsync(Accounts.Patient1, Providers.SlotId(Providers.SmithId, Day(1), "09:00"));
+        await Api.BookAsync(Accounts.Patient1, Doctors.SlotId(Doctors.SmithId, Day(1), "09:00"));
         await SignInAsync(Accounts.Patient1);
 
         var slots = new SlotPickerPage(Page);
-        await slots.GotoAsync(Providers.LeeId, Day(1));
+        await slots.GotoAsync(Doctors.LeeId, Day(1));
         var confirm = await slots.PickSlotAsync("09:00");
         await confirm.ConfirmAsync();
 
@@ -91,7 +91,7 @@ public class BookingTests : BaseTest
     {
         await SignInAsync(Accounts.Patient1);
         var confirm = new BookingConfirmationPage(Page);
-        await confirm.GotoAsync(Providers.SlotId(Providers.PatelId, Day(2), "14:00"));
+        await confirm.GotoAsync(Doctors.SlotId(Doctors.PatelId, Day(2), "14:00"));
         await confirm.ConfirmAsync(new string('R', 200));
 
         await Expect(confirm.ConfirmedHeading).ToBeVisibleAsync();
@@ -103,7 +103,7 @@ public class BookingTests : BaseTest
     {
         await SignInAsync(Accounts.Patient1);
         var confirm = new BookingConfirmationPage(Page);
-        await confirm.GotoAsync(Providers.SlotId(Providers.PatelId, Day(2), "14:00"));
+        await confirm.GotoAsync(Doctors.SlotId(Doctors.PatelId, Day(2), "14:00"));
         await confirm.ConfirmAsync(new string('R', 201));
 
         await Expect(confirm.ErrorAlert).ToHaveTextAsync("Reason must be 200 characters or fewer");
@@ -115,7 +115,7 @@ public class BookingTests : BaseTest
     {
         await SignInAsync(Accounts.Patient1);
         var slots = new SlotPickerPage(Page);
-        await slots.GotoAsync(Providers.SmithId, Day(1));
+        await slots.GotoAsync(Doctors.SmithId, Day(1));
         await Expect(slots.SlotButtons.First).ToBeVisibleAsync();
 
         // Reach the 11:00 slot using only Tab / Enter.
@@ -123,7 +123,7 @@ public class BookingTests : BaseTest
         await Page.Keyboard.PressAsync("Enter");
         var confirm = new BookingConfirmationPage(Page);
         await Expect(confirm.MainHeading).ToHaveTextAsync("Confirm your booking");
-        await Expect(confirm.Details).ToContainTextAsync("Provider");
+        await Expect(confirm.Details).ToContainTextAsync("Doctor");
 
         await TabToAsync("document.activeElement.id === 'reason'");
         await Page.Keyboard.TypeAsync("Keyboard-only booking");

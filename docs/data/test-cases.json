@@ -13,7 +13,7 @@
         "Press Sign in"
       ],
       "testData": "patient1@demo.test / Passw0rd!",
-      "expected": "User lands on 'Find a provider'; header shows 'Signed in as Ali Khan (Patient)'",
+      "expected": "User lands on 'Find a doctor'; header shows 'Signed in as Ali Khan (Patient)'",
       "type": "Positive",
       "priority": "High",
       "execution": "Automated",
@@ -104,7 +104,7 @@
         "Sign in with the new account"
       ],
       "testData": "Name 'Test Patient', email new.patient+<timestamp>@demo.test, password 'Secret123'",
-      "expected": "Message 'Account created. You can now sign in.'; sign-in succeeds and lands on Find a provider",
+      "expected": "Message 'Account created. You can now sign in.'; sign-in succeeds and lands on Find a doctor",
       "type": "Positive",
       "priority": "Medium",
       "execution": "Automated",
@@ -150,18 +150,18 @@
       "id": "TC-09",
       "storyId": "US-04",
       "epicId": "EP-02",
-      "scenario": "Provider lands on My schedule after sign in",
-      "preconditions": "Provider account exists",
+      "scenario": "Doctor lands on My schedule after sign in",
+      "preconditions": "Doctor account exists",
       "steps": [
         "Open /login",
-        "Sign in as provider"
+        "Sign in as doctor"
       ],
       "testData": "dr.smith@demo.test / Passw0rd!",
       "expected": "'My schedule' page is shown with nav link 'My schedule' only",
       "type": "Positive",
       "priority": "High",
       "execution": "Automated",
-      "automatedTest": "RoleAccessTests.TC09_ProviderLandsOnMySchedule"
+      "automatedTest": "RoleAccessTests.TC09_DoctorLandsOnMySchedule"
     },
     {
       "id": "TC-10",
@@ -217,26 +217,26 @@
       "id": "TC-13",
       "storyId": "US-05",
       "epicId": "EP-02",
-      "scenario": "Patient cannot open the Provider schedule",
+      "scenario": "Patient cannot open the Doctor schedule",
       "preconditions": "Patient is signed in",
       "steps": [
-        "Open /provider"
+        "Open /doctor"
       ],
       "testData": "patient1@demo.test",
       "expected": "'Access denied' alert shown; no 'Schedule' table rendered",
       "type": "Negative",
       "priority": "High",
       "execution": "Automated",
-      "automatedTest": "RoleAccessTests.TC13_PatientCannotOpenProviderSchedule"
+      "automatedTest": "RoleAccessTests.TC13_PatientCannotOpenDoctorSchedule"
     },
     {
       "id": "TC-14",
       "storyId": "US-06",
       "epicId": "EP-03",
-      "scenario": "Search by specialty returns only matching providers",
+      "scenario": "Search by specialty returns only matching doctors",
       "preconditions": "Patient is signed in",
       "steps": [
-        "Open Find a provider",
+        "Open Find a doctor",
         "Choose specialty Cardiology",
         "Set date D+1",
         "Press Search"
@@ -246,7 +246,7 @@
       "type": "Positive",
       "priority": "High",
       "execution": "Automated",
-      "automatedTest": "ProviderSearchTests.TC14_SearchBySpecialtyReturnsOnlyMatchingProviders"
+      "automatedTest": "DoctorSearchTests.TC14_SearchBySpecialtyReturnsOnlyMatchingDoctors"
     },
     {
       "id": "TC-15",
@@ -264,7 +264,7 @@
       "type": "Edge",
       "priority": "Medium",
       "execution": "Automated",
-      "automatedTest": "ProviderSearchTests.TC15_SearchOnLastDayOfBookingWindow"
+      "automatedTest": "DoctorSearchTests.TC15_SearchOnLastDayOfBookingWindow"
     },
     {
       "id": "TC-16",
@@ -278,11 +278,11 @@
         "Press Search"
       ],
       "testData": "Date = D+8",
-      "expected": "Message 'No providers found for your search'",
+      "expected": "Message 'No doctors found for your search'",
       "type": "Edge",
       "priority": "Medium",
       "execution": "Automated",
-      "automatedTest": "ProviderSearchTests.TC16_SearchBeyondWindowShowsNoResults"
+      "automatedTest": "DoctorSearchTests.TC16_SearchBeyondWindowShowsNoResults"
     },
     {
       "id": "TC-17",
@@ -298,7 +298,7 @@
       "type": "Negative",
       "priority": "Medium",
       "execution": "Automated",
-      "automatedTest": "ProviderSearchTests.TC17_SearchForPastDateRejected"
+      "automatedTest": "DoctorSearchTests.TC17_SearchForPastDateRejected"
     },
     {
       "id": "TC-18",
@@ -310,7 +310,7 @@
         "Search Cardiology on D+1",
         "Press 'View slots' for Dr. John Smith"
       ],
-      "testData": "Provider Dr. John Smith, Date D+1",
+      "testData": "Doctor Dr. John Smith, Date D+1",
       "expected": "Heading 'Available slots', 'Dr. John Smith — Cardiology', 8 slot buttons 09:00 … 16:00 in ascending order",
       "type": "Positive",
       "priority": "High",
@@ -411,7 +411,7 @@
       "id": "TC-24",
       "storyId": "US-13",
       "epicId": "EP-05",
-      "scenario": "Patient cannot book two providers at the same time",
+      "scenario": "Patient cannot book two doctors at the same time",
       "preconditions": "patient1 has booked Dr. John Smith D+1 09:00",
       "steps": [
         "View slots for Dr. Emily Lee on D+1",
@@ -490,7 +490,7 @@
         "Open My appointments"
       ],
       "testData": "Bookings p-1 D+1 09:00 (Booked), p-2 D+2 10:00 (Cancelled)",
-      "expected": "Table 'My appointments' with columns Reference, Provider, Specialty, Date, Time, Status, Actions; rows show Booked and Cancelled; Cancel only offered for Booked",
+      "expected": "Table 'My appointments' with columns Reference, Doctor, Specialty, Date, Time, Status, Actions; rows show Booked and Cancelled; Cancel only offered for Booked",
       "type": "Positive",
       "priority": "High",
       "execution": "Automated",
@@ -619,7 +619,7 @@
       "id": "TC-36",
       "storyId": "US-18",
       "epicId": "EP-07",
-      "scenario": "Provider sees own bookings with patient and reason only",
+      "scenario": "Doctor sees own bookings with patient and reason only",
       "preconditions": "patient1 booked Dr. John Smith D+1 09:00 with a reason; patient2 booked Dr. Emily Lee D+1 10:00",
       "steps": [
         "Sign in as dr.smith",
@@ -630,14 +630,14 @@
       "type": "Positive",
       "priority": "High",
       "execution": "Automated",
-      "automatedTest": "ProviderScheduleTests.TC36_ProviderSeesOwnBookingsOnly"
+      "automatedTest": "DoctorScheduleTests.TC36_DoctorSeesOwnBookingsOnly"
     },
     {
       "id": "TC-37",
       "storyId": "US-19",
       "epicId": "EP-07",
-      "scenario": "Provider adds an extra slot that patients can see",
-      "preconditions": "Provider is signed in",
+      "scenario": "Doctor adds an extra slot that patients can see",
+      "preconditions": "Doctor is signed in",
       "steps": [
         "Enter Slot date D+1 and Slot time 17:00",
         "Press Add slot",
@@ -648,7 +648,7 @@
       "type": "Positive",
       "priority": "Medium",
       "execution": "Automated",
-      "automatedTest": "ProviderScheduleTests.TC37_ProviderAddsSlotVisibleToPatients"
+      "automatedTest": "DoctorScheduleTests.TC37_DoctorAddsSlotVisibleToPatients"
     },
     {
       "id": "TC-38",
@@ -665,14 +665,14 @@
       "type": "Negative",
       "priority": "Medium",
       "execution": "Automated",
-      "automatedTest": "ProviderScheduleTests.TC38_DuplicateSlotRejected"
+      "automatedTest": "DoctorScheduleTests.TC38_DuplicateSlotRejected"
     },
     {
       "id": "TC-39",
       "storyId": "US-20",
       "epicId": "EP-08",
       "scenario": "Admin sees all appointments and summary counts",
-      "preconditions": "3 bookings across 2 patients and 3 providers, 1 cancelled",
+      "preconditions": "3 bookings across 2 patients and 3 doctors, 1 cancelled",
       "steps": [
         "Sign in as admin",
         "View Admin dashboard"

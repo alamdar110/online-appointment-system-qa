@@ -21,7 +21,7 @@ const StorySchema = z.object({
 
 const NEGATIVE = /(error|denied|refused|rejected|no longer available|cannot|can no longer|not created|no account|stays|redirected|not listed|hidden|not allowed|does not allow)/i;
 const NEG_INPUT = /(wrong|unknown|empty|shorter|longer than|in the past|already|existing|invalid|late)/i;
-const EDGE = /(no open slots|no providers|no appointments|empty|default|last day|exactly|at least|up to|7 days|2 hours|200 char|8 char|chronological)/i;
+const EDGE = /(no open slots|no doctors|no appointments|empty|default|last day|exactly|at least|up to|7 days|2 hours|200 char|8 char|chronological)/i;
 const LIMIT = /(\d+)\s*(characters|hours|days|minutes)/i;
 const SECURITY = /(access denied|role|admin|sign in|slot|double|conflict|already|no longer available)/i;
 

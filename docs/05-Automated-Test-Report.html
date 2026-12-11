@@ -16,11 +16,11 @@ h2{margin-top:32px;border-bottom:2px solid #d0d7de;padding-bottom:4px}code{backg
 <h2>Results by epic</h2><table><tr><th>Epic</th><th>Tests</th><th>Run 1 passed</th><th>Run 2 passed</th></tr>
 <tr><td>EP-01 Authentication</td><td>8</td><td>8/8</td><td>8/8</td></tr>
 <tr><td>EP-02 Role-Based Access</td><td>5</td><td>5/5</td><td>5/5</td></tr>
-<tr><td>EP-03 Provider Search</td><td>4</td><td>4/4</td><td>4/4</td></tr>
+<tr><td>EP-03 Doctor Search</td><td>4</td><td>4/4</td><td>4/4</td></tr>
 <tr><td>EP-04 Slot Viewing</td><td>3</td><td>3/3</td><td>3/3</td></tr>
 <tr><td>EP-05 Appointment Booking</td><td>7</td><td>7/7</td><td>5/7</td></tr>
 <tr><td>EP-06 Cancellation &amp; My Appointments</td><td>8</td><td>8/8</td><td>8/8</td></tr>
-<tr><td>EP-07 Provider Schedule</td><td>3</td><td>3/3</td><td>3/3</td></tr>
+<tr><td>EP-07 Doctor Schedule</td><td>3</td><td>3/3</td><td>3/3</td></tr>
 <tr><td>EP-08 Admin Dashboard</td><td>2</td><td>2/2</td><td>2/2</td></tr>
 </table>
 <h2>All tests</h2><table><tr><th>TC</th><th>Story</th><th>Scenario</th><th>Type</th><th>Priority</th><th>Run 1</th><th>Run 2</th><th>Defect</th></tr>
@@ -34,13 +34,13 @@ h2{margin-top:32px;border-bottom:2px solid #d0d7de;padding-bottom:4px}code{backg
 <tr><td>TC-07</td><td>US-03</td><td>Registration with an existing email is rejected<br><code>TC07_RegistrationWithExistingEmailRejected</code></td><td>Negative</td><td>Medium</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
 <tr><td>TC-08</td><td>US-03</td><td>Password of 7 characters is rejected (boundary)<br><code>TC08_PasswordShorterThan8CharsRejected</code></td><td>Edge</td><td>Low</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
 <tr><th colspan="8">EP-02 Role-Based Access</th></tr>
-<tr><td>TC-09</td><td>US-04</td><td>Provider lands on My schedule after sign in<br><code>TC09_ProviderLandsOnMySchedule</code></td><td>Positive</td><td>High</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-09</td><td>US-04</td><td>Doctor lands on My schedule after sign in<br><code>TC09_DoctorLandsOnMySchedule</code></td><td>Positive</td><td>High</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
 <tr><td>TC-10</td><td>US-04</td><td>Admin lands on Admin dashboard after sign in<br><code>TC10_AdminLandsOnAdminDashboard</code></td><td>Positive</td><td>High</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
 <tr><td>TC-11</td><td>US-05</td><td>Anonymous user is sent to Sign in and returned to the requested page<br><code>TC11_AnonymousUserRedirectedAndReturned</code></td><td>Negative</td><td>High</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
 <tr><td>TC-12</td><td>US-05</td><td>Patient cannot open the Admin dashboard<br><code>TC12_PatientCannotOpenAdminDashboard</code></td><td>Negative</td><td>Critical</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
-<tr><td>TC-13</td><td>US-05</td><td>Patient cannot open the Provider schedule<br><code>TC13_PatientCannotOpenProviderSchedule</code></td><td>Negative</td><td>High</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
-<tr><th colspan="8">EP-03 Provider Search</th></tr>
-<tr><td>TC-14</td><td>US-06</td><td>Search by specialty returns only matching providers<br><code>TC14_SearchBySpecialtyReturnsOnlyMatchingProviders</code></td><td>Positive</td><td>High</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-13</td><td>US-05</td><td>Patient cannot open the Doctor schedule<br><code>TC13_PatientCannotOpenDoctorSchedule</code></td><td>Negative</td><td>High</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><th colspan="8">EP-03 Doctor Search</th></tr>
+<tr><td>TC-14</td><td>US-06</td><td>Search by specialty returns only matching doctors<br><code>TC14_SearchBySpecialtyReturnsOnlyMatchingDoctors</code></td><td>Positive</td><td>High</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
 <tr><td>TC-15</td><td>US-07</td><td>Search on the last day of the 7-day booking window<br><code>TC15_SearchOnLastDayOfBookingWindow</code></td><td>Edge</td><td>Medium</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
 <tr><td>TC-16</td><td>US-08</td><td>Search beyond the booking window shows no results<br><code>TC16_SearchBeyondWindowShowsNoResults</code></td><td>Edge</td><td>Medium</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
 <tr><td>TC-17</td><td>US-08</td><td>Search for a past date is rejected<br><code>TC17_SearchForPastDateRejected</code></td><td>Negative</td><td>Medium</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
@@ -52,7 +52,7 @@ h2{margin-top:32px;border-bottom:2px solid #d0d7de;padding-bottom:4px}code{backg
 <tr><td>TC-21</td><td>US-11</td><td>Patient books an open slot and sees the confirmation<br><code>TC21_PatientBooksOpenSlotAndSeesConfirmation</code></td><td>Positive</td><td>Critical</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
 <tr><td>TC-22</td><td>US-12</td><td>Second patient confirming a slot just taken is rejected (slot conflict)<br><code>TC22_ConcurrentBookingOfSameSlotRejected</code></td><td>Negative</td><td>Critical</td><td><span class="b p">Passed</span></td><td><span class="b f">Failed</span></td><td>DEF-001</td></tr>
 <tr><td>TC-23</td><td>US-12</td><td>Opening the confirmation page of a booked slot warns and rejects<br><code>TC23_DirectConfirmOfBookedSlotRejected</code></td><td>Negative</td><td>High</td><td><span class="b p">Passed</span></td><td><span class="b f">Failed</span></td><td>DEF-001, DEF-002</td></tr>
-<tr><td>TC-24</td><td>US-13</td><td>Patient cannot book two providers at the same time<br><code>TC24_PatientCannotDoubleBookSameTime</code></td><td>Negative</td><td>High</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-24</td><td>US-13</td><td>Patient cannot book two doctors at the same time<br><code>TC24_PatientCannotDoubleBookSameTime</code></td><td>Negative</td><td>High</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
 <tr><td>TC-25</td><td>US-14</td><td>Reason of exactly 200 characters is accepted (boundary)<br><code>TC25_ReasonOf200CharsAccepted</code></td><td>Edge</td><td>Low</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
 <tr><td>TC-26</td><td>US-14</td><td>Reason of 201 characters is rejected (boundary)<br><code>TC26_ReasonOf201CharsRejected</code></td><td>Edge</td><td>Medium</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
 <tr><td>TC-27</td><td>US-11</td><td>Booking flow is completable with the keyboard only<br><code>TC27_BookingFlowCompletableWithKeyboardOnly</code></td><td>Positive</td><td>Medium</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
@@ -65,9 +65,9 @@ h2{margin-top:32px;border-bottom:2px solid #d0d7de;padding-bottom:4px}code{backg
 <tr><td>TC-33</td><td>US-16</td><td>Cancelled slot becomes available again<br><code>TC33_CancelledSlotBecomesAvailableAgain</code></td><td>Positive</td><td>Medium</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
 <tr><td>TC-34</td><td>US-17</td><td>Cancel 90 minutes before start is blocked<br><code>TC34_CancelNinetyMinutesBeforeBlocked</code></td><td>Negative</td><td>Critical</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
 <tr><td>TC-35</td><td>US-17</td><td>Cancel just under the 2-hour cutoff is blocked (boundary)<br><code>TC35_CancelJustUnderTwoHourCutoffBlocked</code></td><td>Edge</td><td>High</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
-<tr><th colspan="8">EP-07 Provider Schedule</th></tr>
-<tr><td>TC-36</td><td>US-18</td><td>Provider sees own bookings with patient and reason only<br><code>TC36_ProviderSeesOwnBookingsOnly</code></td><td>Positive</td><td>High</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
-<tr><td>TC-37</td><td>US-19</td><td>Provider adds an extra slot that patients can see<br><code>TC37_ProviderAddsSlotVisibleToPatients</code></td><td>Positive</td><td>Medium</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><th colspan="8">EP-07 Doctor Schedule</th></tr>
+<tr><td>TC-36</td><td>US-18</td><td>Doctor sees own bookings with patient and reason only<br><code>TC36_DoctorSeesOwnBookingsOnly</code></td><td>Positive</td><td>High</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
+<tr><td>TC-37</td><td>US-19</td><td>Doctor adds an extra slot that patients can see<br><code>TC37_DoctorAddsSlotVisibleToPatients</code></td><td>Positive</td><td>Medium</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
 <tr><td>TC-38</td><td>US-19</td><td>Adding a duplicate slot is rejected<br><code>TC38_DuplicateSlotRejected</code></td><td>Negative</td><td>Medium</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>
 <tr><th colspan="8">EP-08 Admin Dashboard</th></tr>
 <tr><td>TC-39</td><td>US-20</td><td>Admin sees all appointments and summary counts<br><code>TC39_AdminSeesAllAppointmentsAndCounts</code></td><td>Positive</td><td>High</td><td><span class="b p">Passed</span></td><td><span class="b p">Passed</span></td><td></td></tr>

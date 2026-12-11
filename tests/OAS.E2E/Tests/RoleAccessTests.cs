@@ -10,15 +10,15 @@ namespace OAS.E2E.Tests;
 public class RoleAccessTests : BaseTest
 {
     [Test, Property("TestCase", "TC-09"), Property("Story", "US-04")]
-    public async Task TC09_ProviderLandsOnMySchedule()
+    public async Task TC09_DoctorLandsOnMySchedule()
     {
         await SignInAsync(Accounts.DrSmith);
-        var page = new ProviderSchedulePage(Page);
-        await Expect(Page).ToHaveURLAsync(new Regex("/provider$"));
+        var page = new DoctorSchedulePage(Page);
+        await Expect(Page).ToHaveURLAsync(new Regex("/doctor$"));
         await Expect(page.MainHeading).ToHaveTextAsync("My schedule");
         await Expect(page.NavLink("My schedule")).ToBeVisibleAsync();
         await Expect(page.NavLink("Admin dashboard")).ToHaveCountAsync(0);
-        await Expect(page.NavLink("Find a provider")).ToHaveCountAsync(0);
+        await Expect(page.NavLink("Find a doctor")).ToHaveCountAsync(0);
     }
 
     [Test, Property("TestCase", "TC-10"), Property("Story", "US-04")]
@@ -45,7 +45,7 @@ public class RoleAccessTests : BaseTest
     [Test, Property("TestCase", "TC-12"), Property("Story", "US-05")]
     public async Task TC12_PatientCannotOpenAdminDashboard()
     {
-        await Api.BookAsync(Accounts.Patient2, Providers.SlotId(Providers.SmithId, Day(1), "09:00"));
+        await Api.BookAsync(Accounts.Patient2, Doctors.SlotId(Doctors.SmithId, Day(1), "09:00"));
         await SignInAsync(Accounts.Patient1);
 
         var admin = new AdminDashboardPage(Page);
@@ -56,10 +56,10 @@ public class RoleAccessTests : BaseTest
     }
 
     [Test, Property("TestCase", "TC-13"), Property("Story", "US-05")]
-    public async Task TC13_PatientCannotOpenProviderSchedule()
+    public async Task TC13_PatientCannotOpenDoctorSchedule()
     {
         await SignInAsync(Accounts.Patient1);
-        var schedule = new ProviderSchedulePage(Page);
+        var schedule = new DoctorSchedulePage(Page);
         await schedule.GotoAsync();
         await Expect(schedule.ErrorAlert).ToContainTextAsync("Access denied");
         await Expect(schedule.ScheduleTable).ToHaveCountAsync(0);

@@ -11,7 +11,7 @@ Site: https://muhammadalamdarsworkspace-b176b936.atlassian.net
 | [KAN-5](https://muhammadalamdarsworkspace-b176b936.atlassian.net/browse/KAN-5) | Epic | EP-02 Role-Based Access |  | Medium |
 | [KAN-6](https://muhammadalamdarsworkspace-b176b936.atlassian.net/browse/KAN-6) | Story | US-04 Role-specific home page | KAN-5 | High |
 | [KAN-7](https://muhammadalamdarsworkspace-b176b936.atlassian.net/browse/KAN-7) | Story | US-05 Protect pages by role | KAN-5 | High |
-| [KAN-8](https://muhammadalamdarsworkspace-b176b936.atlassian.net/browse/KAN-8) | Epic | EP-03 Provider Search |  | Medium |
+| [KAN-8](https://muhammadalamdarsworkspace-b176b936.atlassian.net/browse/KAN-8) | Epic | EP-03 Doctor Search |  | Medium |
 | [KAN-9](https://muhammadalamdarsworkspace-b176b936.atlassian.net/browse/KAN-9) | Story | US-06 Search by specialty | KAN-8 | High |
 | [KAN-10](https://muhammadalamdarsworkspace-b176b936.atlassian.net/browse/KAN-10) | Story | US-07 Search by date | KAN-8 | High |
 | [KAN-11](https://muhammadalamdarsworkspace-b176b936.atlassian.net/browse/KAN-11) | Story | US-08 Handle empty and invalid searches | KAN-8 | Medium |
@@ -27,7 +27,7 @@ Site: https://muhammadalamdarsworkspace-b176b936.atlassian.net
 | [KAN-21](https://muhammadalamdarsworkspace-b176b936.atlassian.net/browse/KAN-21) | Story | US-15 View my appointments | KAN-20 | High |
 | [KAN-22](https://muhammadalamdarsworkspace-b176b936.atlassian.net/browse/KAN-22) | Story | US-16 Cancel an appointment in time | KAN-20 | High |
 | [KAN-23](https://muhammadalamdarsworkspace-b176b936.atlassian.net/browse/KAN-23) | Story | US-17 Block late cancellation | KAN-20 | High |
-| [KAN-24](https://muhammadalamdarsworkspace-b176b936.atlassian.net/browse/KAN-24) | Epic | EP-07 Provider Schedule |  | Medium |
+| [KAN-24](https://muhammadalamdarsworkspace-b176b936.atlassian.net/browse/KAN-24) | Epic | EP-07 Doctor Schedule |  | Medium |
 | [KAN-25](https://muhammadalamdarsworkspace-b176b936.atlassian.net/browse/KAN-25) | Story | US-18 View my schedule | KAN-24 | High |
 | [KAN-26](https://muhammadalamdarsworkspace-b176b936.atlassian.net/browse/KAN-26) | Story | US-19 Add availability | KAN-24 | Medium |
 | [KAN-27](https://muhammadalamdarsworkspace-b176b936.atlassian.net/browse/KAN-27) | Epic | EP-08 Admin Dashboard |  | Medium |

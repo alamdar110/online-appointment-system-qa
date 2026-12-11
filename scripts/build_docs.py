@@ -3,8 +3,7 @@
 
   python3 scripts/build_docs.py stories     -> docs/01-User-Stories.docx
   python3 scripts/build_docs.py testcases   -> docs/02-Test-Cases.xlsx + docs/02-Test-Cases.md
-  python3 scripts/build_docs.py rtm         -> docs/03-RTM.xlsx (Status / Defect ID blank)
-  python3 scripts/build_docs.py rtm --final -> docs/03-RTM.xlsx with Status from TRX results + Defect IDs
+  python3 scripts/build_docs.py rtm         -> docs/03-RTM.xlsx/.md (single living RTM: Run 1 + Run 2 results from the TRX files + Defect IDs)
   python3 scripts/build_docs.py defects     -> docs/04-Defect-Log.xlsx + docs/04-Defect-Log.md
 """
 import json
@@ -57,8 +56,8 @@ def build_stories():
     doc.add_heading('1. Scope', 1)
     doc.add_paragraph(
         'MediBook is a minimal web application used as the system under test. It supports three roles '
-        '(Patient, Provider, Admin): searching providers by specialty and date, viewing and booking open time '
-        'slots, cancelling an appointment up to 2 hours before its start time, a provider schedule and an admin '
+        '(Patient, Doctor, Admin): searching doctors by specialty and date, viewing and booking open time '
+        'slots, cancelling an appointment up to 2 hours before its start time, a doctor schedule and an admin '
         'dashboard listing all appointments. Payment is out of scope.')
     doc.add_paragraph(
         f"This document contains {len(data['themes'])} themes, {len(data['epics'])} epics and {len(stories)} user stories. "
@@ -214,12 +213,12 @@ def trx_outcomes(path):
 
 
 # --------------------------------------------------------------------------- RTM
-def build_rtm(final=False):
+def build_rtm():
     stories = load('user-stories.json')
     tcs = load('test-cases.json')['testCases']
-    run1 = trx_outcomes(os.path.join(ROOT, 'reports', 'run-1-baseline', 'results.trx')) if final else {}
-    run2 = trx_outcomes(os.path.join(ROOT, 'reports', 'run-2-fault-injected', 'results.trx')) if final else {}
-    defects = load('defects.json')['defects'] if final and os.path.exists(os.path.join(DATA, 'defects.json')) else []
+    run1 = trx_outcomes(os.path.join(ROOT, 'reports', 'run-1-baseline', 'results.trx'))
+    run2 = trx_outcomes(os.path.join(ROOT, 'reports', 'run-2-fault-injected', 'results.trx'))
+    defects = load('defects.json')['defects'] if os.path.exists(os.path.join(DATA, 'defects.json')) else []
     defect_by_tc = {}
     for d in defects:
         for tc in d['linkedTestCaseIds']:
@@ -230,9 +229,7 @@ def build_rtm(final=False):
     ws.title = 'RTM'
     headers = ['Theme', 'Epic', 'User Story ID', 'User Story', 'Acceptance Criteria', 'Test Case ID', 'Test Scenario',
                'Type', 'Priority', 'Automated (Yes/No)', 'Automated Test']
-    if final:
-        headers += ['Baseline Run (Run 1)']
-    headers += ['Status', 'Defect ID']
+    headers += ['Baseline Run (Run 1)', 'Fault-injected Run (Run 2)', 'Defect ID']
     rows = []
     for e in stories['epics']:
         rows.append(('__group__', f"{e['id']} {e['name']}"))
@@ -241,23 +238,19 @@ def build_rtm(final=False):
             acs = ', '.join(a['id'] for a in s['criteria'])
             for t in linked:
                 method = t['automatedTest'].split('.')[-1] if t['automatedTest'] else ''
-                status, base = '', ''
-                if final:
-                    base = run1.get(method, 'Not Run')
-                    status = run2.get(method, 'Not Run')
+                base = run1.get(method, 'Not Run')
+                faulty = run2.get(method, 'Not Run')
                 row = [e['theme'], e['id'], s['id'], s['title'], acs, t['id'], t['scenario'], t['type'], t['priority'],
                        'Yes', t['automatedTest']]
-                if final:
-                    row.append(base)
-                row += [status, ', '.join(defect_by_tc.get(t['id'], []))]
+                row += [base, faulty, ', '.join(defect_by_tc.get(t['id'], []))]
                 rows.append(row)
-    widths = [8, 8, 10, 30, 22, 10, 40, 9, 9, 11, 48] + ([12] if final else []) + [10, 12]
+    widths = [8, 8, 10, 30, 22, 10, 40, 9, 9, 11, 48, 14, 16, 14]
     write_sheet(ws, headers, rows, widths)
-    if final:
-        for row in ws.iter_rows(min_row=2):
-            for c in row:
-                if isinstance(c.value, str) and c.value in STATUS_FILL and c.column >= len(headers) - 2:
-                    c.fill = PatternFill('solid', fgColor=STATUS_FILL[c.value])
+    run_cols = {headers.index('Baseline Run (Run 1)') + 1, headers.index('Fault-injected Run (Run 2)') + 1}
+    for row in ws.iter_rows(min_row=2):
+        for c in row:
+            if isinstance(c.value, str) and c.value in STATUS_FILL and c.column in run_cols:
+                c.fill = PatternFill('solid', fgColor=STATUS_FILL[c.value])
 
     # coverage per story
     cov = wb.create_sheet('Story Coverage')
@@ -268,20 +261,20 @@ def build_rtm(final=False):
             auto = [t for t in linked if t['execution'] == 'Automated']
             row = [s['id'], s['title'], e['id'], len(linked), len(auto),
                    ', '.join(t['id'] for t in linked)]
-            if final:
-                fails = [t['id'] for t in auto if run2.get(t['automatedTest'].split('.')[-1]) == 'Fail']
-                row += ['Fail' if fails else 'Pass' if auto else 'Not Run',
-                        ', '.join(sorted({d for t in linked for d in defect_by_tc.get(t['id'], [])}))]
+            f1 = [t['id'] for t in auto if run1.get(t['automatedTest'].split('.')[-1]) == 'Fail']
+            f2 = [t['id'] for t in auto if run2.get(t['automatedTest'].split('.')[-1]) == 'Fail']
+            row += ['Fail' if f1 else 'Pass' if auto else 'Not Run', 'Fail' if f2 else 'Pass' if auto else 'Not Run',
+                    ', '.join(sorted({d for t in linked for d in defect_by_tc.get(t['id'], [])}))]
             cov_rows.append(row)
     ch = ['User Story ID', 'Title', 'Epic', '# Test Cases', '# Automated', 'Test Case IDs']
-    if final:
-        ch += ['Story Status', 'Defect IDs']
-    write_sheet(cov, ch, cov_rows, [12, 34, 8, 12, 12, 30, 12, 14])
+    ch += ['Story Status (Run 1)', 'Story Status (Run 2)', 'Defect IDs']
+    write_sheet(cov, ch, cov_rows, [12, 34, 8, 12, 12, 30, 14, 14, 14])
     wb.save(os.path.join(DOCS, '03-RTM.xlsx'))
 
     # markdown mirror
     md = ['# Requirements Traceability Matrix', '',
-          f"Generated {'after execution (final)' if final else 'before execution - Status and Defect ID intentionally blank'}.", '',
+          'Single living document, regenerated from `reports/*/results.trx` and `docs/data/defects.json`. '
+          'Run 1 = baseline, Run 2 = run with the injected fault (slot-conflict check removed).', '',
           '| ' + ' | '.join(headers) + ' |', '|' + '---|' * len(headers)]
     for r in rows:
         if isinstance(r, tuple):
@@ -290,7 +283,7 @@ def build_rtm(final=False):
             md.append('| ' + ' | '.join(str(x) for x in r) + ' |')
     with open(os.path.join(DOCS, '03-RTM.md'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(md) + '\n')
-    print(f"wrote docs/03-RTM.xlsx and .md (final={final}, rows={sum(1 for r in rows if not isinstance(r, tuple))})")
+    print(f"wrote docs/03-RTM.xlsx and .md (rows={sum(1 for r in rows if not isinstance(r, tuple))})")
 
 
 # --------------------------------------------------------------------------- Defect log
@@ -365,6 +358,6 @@ if __name__ == '__main__':
     if cmd in ('testcases', 'all'):
         build_testcases()
     if cmd in ('rtm', 'all'):
-        build_rtm(final='--final' in sys.argv)
+        build_rtm()
     if cmd == 'defects':
         build_defects()

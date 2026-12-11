@@ -13,7 +13,7 @@ Source: failing run 'run-2-fault-injected' (reports/run-2-fault-injected/report.
 
 **Description**
 
-POST /api/appointments no longer verifies that the requested slot is free. When patient 1 confirms a slot that patient 2 has already booked, the server creates a second 'Booked' appointment for the same provider, date and time and the UI shows 'Booking confirmed'. The slot then holds two active appointments, so the provider is double-booked. The confirmation page only warns about an unavailable slot at page load; once the server-side check is gone nothing stops the booking from being submitted. Root cause (confirmed by diff against baseline): the slot-conflict guard in Store.book() (app/src/store.js) is missing. Both agent drafts (DEF-DRAFT-01 and DEF-DRAFT-02) were merged into this single defect because they share the same root cause.
+POST /api/appointments no longer verifies that the requested slot is free. When patient 1 confirms a slot that patient 2 has already booked, the server creates a second 'Booked' appointment for the same doctor, date and time and the UI shows 'Booking confirmed'. The slot then holds two active appointments, so the doctor is double-booked. The confirmation page only warns about an unavailable slot at page load; once the server-side check is gone nothing stops the booking from being submitted. Root cause (confirmed by diff against baseline): the slot-conflict guard in Store.book() (app/src/store.js) is missing. Both agent drafts (DEF-DRAFT-01 and DEF-DRAFT-02) were merged into this single defect because they share the same root cause.
 
 **Steps to Reproduce**
 

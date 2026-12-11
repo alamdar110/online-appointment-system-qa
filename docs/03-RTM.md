@@ -14,16 +14,16 @@ Generated after execution (final).
 | TH-01 | EP-01 | US-03 | Register as a patient | AC-03.1, AC-03.2, AC-03.3 | TC-07 | Registration with an existing email is rejected | Negative | Medium | Yes | AuthenticationTests.TC07_RegistrationWithExistingEmailRejected | Pass | Pass |  |
 | TH-01 | EP-01 | US-03 | Register as a patient | AC-03.1, AC-03.2, AC-03.3 | TC-08 | Password of 7 characters is rejected (boundary) | Edge | Low | Yes | AuthenticationTests.TC08_PasswordShorterThan8CharsRejected | Pass | Pass |  |
 | **EP-02 Role-Based Access** | | | | | | | | | | | | | |
-| TH-01 | EP-02 | US-04 | Role-specific home page | AC-04.1, AC-04.2, AC-04.3 | TC-09 | Provider lands on My schedule after sign in | Positive | High | Yes | RoleAccessTests.TC09_ProviderLandsOnMySchedule | Pass | Pass |  |
+| TH-01 | EP-02 | US-04 | Role-specific home page | AC-04.1, AC-04.2, AC-04.3 | TC-09 | Doctor lands on My schedule after sign in | Positive | High | Yes | RoleAccessTests.TC09_DoctorLandsOnMySchedule | Pass | Pass |  |
 | TH-01 | EP-02 | US-04 | Role-specific home page | AC-04.1, AC-04.2, AC-04.3 | TC-10 | Admin lands on Admin dashboard after sign in | Positive | High | Yes | RoleAccessTests.TC10_AdminLandsOnAdminDashboard | Pass | Pass |  |
 | TH-01 | EP-02 | US-05 | Protect pages by role | AC-05.1, AC-05.2, AC-05.3 | TC-11 | Anonymous user is sent to Sign in and returned to the requested page | Negative | High | Yes | RoleAccessTests.TC11_AnonymousUserRedirectedAndReturned | Pass | Pass |  |
 | TH-01 | EP-02 | US-05 | Protect pages by role | AC-05.1, AC-05.2, AC-05.3 | TC-12 | Patient cannot open the Admin dashboard | Negative | Critical | Yes | RoleAccessTests.TC12_PatientCannotOpenAdminDashboard | Pass | Pass |  |
-| TH-01 | EP-02 | US-05 | Protect pages by role | AC-05.1, AC-05.2, AC-05.3 | TC-13 | Patient cannot open the Provider schedule | Negative | High | Yes | RoleAccessTests.TC13_PatientCannotOpenProviderSchedule | Pass | Pass |  |
-| **EP-03 Provider Search** | | | | | | | | | | | | | |
-| TH-02 | EP-03 | US-06 | Search by specialty | AC-06.1, AC-06.2 | TC-14 | Search by specialty returns only matching providers | Positive | High | Yes | ProviderSearchTests.TC14_SearchBySpecialtyReturnsOnlyMatchingProviders | Pass | Pass |  |
-| TH-02 | EP-03 | US-07 | Search by date | AC-07.1, AC-07.2 | TC-15 | Search on the last day of the 7-day booking window | Edge | Medium | Yes | ProviderSearchTests.TC15_SearchOnLastDayOfBookingWindow | Pass | Pass |  |
-| TH-02 | EP-03 | US-08 | Handle empty and invalid searches | AC-08.1, AC-08.2 | TC-16 | Search beyond the booking window shows no results | Edge | Medium | Yes | ProviderSearchTests.TC16_SearchBeyondWindowShowsNoResults | Pass | Pass |  |
-| TH-02 | EP-03 | US-08 | Handle empty and invalid searches | AC-08.1, AC-08.2 | TC-17 | Search for a past date is rejected | Negative | Medium | Yes | ProviderSearchTests.TC17_SearchForPastDateRejected | Pass | Pass |  |
+| TH-01 | EP-02 | US-05 | Protect pages by role | AC-05.1, AC-05.2, AC-05.3 | TC-13 | Patient cannot open the Doctor schedule | Negative | High | Yes | RoleAccessTests.TC13_PatientCannotOpenDoctorSchedule | Pass | Pass |  |
+| **EP-03 Doctor Search** | | | | | | | | | | | | | |
+| TH-02 | EP-03 | US-06 | Search by specialty | AC-06.1, AC-06.2 | TC-14 | Search by specialty returns only matching doctors | Positive | High | Yes | DoctorSearchTests.TC14_SearchBySpecialtyReturnsOnlyMatchingDoctors | Pass | Pass |  |
+| TH-02 | EP-03 | US-07 | Search by date | AC-07.1, AC-07.2 | TC-15 | Search on the last day of the 7-day booking window | Edge | Medium | Yes | DoctorSearchTests.TC15_SearchOnLastDayOfBookingWindow | Pass | Pass |  |
+| TH-02 | EP-03 | US-08 | Handle empty and invalid searches | AC-08.1, AC-08.2 | TC-16 | Search beyond the booking window shows no results | Edge | Medium | Yes | DoctorSearchTests.TC16_SearchBeyondWindowShowsNoResults | Pass | Pass |  |
+| TH-02 | EP-03 | US-08 | Handle empty and invalid searches | AC-08.1, AC-08.2 | TC-17 | Search for a past date is rejected | Negative | Medium | Yes | DoctorSearchTests.TC17_SearchForPastDateRejected | Pass | Pass |  |
 | **EP-04 Slot Viewing** | | | | | | | | | | | | | |
 | TH-02 | EP-04 | US-09 | View open time slots | AC-09.1, AC-09.2 | TC-18 | Open slots are listed in time order | Positive | High | Yes | SlotViewingTests.TC18_OpenSlotsListedInTimeOrder | Pass | Pass |  |
 | TH-02 | EP-04 | US-10 | Hide unavailable slots | AC-10.1, AC-10.2 | TC-19 | A booked slot is hidden from other patients | Positive | High | Yes | SlotViewingTests.TC19_BookedSlotHiddenFromOtherPatients | Pass | Pass |  |
@@ -33,7 +33,7 @@ Generated after execution (final).
 | TH-03 | EP-05 | US-11 | Book a slot | AC-11.1, AC-11.2 | TC-27 | Booking flow is completable with the keyboard only | Positive | Medium | Yes | BookingTests.TC27_BookingFlowCompletableWithKeyboardOnly | Pass | Pass |  |
 | TH-03 | EP-05 | US-12 | Prevent double booking of a slot | AC-12.1, AC-12.2 | TC-22 | Second patient confirming a slot just taken is rejected (slot conflict) | Negative | Critical | Yes | BookingTests.TC22_ConcurrentBookingOfSameSlotRejected | Pass | Fail | DEF-001 |
 | TH-03 | EP-05 | US-12 | Prevent double booking of a slot | AC-12.1, AC-12.2 | TC-23 | Opening the confirmation page of a booked slot warns and rejects | Negative | High | Yes | BookingTests.TC23_DirectConfirmOfBookedSlotRejected | Pass | Fail | DEF-001, DEF-002 |
-| TH-03 | EP-05 | US-13 | Prevent overlapping appointments for a patient | AC-13.1 | TC-24 | Patient cannot book two providers at the same time | Negative | High | Yes | BookingTests.TC24_PatientCannotDoubleBookSameTime | Pass | Pass |  |
+| TH-03 | EP-05 | US-13 | Prevent overlapping appointments for a patient | AC-13.1 | TC-24 | Patient cannot book two doctors at the same time | Negative | High | Yes | BookingTests.TC24_PatientCannotDoubleBookSameTime | Pass | Pass |  |
 | TH-03 | EP-05 | US-14 | Optional reason for visit | AC-14.1, AC-14.2 | TC-25 | Reason of exactly 200 characters is accepted (boundary) | Edge | Low | Yes | BookingTests.TC25_ReasonOf200CharsAccepted | Pass | Pass |  |
 | TH-03 | EP-05 | US-14 | Optional reason for visit | AC-14.1, AC-14.2 | TC-26 | Reason of 201 characters is rejected (boundary) | Edge | Medium | Yes | BookingTests.TC26_ReasonOf201CharsRejected | Pass | Pass |  |
 | **EP-06 Cancellation & My Appointments** | | | | | | | | | | | | | |
@@ -45,10 +45,10 @@ Generated after execution (final).
 | TH-03 | EP-06 | US-16 | Cancel an appointment in time | AC-16.1, AC-16.2 | TC-33 | Cancelled slot becomes available again | Positive | Medium | Yes | CancellationTests.TC33_CancelledSlotBecomesAvailableAgain | Pass | Pass |  |
 | TH-03 | EP-06 | US-17 | Block late cancellation | AC-17.1 | TC-34 | Cancel 90 minutes before start is blocked | Negative | Critical | Yes | CancellationTests.TC34_CancelNinetyMinutesBeforeBlocked | Pass | Pass |  |
 | TH-03 | EP-06 | US-17 | Block late cancellation | AC-17.1 | TC-35 | Cancel just under the 2-hour cutoff is blocked (boundary) | Edge | High | Yes | CancellationTests.TC35_CancelJustUnderTwoHourCutoffBlocked | Pass | Pass |  |
-| **EP-07 Provider Schedule** | | | | | | | | | | | | | |
-| TH-04 | EP-07 | US-18 | View my schedule | AC-18.1 | TC-36 | Provider sees own bookings with patient and reason only | Positive | High | Yes | ProviderScheduleTests.TC36_ProviderSeesOwnBookingsOnly | Pass | Pass |  |
-| TH-04 | EP-07 | US-19 | Add availability | AC-19.1, AC-19.2, AC-19.3 | TC-37 | Provider adds an extra slot that patients can see | Positive | Medium | Yes | ProviderScheduleTests.TC37_ProviderAddsSlotVisibleToPatients | Pass | Pass |  |
-| TH-04 | EP-07 | US-19 | Add availability | AC-19.1, AC-19.2, AC-19.3 | TC-38 | Adding a duplicate slot is rejected | Negative | Medium | Yes | ProviderScheduleTests.TC38_DuplicateSlotRejected | Pass | Pass |  |
+| **EP-07 Doctor Schedule** | | | | | | | | | | | | | |
+| TH-04 | EP-07 | US-18 | View my schedule | AC-18.1 | TC-36 | Doctor sees own bookings with patient and reason only | Positive | High | Yes | DoctorScheduleTests.TC36_DoctorSeesOwnBookingsOnly | Pass | Pass |  |
+| TH-04 | EP-07 | US-19 | Add availability | AC-19.1, AC-19.2, AC-19.3 | TC-37 | Doctor adds an extra slot that patients can see | Positive | Medium | Yes | DoctorScheduleTests.TC37_DoctorAddsSlotVisibleToPatients | Pass | Pass |  |
+| TH-04 | EP-07 | US-19 | Add availability | AC-19.1, AC-19.2, AC-19.3 | TC-38 | Adding a duplicate slot is rejected | Negative | Medium | Yes | DoctorScheduleTests.TC38_DuplicateSlotRejected | Pass | Pass |  |
 | **EP-08 Admin Dashboard** | | | | | | | | | | | | | |
 | TH-04 | EP-08 | US-20 | Monitor all appointments | AC-20.1, AC-20.2 | TC-39 | Admin sees all appointments and summary counts | Positive | High | Yes | AdminDashboardTests.TC39_AdminSeesAllAppointmentsAndCounts | Pass | Pass |  |
 | TH-04 | EP-08 | US-20 | Monitor all appointments | AC-20.1, AC-20.2 | TC-40 | Admin filters appointments by status | Positive | Medium | Yes | AdminDashboardTests.TC40_AdminFiltersByStatus | Pass | Pass |  |

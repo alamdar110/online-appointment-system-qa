@@ -28,7 +28,7 @@
 <script src="/js/common.js"></script>
 <script>
   async function render() {
-    const { appointments } = await OAS.api('/api/provider/appointments');
+    const { appointments } = await OAS.api('/api/doctor/appointments');
     const wrap = document.getElementById('table-wrap');
     if (!appointments.length) { wrap.innerHTML = '<p>No appointments booked yet.</p>'; return; }
     wrap.innerHTML = `<table class="table table-striped" aria-label="Schedule">
@@ -36,14 +36,14 @@
       <tbody>${appointments.map((a) => `<tr><td>${a.reference}</td><td>${OAS.esc(a.patientName)}</td><td>${a.date}</td><td>${a.time}</td><td>${a.status}</td><td>${OAS.esc(a.reason)}</td></tr>`).join('')}</tbody></table>`;
   }
   (async () => {
-    const user = await OAS.requireUser(['Provider']);
+    const user = await OAS.requireUser(['Doctor']);
     if (!user) return;
     await render();
     document.getElementById('slot-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       OAS.clearAlert();
       try {
-        const { slot } = await OAS.api('/api/provider/slots', { method: 'POST', body: { date: document.getElementById('slot-date').value, time: document.getElementById('slot-time').value } });
+        const { slot } = await OAS.api('/api/doctor/slots', { method: 'POST', body: { date: document.getElementById('slot-date').value, time: document.getElementById('slot-time').value } });
         OAS.showAlert(`Slot added for ${slot.date} at ${slot.time}.`, 'success');
       } catch (err) {
         OAS.showAlert(err.message);

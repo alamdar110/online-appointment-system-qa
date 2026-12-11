@@ -3,10 +3,10 @@ using OAS.E2E.Pages;
 
 namespace OAS.E2E.Tests;
 
-/// <summary>EP-03 Provider Search (US-06, US-07, US-08).</summary>
+/// <summary>EP-03 Doctor Search (US-06, US-07, US-08).</summary>
 [TestFixture]
 [Category("EP-03")]
-public class ProviderSearchTests : BaseTest
+public class DoctorSearchTests : BaseTest
 {
     private SearchPage _search = null!;
 
@@ -18,14 +18,14 @@ public class ProviderSearchTests : BaseTest
     }
 
     [Test, Property("TestCase", "TC-14"), Property("Story", "US-06")]
-    public async Task TC14_SearchBySpecialtyReturnsOnlyMatchingProviders()
+    public async Task TC14_SearchBySpecialtyReturnsOnlyMatchingDoctors()
     {
         await _search.SearchAsync("Cardiology", Day(1));
 
-        await Expect(_search.ProviderCards).ToHaveCountAsync(2);
-        await Expect(_search.ProviderCard("Dr. John Smith")).ToContainTextAsync("8 open slots");
-        await Expect(_search.ProviderCard("Dr. Raj Patel")).ToContainTextAsync("8 open slots");
-        await Expect(_search.ProviderCards).ToContainTextAsync(new[] { "Cardiology", "Cardiology" });
+        await Expect(_search.DoctorCards).ToHaveCountAsync(2);
+        await Expect(_search.DoctorCard("Dr. John Smith")).ToContainTextAsync("8 open slots");
+        await Expect(_search.DoctorCard("Dr. Raj Patel")).ToContainTextAsync("8 open slots");
+        await Expect(_search.DoctorCards).ToContainTextAsync(new[] { "Cardiology", "Cardiology" });
     }
 
     [Test, Property("TestCase", "TC-15"), Property("Story", "US-07")]
@@ -33,8 +33,8 @@ public class ProviderSearchTests : BaseTest
     {
         await _search.SearchAsync("Dermatology", Day(7));
 
-        await Expect(_search.ProviderCards).ToHaveCountAsync(1);
-        await Expect(_search.ProviderCard("Dr. Emily Lee")).ToContainTextAsync("8 open slots");
+        await Expect(_search.DoctorCards).ToHaveCountAsync(1);
+        await Expect(_search.DoctorCard("Dr. Emily Lee")).ToContainTextAsync("8 open slots");
     }
 
     [Test, Property("TestCase", "TC-16"), Property("Story", "US-08")]
@@ -42,8 +42,8 @@ public class ProviderSearchTests : BaseTest
     {
         await _search.SearchAsync(null, Day(8));
 
-        await Expect(_search.StatusMessage).ToContainTextAsync("No providers found for your search");
-        await Expect(_search.ProviderCards).ToHaveCountAsync(0);
+        await Expect(_search.StatusMessage).ToContainTextAsync("No doctors found for your search");
+        await Expect(_search.DoctorCards).ToHaveCountAsync(0);
     }
 
     [Test, Property("TestCase", "TC-17"), Property("Story", "US-08")]
@@ -52,6 +52,6 @@ public class ProviderSearchTests : BaseTest
         await _search.GotoAsync($"date={Day(-1)}&specialty=Cardiology");
 
         await Expect(_search.ErrorAlert).ToHaveTextAsync("Date cannot be in the past");
-        await Expect(_search.ProviderCards).ToHaveCountAsync(0);
+        await Expect(_search.DoctorCards).ToHaveCountAsync(0);
     }
 }

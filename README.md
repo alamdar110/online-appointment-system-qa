@@ -30,11 +30,11 @@ Demo accounts (test data): `patient1@demo.test` / `Passw0rd!`, `dr.smith@demo.te
 
 | Phase | Deliverable | Where |
 |---|---|---|
-| 1 App skeleton | Node/Express + Bootstrap app: Patient/Provider/Admin, search by specialty/date, slots, booking, cancel >= 2 h before, admin dashboard | `app/` (unit tests: `app/test`) |
+| 1 App skeleton | Node/Express + Bootstrap app: Patient/Doctor/Admin, search by specialty/date, slots, booking, cancel >= 2 h before, admin dashboard | `app/` (unit tests: `app/test`) |
 | 2 User stories | 4 themes, 8 epics, 20 stories, Given/When/Then criteria (Word) | `docs/01-User-Stories.docx` |
 | 3 Test design | 40 test cases (positive / negative / edge), grouped by epic | `docs/02-Test-Cases.xlsx` / `.md`, source `docs/data/test-cases.json` |
-| 4 RTM | Story -> test case matrix with Automated, Status, Defect ID | `docs/03-RTM-pre-execution.*` (Status/Defect blank), final `docs/03-RTM.*` |
-| 5 Automation | Playwright C# + NUnit, POM with ARIA locators; BasePage + Login, Register, Search, SlotPicker, BookingConfirmation, MyAppointments, AdminDashboard, ProviderSchedule; one test class per epic | `tests/OAS.E2E/` |
+| 4 RTM | Story -> test case matrix with Automated, Baseline Run (Run 1), Fault-injected Run (Run 2), Defect ID (one living document) | `docs/03-RTM.*` |
+| 5 Automation | Playwright C# + NUnit, POM with ARIA locators; BasePage + Login, Register, Search, SlotPicker, BookingConfirmation, MyAppointments, AdminDashboard, DoctorSchedule; one test class per epic | `tests/OAS.E2E/` |
 | 6 MCP agents | 3 MCP servers + orchestrator | `mcp-agents/` |
 | 7 Run and report | Baseline and fault-injected runs: HTML report + TRX | `reports/run-1-baseline/`, `reports/run-2-fault-injected/` |
 | 8 Defect log | Reviewed defect reports; RTM updated | `docs/04-Defect-Log.*`, `docs/03-RTM.*` |

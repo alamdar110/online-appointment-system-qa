@@ -24,13 +24,13 @@
     </form>
     <p class="mt-3">New patient? <a href="/register">Create an account</a></p>
     <details class="mt-4 small text-muted"><summary>Demo accounts</summary>
-      <ul><li>Patient: patient1@demo.test / Passw0rd!</li><li>Provider: dr.smith@demo.test / Passw0rd!</li><li>Admin: admin@demo.test / Admin#2026</li></ul>
+      <ul><li>Patient: patient1@demo.test / Passw0rd!</li><li>Doctor: dr.smith@demo.test / Passw0rd!</li><li>Admin: admin@demo.test / Admin#2026</li></ul>
     </details>
   </div>
 </main>
 <script src="/js/common.js"></script>
 <script>
-  const HOME = { Patient: '/search', Provider: '/provider', Admin: '/admin' };
+  const HOME = { Patient: '/search', Doctor: '/doctor', Admin: '/admin' };
   OAS.renderNav(null);
   document.getElementById('login-form').addEventListener('submit', async (e) => {
     e.preventDefault();

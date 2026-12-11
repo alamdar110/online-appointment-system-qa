@@ -34,8 +34,8 @@
     const wrap = document.getElementById('table-wrap');
     if (!appointments.length) { wrap.innerHTML = '<p>No appointments found.</p>'; return; }
     wrap.innerHTML = `<table class="table table-striped" aria-label="All appointments">
-      <thead><tr><th scope="col">Reference</th><th scope="col">Patient</th><th scope="col">Provider</th><th scope="col">Specialty</th><th scope="col">Date</th><th scope="col">Time</th><th scope="col">Status</th></tr></thead>
-      <tbody>${appointments.map((a) => `<tr><td>${a.reference}</td><td>${OAS.esc(a.patientName)}</td><td>${OAS.esc(a.providerName)}</td><td>${OAS.esc(a.specialty)}</td><td>${a.date}</td><td>${a.time}</td><td>${a.status}</td></tr>`).join('')}</tbody></table>`;
+      <thead><tr><th scope="col">Reference</th><th scope="col">Patient</th><th scope="col">Doctor</th><th scope="col">Specialty</th><th scope="col">Date</th><th scope="col">Time</th><th scope="col">Status</th></tr></thead>
+      <tbody>${appointments.map((a) => `<tr><td>${a.reference}</td><td>${OAS.esc(a.patientName)}</td><td>${OAS.esc(a.doctorName)}</td><td>${OAS.esc(a.specialty)}</td><td>${a.date}</td><td>${a.time}</td><td>${a.status}</td></tr>`).join('')}</tbody></table>`;
   }
   (async () => {
     const user = await OAS.requireUser(['Admin']);

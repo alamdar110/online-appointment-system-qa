@@ -69,11 +69,11 @@ public sealed class ApiClient : IAsyncDisposable
     }
 
     /// <summary>Test-support hook: creates a booked appointment starting N minutes from now.</summary>
-    public async Task<JsonElement> CreateAppointmentInMinutesAsync(Accounts.Account patient, string providerId, int minutesFromNow)
+    public async Task<JsonElement> CreateAppointmentInMinutesAsync(Accounts.Account patient, string doctorId, int minutesFromNow)
     {
         var ctx = await NewContextAsync();
         var json = await ReadAsync(await ctx.PostAsync("/api/test/appointments",
-            new() { DataObject = new { patientEmail = patient.Email, providerId, minutesFromNow } }), "create appointment");
+            new() { DataObject = new { patientEmail = patient.Email, doctorId, minutesFromNow } }), "create appointment");
         return json.GetProperty("appointment");
     }
 
@@ -81,9 +81,9 @@ public sealed class ApiClient : IAsyncDisposable
     {
         var ctx = await SignInAsync(Accounts.Admin);
         var json = await ReadAsync(await ctx.GetAsync("/api/admin/appointments?status=Booked"), "admin list");
-        var (providerId, date, time) = ParseSlot(slotId);
+        var (doctorId, date, time) = ParseSlot(slotId);
         return json.GetProperty("appointments").EnumerateArray()
-            .Count(a => a.GetProperty("providerId").GetString() == providerId && a.GetProperty("date").GetString() == date && a.GetProperty("time").GetString() == time);
+            .Count(a => a.GetProperty("doctorId").GetString() == doctorId && a.GetProperty("date").GetString() == date && a.GetProperty("time").GetString() == time);
     }
 
     private static (string, string, string) ParseSlot(string slotId)

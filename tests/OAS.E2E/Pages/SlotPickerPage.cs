@@ -1,6 +1,6 @@
 namespace OAS.E2E.Pages;
 
-/// <summary>"Available slots" screen for one provider and date.</summary>
+/// <summary>"Available slots" screen for one doctor and date.</summary>
 public class SlotPickerPage : BasePage
 {
     public SlotPickerPage(IPage page) : base(page) { }
@@ -12,7 +12,7 @@ public class SlotPickerPage : BasePage
 
     public ILocator SlotButton(string time) => SlotList.GetByRole(AriaRole.Link, new() { Name = $"Book {time} on" });
 
-    public Task GotoAsync(string providerId, string date) => Page.GotoAsync($"/slots?providerId={providerId}&date={date}");
+    public Task GotoAsync(string doctorId, string date) => Page.GotoAsync($"/slots?doctorId={doctorId}&date={date}");
 
     public async Task<BookingConfirmationPage> PickSlotAsync(string time)
     {

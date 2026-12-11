@@ -32,7 +32,7 @@
     try {
       const { slot } = await OAS.api(`/api/slots/${encodeURIComponent(slotId)}`);
       document.getElementById('slot-details').innerHTML = `
-        <dt class="col-sm-4">Provider</dt><dd class="col-sm-8">${OAS.esc(slot.providerName)}</dd>
+        <dt class="col-sm-4">Doctor</dt><dd class="col-sm-8">${OAS.esc(slot.doctorName)}</dd>
         <dt class="col-sm-4">Specialty</dt><dd class="col-sm-8">${OAS.esc(slot.specialty)}</dd>
         <dt class="col-sm-4">Location</dt><dd class="col-sm-8">${OAS.esc(slot.location)}</dd>
         <dt class="col-sm-4">Date</dt><dd class="col-sm-8">${slot.date}</dd>
@@ -52,7 +52,7 @@
         document.getElementById('content').innerHTML = `
           <div class="alert alert-success" role="status">Your appointment is booked. Reference: <strong data-testid="booking-reference">${appointment.reference}</strong></div>
           <dl class="row" aria-label="Booked appointment">
-            <dt class="col-sm-4">Provider</dt><dd class="col-sm-8">${OAS.esc(appointment.providerName)}</dd>
+            <dt class="col-sm-4">Doctor</dt><dd class="col-sm-8">${OAS.esc(appointment.doctorName)}</dd>
             <dt class="col-sm-4">Date</dt><dd class="col-sm-8">${appointment.date}</dd>
             <dt class="col-sm-4">Time</dt><dd class="col-sm-8">${appointment.time}</dd>
             <dt class="col-sm-4">Status</dt><dd class="col-sm-8">${appointment.status}</dd>

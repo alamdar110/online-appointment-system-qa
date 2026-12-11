@@ -28,7 +28,7 @@ public class SlotViewingTests : BaseTest
     {
         await SignInAsync(Accounts.Patient1);
         var slots = new SlotPickerPage(Page);
-        await slots.GotoAsync(Providers.SmithId, Today);
+        await slots.GotoAsync(Doctors.SmithId, Today);
         await Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
 
         // Browser and server both run in Asia/Karachi inside the containers, so compare against the browser clock.
@@ -42,11 +42,11 @@ public class SlotViewingTests : BaseTest
     [Test, Property("TestCase", "TC-19"), Property("Story", "US-10")]
     public async Task TC19_BookedSlotHiddenFromOtherPatients()
     {
-        await Api.BookAsync(Accounts.Patient2, Providers.SlotId(Providers.SmithId, Day(1), "10:00"));
+        await Api.BookAsync(Accounts.Patient2, Doctors.SlotId(Doctors.SmithId, Day(1), "10:00"));
         await SignInAsync(Accounts.Patient1);
 
         var slots = new SlotPickerPage(Page);
-        await slots.GotoAsync(Providers.SmithId, Day(1));
+        await slots.GotoAsync(Doctors.SmithId, Day(1));
         var times = await slots.SlotTimesAsync();
 
         Assert.That(times, Has.Count.EqualTo(7));

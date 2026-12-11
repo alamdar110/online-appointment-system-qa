@@ -16,7 +16,7 @@ public class AuthenticationTests : BaseTest
         await login.SignInAsync(Accounts.Patient1.Email, Accounts.Patient1.Password);
 
         await Expect(Page).ToHaveURLAsync(new System.Text.RegularExpressions.Regex("/search$"));
-        await Expect(login.MainHeading).ToHaveTextAsync("Find a provider");
+        await Expect(login.MainHeading).ToHaveTextAsync("Find a doctor");
         await Expect(login.SignedInAs).ToHaveTextAsync("Signed in as Ali Khan (Patient)");
     }
 
@@ -79,7 +79,7 @@ public class AuthenticationTests : BaseTest
         await Expect(register.StatusMessage).ToHaveTextAsync("Account created. You can now sign in.");
 
         await SignInAsync(new Accounts.Account(email, "Secret123", "Test Patient", "Patient"));
-        await Expect(register.MainHeading).ToHaveTextAsync("Find a provider");
+        await Expect(register.MainHeading).ToHaveTextAsync("Find a doctor");
     }
 
     [Test, Property("TestCase", "TC-07"), Property("Story", "US-03")]

@@ -50,8 +50,8 @@ function createApp(store = new Store()) {
   }));
   app.get('/api/me', requireAuth, wrap((req) => ({ user: store.publicUser(req.user) })));
 
-  app.get('/api/providers', requireAuth, wrap((req) => ({ providers: store.searchProviders(req.query) })));
-  app.get('/api/providers/:id/slots', requireAuth, wrap((req) => store.openSlots(req.params.id, req.query.date)));
+  app.get('/api/doctors', requireAuth, wrap((req) => ({ doctors: store.searchDoctors(req.query) })));
+  app.get('/api/doctors/:id/slots', requireAuth, wrap((req) => store.openSlots(req.params.id, req.query.date)));
   app.get('/api/slots/:id', requireAuth, wrap((req) => ({ slot: store.slotDetails(req.params.id) })));
 
   app.post('/api/appointments', requireAuth, wrap((req, res) => {
@@ -61,10 +61,10 @@ function createApp(store = new Store()) {
   app.get('/api/appointments/mine', requireAuth, wrap((req) => ({ appointments: store.myAppointments(req.user) })));
   app.post('/api/appointments/:id/cancel', requireAuth, wrap((req) => ({ appointment: store.cancel(req.user, req.params.id) })));
 
-  app.get('/api/provider/appointments', requireAuth, wrap((req) => ({ appointments: store.providerSchedule(req.user, req.query.date) })));
-  app.post('/api/provider/slots', requireAuth, wrap((req, res) => {
+  app.get('/api/doctor/appointments', requireAuth, wrap((req) => ({ appointments: store.doctorSchedule(req.user, req.query.date) })));
+  app.post('/api/doctor/slots', requireAuth, wrap((req, res) => {
     res.status(201);
-    return { slot: store.addProviderSlot(req.user, req.body) };
+    return { slot: store.addDoctorSlot(req.user, req.body) };
   }));
 
   app.get('/api/admin/appointments', requireAuth, wrap((req) => ({ appointments: store.allAppointments(req.user, req.query.status) })));

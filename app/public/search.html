@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Find a provider - MediBook</title>
+  <title>Find a doctor - MediBook</title>
   <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
 <header id="nav"></header>
 <main class="container">
-  <h1 class="h3 mb-3">Find a provider</h1>
+  <h1 class="h3 mb-3">Find a doctor</h1>
   <div id="alerts" aria-live="polite"></div>
   <div id="content">
-    <form id="search-form" class="row g-3 align-items-end mb-4" aria-label="Provider search">
+    <form id="search-form" class="row g-3 align-items-end mb-4" aria-label="Doctor search">
       <div class="col-md-5"><label for="specialty" class="form-label">Specialty</label>
         <select id="specialty" class="form-select"><option value="">All specialties</option></select></div>
       <div class="col-md-4"><label for="date" class="form-label">Date</label><input id="date" type="date" class="form-control"></div>
@@ -39,18 +39,18 @@
       results.innerHTML = '';
       const params = new URLSearchParams({ specialty: sel.value, date: dateInput.value });
       try {
-        const { providers } = await OAS.api(`/api/providers?${params}`);
-        if (!providers.length) {
-          OAS.showAlert('No providers found for your search. Try another specialty or date.', 'info');
+        const { doctors } = await OAS.api(`/api/doctors?${params}`);
+        if (!doctors.length) {
+          OAS.showAlert('No doctors found for your search. Try another specialty or date.', 'info');
           return;
         }
-        results.innerHTML = `<p class="text-muted">${providers.length} provider(s) found</p><div class="row g-3">` + providers.map((p) => `
+        results.innerHTML = `<p class="text-muted">${doctors.length} doctor(s) found</p><div class="row g-3">` + doctors.map((p) => `
           <div class="col-md-6"><article class="card" aria-label="${OAS.esc(p.name)}"><div class="card-body">
             <h2 class="h5 card-title">${OAS.esc(p.name)}</h2>
             <p class="card-text mb-1">${OAS.esc(p.specialty)} &middot; ${OAS.esc(p.location)}</p>
             <p class="card-text"><span class="badge text-bg-success">${p.openSlots} open slots</span></p>
             <a class="btn btn-outline-primary btn-sm" aria-label="View slots for ${OAS.esc(p.name)}"
-               href="/slots?providerId=${encodeURIComponent(p.id)}&date=${encodeURIComponent(dateInput.value)}">View slots</a>
+               href="/slots?doctorId=${encodeURIComponent(p.id)}&date=${encodeURIComponent(dateInput.value)}">View slots</a>
           </div></article></div>`).join('') + '</div>';
       } catch (err) {
         OAS.showAlert(err.message);

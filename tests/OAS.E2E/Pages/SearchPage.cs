@@ -1,6 +1,6 @@
 namespace OAS.E2E.Pages;
 
-/// <summary>"Find a provider" screen.</summary>
+/// <summary>"Find a doctor" screen.</summary>
 public class SearchPage : BasePage
 {
     public SearchPage(IPage page) : base(page) { }
@@ -9,10 +9,10 @@ public class SearchPage : BasePage
     public ILocator DateInput => Page.GetByLabel("Date");
     public ILocator SearchButton => Page.GetByRole(AriaRole.Button, new() { Name = "Search" });
     public ILocator Results => Page.GetByRole(AriaRole.Region, new() { Name = "Search results" });
-    public ILocator ProviderCards => Results.GetByRole(AriaRole.Article);
+    public ILocator DoctorCards => Results.GetByRole(AriaRole.Article);
 
-    public ILocator ProviderCard(string providerName) => Results.GetByRole(AriaRole.Article, new() { Name = providerName });
-    public ILocator ViewSlotsLink(string providerName) => Page.GetByRole(AriaRole.Link, new() { Name = $"View slots for {providerName}" });
+    public ILocator DoctorCard(string doctorName) => Results.GetByRole(AriaRole.Article, new() { Name = doctorName });
+    public ILocator ViewSlotsLink(string doctorName) => Page.GetByRole(AriaRole.Link, new() { Name = $"View slots for {doctorName}" });
 
     public Task GotoAsync(string? query = null) => Page.GotoAsync("/search" + (query is null ? "" : "?" + query));
 
@@ -24,9 +24,9 @@ public class SearchPage : BasePage
         await SearchButton.ClickAsync();
     }
 
-    public async Task<SlotPickerPage> OpenSlotsAsync(string providerName)
+    public async Task<SlotPickerPage> OpenSlotsAsync(string doctorName)
     {
-        await ViewSlotsLink(providerName).ClickAsync();
+        await ViewSlotsLink(doctorName).ClickAsync();
         await Assertions.Expect(Page).ToHaveURLAsync(new System.Text.RegularExpressions.Regex(@"/slots\?"));
         return new SlotPickerPage(Page);
     }

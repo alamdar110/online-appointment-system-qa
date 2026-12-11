@@ -2,7 +2,7 @@ Issue Id,Parent Id,Issue Type,Summary,Description,Priority,Labels,Story Points
 1,,Epic,EP-01 Authentication,"Users sign in and out; new patients can self-register.
 
 Theme: TH-01 Access & Identity",Medium,TH-01 EP-01,
-2,1,Story,US-01 Sign in,"As a registered user (Patient, Provider or Admin), I want to sign in with my email and password, so that I can use the features for my role.
+2,1,Story,US-01 Sign in,"As a registered user (Patient, Doctor or Admin), I want to sign in with my email and password, so that I can use the features for my role.
 
 Priority (MoSCoW): Must
 
@@ -68,10 +68,10 @@ Acceptance Criteria:
 *AC-04.1*
 Given I am a Patient
 When I sign in
-Then I land on 'Find a provider'
+Then I land on 'Find a doctor'
 
 *AC-04.2*
-Given I am a Provider
+Given I am a Doctor
 When I sign in
 Then I land on 'My schedule'
 
@@ -91,34 +91,34 @@ When I open any protected page
 Then I am redirected to Sign in and, after signing in, returned to the page I asked for
 
 *AC-05.2*
-Given I am signed in as a Patient or Provider
+Given I am signed in as a Patient or Doctor
 When I open the Admin dashboard
 Then I see 'Access denied' and no appointment data
 
 *AC-05.3*
 Given I am signed in as a Patient
-When I open the Provider schedule page
+When I open the Doctor schedule page
 Then I see 'Access denied' and no schedule data
 ",High,TH-01 EP-02 US-05,3
-8,,Epic,EP-03 Provider Search,"Patients search providers by specialty and date.
+8,,Epic,EP-03 Doctor Search,"Patients search doctors by specialty and date.
 
 Theme: TH-02 Appointment Discovery",Medium,TH-02 EP-03,
-9,8,Story,US-06 Search by specialty,"As a patient, I want to filter providers by specialty, so that I only see doctors who can treat my problem.
+9,8,Story,US-06 Search by specialty,"As a patient, I want to filter doctors by specialty, so that I only see doctors who can treat my problem.
 
 Priority (MoSCoW): Must
 
 Acceptance Criteria:
 *AC-06.1*
-Given I am on Find a provider
+Given I am on Find a doctor
 When I choose a specialty and press Search
-Then only providers of that specialty with open slots are listed, each with name, location and open-slot count
+Then only doctors of that specialty with open slots are listed, each with name, location and open-slot count
 
 *AC-06.2*
-Given I am on Find a provider
+Given I am on Find a doctor
 When I keep 'All specialties' and press Search
-Then all providers with open slots on the date are listed
+Then all doctors with open slots on the date are listed
 ",High,TH-02 EP-03 US-06,2
-10,8,Story,US-07 Search by date,"As a patient, I want to search for providers available on a specific date, so that I can find an appointment on a day that suits me.
+10,8,Story,US-07 Search by date,"As a patient, I want to search for doctors available on a specific date, so that I can find an appointment on a day that suits me.
 
 Priority (MoSCoW): Must
 
@@ -126,10 +126,10 @@ Acceptance Criteria:
 *AC-07.1*
 Given slots are published up to 7 days ahead
 When I search for a date within that window
-Then providers with open slots on that date are listed with the number of open slots
+Then doctors with open slots on that date are listed with the number of open slots
 
 *AC-07.2*
-Given I am on Find a provider
+Given I am on Find a doctor
 When I look at the date field
 Then it defaults to today and does not allow earlier dates
 ",High,TH-02 EP-03 US-07,2
@@ -139,30 +139,30 @@ Priority (MoSCoW): Should
 
 Acceptance Criteria:
 *AC-08.1*
-Given no provider has open slots that match my criteria
+Given no doctor has open slots that match my criteria
 When I search
-Then I see 'No providers found for your search'
+Then I see 'No doctors found for your search'
 
 *AC-08.2*
 Given I request a search for a date in the past
 When the search runs
 Then I see 'Date cannot be in the past' and no results
 ",Medium,TH-02 EP-03 US-08,1
-12,,Epic,EP-04 Slot Viewing,"Patients see the open time slots of a provider for a date.
+12,,Epic,EP-04 Slot Viewing,"Patients see the open time slots of a doctor for a date.
 
 Theme: TH-02 Appointment Discovery",Medium,TH-02 EP-04,
-13,12,Story,US-09 View open time slots,"As a patient, I want to see a provider's open time slots for a date, so that I can pick a convenient time.
+13,12,Story,US-09 View open time slots,"As a patient, I want to see a doctor's open time slots for a date, so that I can pick a convenient time.
 
 Priority (MoSCoW): Must
 
 Acceptance Criteria:
 *AC-09.1*
-Given I selected 'View slots' for a provider
+Given I selected 'View slots' for a doctor
 When the Available slots page loads
-Then I see the provider's name and specialty and each open slot as a time button in chronological order
+Then I see the doctor's name and specialty and each open slot as a time button in chronological order
 
 *AC-09.2*
-Given the provider has no open slots on the chosen date
+Given the doctor has no open slots on the chosen date
 When I view slots
 Then I see 'No open slots on this date'
 ",High,TH-02 EP-04 US-09,2
@@ -173,7 +173,7 @@ Priority (MoSCoW): Must
 Acceptance Criteria:
 *AC-10.1*
 Given a slot is already booked by someone
-When I view that provider's slots
+When I view that doctor's slots
 Then the booked slot is not listed
 
 *AC-10.2*
@@ -192,14 +192,14 @@ Acceptance Criteria:
 *AC-11.1*
 Given I chose an open slot
 When I press Confirm booking
-Then I see 'Booking confirmed' with a reference like APT-1001, the provider, date, time and status Booked
+Then I see 'Booking confirmed' with a reference like APT-1001, the doctor, date, time and status Booked
 
 *AC-11.2*
 Given I have just booked
 When I open My appointments
 Then the new appointment is listed with status Booked
 ",High,TH-03 EP-05 US-11,3
-17,15,Story,US-12 Prevent double booking of a slot,"As a clinic, I want each slot to be booked by at most one patient, so that providers are never double-booked.
+17,15,Story,US-12 Prevent double booking of a slot,"As a clinic, I want each slot to be booked by at most one patient, so that doctors are never double-booked.
 
 Priority (MoSCoW): Must
 
@@ -221,10 +221,10 @@ Priority (MoSCoW): Should
 Acceptance Criteria:
 *AC-13.1*
 Given I already have a booked appointment at a time
-When I try to book another provider at the same date and time
+When I try to book another doctor at the same date and time
 Then I see 'You already have an appointment at this time'
 ",Medium,TH-03 EP-05 US-13,2
-19,15,Story,US-14 Optional reason for visit,"As a patient, I want to add a short reason for my visit, so that the provider can prepare.
+19,15,Story,US-14 Optional reason for visit,"As a patient, I want to add a short reason for my visit, so that the doctor can prepare.
 
 Priority (MoSCoW): Could
 
@@ -232,7 +232,7 @@ Acceptance Criteria:
 *AC-14.1*
 Given I am confirming a booking
 When I enter a reason of up to 200 characters
-Then the booking succeeds and the provider can see the reason
+Then the booking succeeds and the doctor can see the reason
 
 *AC-14.2*
 Given I am confirming a booking
@@ -250,7 +250,7 @@ Acceptance Criteria:
 *AC-15.1*
 Given I have appointments
 When I open My appointments
-Then I see a table with reference, provider, specialty, date, time and status (Booked, Cancelled or Completed)
+Then I see a table with reference, doctor, specialty, date, time and status (Booked, Cancelled or Completed)
 
 *AC-15.2*
 Given I have no appointments
@@ -274,10 +274,10 @@ Then I see 'Appointment <ref> cancelled.' and its status becomes Cancelled
 
 *AC-16.2*
 Given I cancelled an appointment
-When any patient views that provider's slots for the date
+When any patient views that doctor's slots for the date
 Then the freed slot is listed as open again
 ",High,TH-03 EP-06 US-16,3
-23,20,Story,US-17 Block late cancellation,"As a clinic, I want cancellations within 2 hours of the start time to be refused, so that providers are not left with last-minute gaps.
+23,20,Story,US-17 Block late cancellation,"As a clinic, I want cancellations within 2 hours of the start time to be refused, so that doctors are not left with last-minute gaps.
 
 Priority (MoSCoW): Must
 
@@ -287,10 +287,10 @@ Given my appointment starts in less than 2 hours
 When I press Cancel
 Then I see 'Appointments can only be cancelled at least 2 hours before the start time' and the status stays Booked
 ",High,TH-03 EP-06 US-17,2
-24,,Epic,EP-07 Provider Schedule,"Providers see who is booked with them and publish extra availability.
+24,,Epic,EP-07 Doctor Schedule,"Doctors see who is booked with them and publish extra availability.
 
 Theme: TH-04 Operations & Oversight",Medium,TH-04 EP-07,
-25,24,Story,US-18 View my schedule,"As a provider, I want to see the appointments patients booked with me, so that I can plan my day.
+25,24,Story,US-18 View my schedule,"As a doctor, I want to see the appointments patients booked with me, so that I can plan my day.
 
 Priority (MoSCoW): Must
 
@@ -300,7 +300,7 @@ Given patients have booked with me
 When I open My schedule
 Then I see each appointment's reference, patient, date, time, status and reason, and only my own appointments
 ",High,TH-04 EP-07 US-18,2
-26,24,Story,US-19 Add availability,"As a provider, I want to add an extra open slot, so that patients can book me outside the default hours.
+26,24,Story,US-19 Add availability,"As a doctor, I want to add an extra open slot, so that patients can book me outside the default hours.
 
 Priority (MoSCoW): Should
 
@@ -329,9 +329,9 @@ Priority (MoSCoW): Must
 
 Acceptance Criteria:
 *AC-20.1*
-Given patients have booked with several providers
+Given patients have booked with several doctors
 When I open the Admin dashboard
-Then I see every appointment (reference, patient, provider, specialty, date, time, status) and Total/Booked/Cancelled/Completed counts
+Then I see every appointment (reference, patient, doctor, specialty, date, time, status) and Total/Booked/Cancelled/Completed counts
 
 *AC-20.2*
 Given appointments have different statuses

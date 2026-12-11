@@ -13,11 +13,11 @@ Generated 2026-12-10 12:52 UTC from the TRX output of both runs. All 40 test cas
 |---|---|---|---|
 | EP-01 Authentication | 8 | 8/8 | 8/8 |
 | EP-02 Role-Based Access | 5 | 5/5 | 5/5 |
-| EP-03 Provider Search | 4 | 4/4 | 4/4 |
+| EP-03 Doctor Search | 4 | 4/4 | 4/4 |
 | EP-04 Slot Viewing | 3 | 3/3 | 3/3 |
 | EP-05 Appointment Booking | 7 | 7/7 | 5/7 |
 | EP-06 Cancellation & My Appointments | 8 | 8/8 | 8/8 |
-| EP-07 Provider Schedule | 3 | 3/3 | 3/3 |
+| EP-07 Doctor Schedule | 3 | 3/3 | 3/3 |
 | EP-08 Admin Dashboard | 2 | 2/2 | 2/2 |
 
 ## Failures

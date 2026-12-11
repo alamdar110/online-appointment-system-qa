@@ -19,13 +19,13 @@
     const wrap = document.getElementById('table-wrap');
     const { appointments } = await OAS.api('/api/appointments/mine');
     if (!appointments.length) {
-      wrap.innerHTML = '<p>You have no appointments yet. <a href="/search">Find a provider</a></p>';
+      wrap.innerHTML = '<p>You have no appointments yet. <a href="/search">Find a doctor</a></p>';
       return;
     }
     wrap.innerHTML = `<table class="table table-striped align-middle" aria-label="My appointments">
-      <thead><tr><th scope="col">Reference</th><th scope="col">Provider</th><th scope="col">Specialty</th><th scope="col">Date</th><th scope="col">Time</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+      <thead><tr><th scope="col">Reference</th><th scope="col">Doctor</th><th scope="col">Specialty</th><th scope="col">Date</th><th scope="col">Time</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
       <tbody>${appointments.map((a) => `<tr>
-        <td>${a.reference}</td><td>${OAS.esc(a.providerName)}</td><td>${OAS.esc(a.specialty)}</td><td>${a.date}</td><td>${a.time}</td>
+        <td>${a.reference}</td><td>${OAS.esc(a.doctorName)}</td><td>${OAS.esc(a.specialty)}</td><td>${a.date}</td><td>${a.time}</td>
         <td><span class="badge text-bg-${BADGE[a.status]}">${a.status}</span></td>
         <td>${a.status === 'Booked' ? `<button type="button" class="btn btn-sm btn-outline-danger" data-id="${a.id}" data-ref="${a.reference}" aria-label="Cancel ${a.reference}">Cancel</button>` : ''}</td>
       </tr>`).join('')}</tbody></table>`;

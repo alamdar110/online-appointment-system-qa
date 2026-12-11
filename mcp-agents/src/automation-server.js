@@ -18,12 +18,12 @@ const PAGES_DIR = path.join(ROOT, 'tests', 'OAS.E2E', 'Pages');
 const PAGE_HINTS = {
   LoginPage: ['sign in', 'log in', 'login', 'password'],
   RegisterPage: ['register', 'create account', 'registration'],
-  SearchPage: ['search', 'specialty', 'find a provider'],
+  SearchPage: ['search', 'specialty', 'find a doctor'],
   SlotPickerPage: ['slot', 'slots', 'available'],
   BookingConfirmationPage: ['confirm', 'book', 'booking', 'reason'],
   MyAppointmentsPage: ['my appointments', 'cancel', 'cancellation'],
   AdminDashboardPage: ['admin', 'dashboard', 'filter'],
-  ProviderSchedulePage: ['schedule', 'provider schedule', 'add slot', 'availability'],
+  DoctorSchedulePage: ['schedule', 'doctor schedule', 'add slot', 'availability'],
 };
 
 export function loadPageObjects(dir = PAGES_DIR) {

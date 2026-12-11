@@ -10,10 +10,10 @@
 |---|---|---|
 | Patient 1 | patient1@demo.test | Passw0rd! |
 | Patient 2 | patient2@demo.test | Passw0rd! |
-| Provider (Cardiology) | dr.smith@demo.test | Passw0rd! |
-| Provider (Dermatology) | dr.lee@demo.test | Passw0rd! |
-| Provider (Cardiology) | dr.patel@demo.test | Passw0rd! |
-| Provider (Pediatrics) | dr.khan@demo.test | Passw0rd! |
+| Doctor (Cardiology) | dr.smith@demo.test | Passw0rd! |
+| Doctor (Dermatology) | dr.lee@demo.test | Passw0rd! |
+| Doctor (Cardiology) | dr.patel@demo.test | Passw0rd! |
+| Doctor (Pediatrics) | dr.khan@demo.test | Passw0rd! |
 | Admin | admin@demo.test | Admin#2026 |
 
 You can also register a new patient at http://localhost:3300/register.
@@ -74,7 +74,7 @@ Notes
 
 ## Demo data (seeded automatically at start-up)
 
-Every `scripts/up.sh` start seeds fresh demo data anchored on the **current time**: 12 providers (9 specialties),
+Every `scripts/up.sh` start seeds fresh demo data anchored on the **current time**: 12 doctors (9 specialties),
 12 patients, 14 days of **future-only** slots, ~60 future bookings and ~12 cancelled ones. Nothing is in the past.
 
 - `patient1@demo.test` / `patient2@demo.test` each have one booking starting in ~1-1.5 h (cancel is **refused**, inside the 2-hour window)
