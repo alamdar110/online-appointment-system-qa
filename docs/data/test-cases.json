@@ -207,7 +207,7 @@
         "Open /admin"
       ],
       "testData": "patient1@demo.test",
-      "expected": "'Access denied' alert shown; no 'All appointments' table rendered",
+      "expected": "Redirected to the patient's own home page (/search); no 'All appointments' table rendered",
       "type": "Negative",
       "priority": "Critical",
       "execution": "Automated",
@@ -223,7 +223,7 @@
         "Open /doctor"
       ],
       "testData": "patient1@demo.test",
-      "expected": "'Access denied' alert shown; no 'Schedule' table rendered",
+      "expected": "Redirected to the patient's own home page (/search); no 'Schedule' table rendered",
       "type": "Negative",
       "priority": "High",
       "execution": "Automated",

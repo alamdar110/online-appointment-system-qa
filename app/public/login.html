@@ -30,15 +30,16 @@
 </main>
 <script src="/js/common.js"></script>
 <script>
-  const HOME = { Patient: '/search', Doctor: '/doctor', Admin: '/admin' };
   OAS.renderNav(null);
+  if (OAS.qs('expired')) OAS.showAlert('Your session has ended. Please sign in again.', 'info');
   document.getElementById('login-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     OAS.clearAlert();
     try {
       const { user } = await OAS.api('/api/login', { method: 'POST', body: { email: e.target.email.value, password: e.target.password.value } });
       const next = OAS.qs('next');
-      location.href = next && next.startsWith('/') ? next : HOME[user.role];
+      // Only return to the requested page if this role may open it; otherwise go to the role's own home page.
+      location.href = next && OAS.canVisit(user.role, next) ? next : OAS.homeFor(user.role);
     } catch (err) {
       OAS.showAlert(err.message);
     }

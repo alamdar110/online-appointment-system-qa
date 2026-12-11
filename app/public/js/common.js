@@ -10,9 +10,9 @@
     });
     let data = {};
     try { data = await res.json(); } catch (_) { /* no body */ }
-    if (res.status === 401 && path !== '/api/login' && location.pathname !== '/login') {
+    if (res.status === 401 && path !== '/api/login' && path !== '/api/me' && location.pathname !== '/login') {
       // The session is gone (server restarted, reseeded, or signed out elsewhere): go to sign in and come back here.
-      location.href = `/login?next=${encodeURIComponent(location.pathname + location.search)}`;
+      location.href = `/login?next=${encodeURIComponent(location.pathname + location.search)}&expired=1`;
       return new Promise(() => {});
     }
     if (!res.ok) {
@@ -35,6 +35,16 @@
     const box = document.getElementById(targetId);
     if (box) box.innerHTML = '';
   }
+
+  // Where each role lives; used for redirects and for validating the ?next= page after sign in.
+  const HOME = { Patient: '/search', Doctor: '/doctor', Admin: '/admin' };
+  const PAGES = {
+    Patient: ['/search', '/my-appointments', '/slots', '/confirm'],
+    Doctor: ['/doctor'],
+    Admin: ['/admin'],
+  };
+  const homeFor = (role) => HOME[role] || '/';
+  const canVisit = (role, url) => (PAGES[role] || []).includes(String(url || '').split(/[?#]/)[0]);
 
   const NAV = {
     Patient: [['/search', 'Find a doctor'], ['/my-appointments', 'My appointments']],
@@ -61,7 +71,7 @@
     if (btn) {
       btn.addEventListener('click', async () => {
         await api('/api/logout', { method: 'POST' });
-        location.href = '/login';
+        location.replace('/login'); // replace: Back must not return to a signed-in page
       });
     }
   }
@@ -78,14 +88,18 @@
     }
     renderNav(user);
     if (roles && !roles.includes(user.role)) {
+      // Wrong role for this page: show nothing and send the user to their own home page.
       document.getElementById('content').innerHTML = '';
-      showAlert(`Access denied: this page is for ${roles.join(' / ')} users only.`);
-      return null;
+      location.replace(homeFor(user.role));
+      return new Promise(() => {});
     }
     return user;
   }
 
   const qs = (name) => new URLSearchParams(location.search).get(name);
 
-  window.OAS = { api, esc, showAlert, clearAlert, renderNav, requireUser, qs };
+  // Coming back with the Back button must never show a signed-in page from the browser's page cache.
+  window.addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
+
+  window.OAS = { api, esc, showAlert, clearAlert, renderNav, requireUser, qs, homeFor, canVisit };
 })();

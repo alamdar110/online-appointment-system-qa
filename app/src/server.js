@@ -30,6 +30,9 @@ function createApp(store = new Store()) {
     }
   };
 
+  // Never let the browser reuse API answers or HTML pages: a signed-out user must not see signed-in pages via Back/cache.
+  app.use((req, res, next) => { if (req.path.startsWith('/api/')) res.set('Cache-Control', 'no-store'); next(); });
+
   // --- API ---
   app.get('/api/health', (_req, res) => res.json({ status: 'ok' }));
   app.get('/api/meta', wrap(() => ({ today: toDateStr(store.now()), specialties: store.specialties() })));
@@ -84,7 +87,7 @@ function createApp(store = new Store()) {
 
   // --- static UI ---
   app.use('/vendor/bootstrap', express.static(path.join(__dirname, '..', 'node_modules', 'bootstrap', 'dist')));
-  app.use(express.static(path.join(__dirname, '..', 'public'), { extensions: ['html'] }));
+  app.use(express.static(path.join(__dirname, '..', 'public'), { extensions: ['html'], setHeaders: (res, file) => { if (file.endsWith('.html')) res.set('Cache-Control', 'no-store'); } }));
 
   // --- errors ---
   // eslint-disable-next-line no-unused-vars

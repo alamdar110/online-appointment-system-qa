@@ -50,7 +50,7 @@ public class RoleAccessTests : BaseTest
 
         var admin = new AdminDashboardPage(Page);
         await admin.GotoAsync();
-        await Expect(admin.ErrorAlert).ToContainTextAsync("Access denied");
+        await Expect(Page).ToHaveURLAsync(new Regex("/search$")); // redirected to the patient's own home page
         await Expect(admin.Table).ToHaveCountAsync(0);
         await Expect(Page.GetByText("Sara Ahmed")).ToHaveCountAsync(0);
     }
@@ -61,7 +61,7 @@ public class RoleAccessTests : BaseTest
         await SignInAsync(Accounts.Patient1);
         var schedule = new DoctorSchedulePage(Page);
         await schedule.GotoAsync();
-        await Expect(schedule.ErrorAlert).ToContainTextAsync("Access denied");
+        await Expect(Page).ToHaveURLAsync(new Regex("/search$")); // redirected to the patient's own home page
         await Expect(schedule.ScheduleTable).ToHaveCountAsync(0);
         await Expect(schedule.AddSlotButton).ToHaveCountAsync(0);
     }
