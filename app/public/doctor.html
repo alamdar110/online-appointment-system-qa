@@ -39,6 +39,13 @@
     const user = await OAS.requireUser(['Doctor']);
     if (!user) return;
     await render();
+    // Defaults: the next free half-hour from now (e.g. 19:05 -> today 19:30); dates before today can't be picked.
+    const pad = (n) => String(n).padStart(2, '0');
+    const next = new Date(Math.ceil((Date.now() + 60000) / 1800000) * 1800000);
+    const dateInput = document.getElementById('slot-date');
+    dateInput.value = `${next.getFullYear()}-${pad(next.getMonth() + 1)}-${pad(next.getDate())}`;
+    dateInput.min = new Date().getFullYear() + '-' + pad(new Date().getMonth() + 1) + '-' + pad(new Date().getDate());
+    document.getElementById('slot-time').value = `${pad(next.getHours())}:${pad(next.getMinutes())}`;
     document.getElementById('slot-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       OAS.clearAlert();

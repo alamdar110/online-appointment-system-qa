@@ -10,6 +10,11 @@
     });
     let data = {};
     try { data = await res.json(); } catch (_) { /* no body */ }
+    if (res.status === 401 && path !== '/api/login' && location.pathname !== '/login') {
+      // The session is gone (server restarted, reseeded, or signed out elsewhere): go to sign in and come back here.
+      location.href = `/login?next=${encodeURIComponent(location.pathname + location.search)}`;
+      return new Promise(() => {});
+    }
     if (!res.ok) {
       const err = new Error(data.error || `Request failed (${res.status})`);
       err.status = res.status;
