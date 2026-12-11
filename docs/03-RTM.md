@@ -1,8 +1,8 @@
 # Requirements Traceability Matrix
 
-Generated after execution (final).
+Single living document, regenerated from `reports/*/results.trx` and `docs/data/defects.json`. Run 1 = baseline, Run 2 = run with the injected fault (slot-conflict check removed).
 
-| Theme | Epic | User Story ID | User Story | Acceptance Criteria | Test Case ID | Test Scenario | Type | Priority | Automated (Yes/No) | Automated Test | Baseline Run (Run 1) | Status | Defect ID |
+| Theme | Epic | User Story ID | User Story | Acceptance Criteria | Test Case ID | Test Scenario | Type | Priority | Automated (Yes/No) | Automated Test | Baseline Run (Run 1) | Fault-injected Run (Run 2) | Defect ID |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | **EP-01 Authentication** | | | | | | | | | | | | | |
 | TH-01 | EP-01 | US-01 | Sign in | AC-01.1, AC-01.2, AC-01.3 | TC-01 | Patient signs in with valid credentials | Positive | High | Yes | AuthenticationTests.TC01_PatientSignsInWithValidCredentials | Pass | Pass |  |
