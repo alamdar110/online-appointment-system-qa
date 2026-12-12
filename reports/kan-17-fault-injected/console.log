@@ -1,0 +1,81 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  OAS.E2E -> /work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll
+Test run for /work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll (.NETCoreApp,Version=v8.0)
+VSTest version 17.11.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.6.0.0: Test execution started
+Running selected tests in /work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll
+   NUnit3TestExecutor discovered 2 of 2 NUnit test cases using Current Discovery mode, Non-Explicit run
+SCREENSHOT: /work/reports/kan-17-fault-injected/artifacts/TC22_ConcurrentBookingOfSameSlotRejected.png
+TRACE: /work/reports/kan-17-fault-injected/artifacts/TC22_ConcurrentBookingOfSameSlotRejected.trace.zip
+URL AT FAILURE: http://app:3000/confirm?slotId=p-1_2026-12-13_0900
+
+  Failed TC22_ConcurrentBookingOfSameSlotRejected [8 s]
+  Error Message:
+   Microsoft.Playwright.PlaywrightException : Locator expected to have text 'This slot is no longer available. Please choose another time.'
+But was: '<element(s) not found>' 
+Call log:
+  -   - LocatorAssertions.ToHaveTextAsync with timeout 5000ms
+  -   - waiting for GetByRole(AriaRole.Alert)
+  Stack Trace:
+     at Microsoft.Playwright.Core.AssertionsBase.ExpectImplAsync(String expression, FrameExpectOptions expectOptions, Object expected, String message) in /_/src/Playwright/Core/AssertionsBase.cs:line 86
+   at Microsoft.Playwright.Core.AssertionsBase.ExpectImplAsync(String expression, ExpectedTextValue[] expectedText, Object expected, String message, FrameExpectOptions options) in /_/src/Playwright/Core/AssertionsBase.cs:line 64
+   at Microsoft.Playwright.Core.AssertionsBase.ExpectImplAsync(String expression, ExpectedTextValue textValue, Object expected, String message, FrameExpectOptions options) in /_/src/Playwright/Core/AssertionsBase.cs:line 56
+   at OAS.E2E.Tests.BookingTests.TC22_ConcurrentBookingOfSameSlotRejected() in /work/tests/OAS.E2E/Tests/BookingTests.cs:line 52
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.BlockUntilCompleted()
+   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await[TResult](Func`1 invoke)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.BeforeAndAfterTestCommand.<>c__DisplayClass1_0.<Execute>b__0()
+   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)
+
+  Standard Output Messages:
+ SCREENSHOT: /work/reports/kan-17-fault-injected/artifacts/TC22_ConcurrentBookingOfSameSlotRejected.png
+ TRACE: /work/reports/kan-17-fault-injected/artifacts/TC22_ConcurrentBookingOfSameSlotRejected.trace.zip
+ URL AT FAILURE: http://app:3000/confirm?slotId=p-1_2026-12-13_0900
+
+
+SCREENSHOT: /work/reports/kan-17-fault-injected/artifacts/TC23_DirectConfirmOfBookedSlotRejected.png
+TRACE: /work/reports/kan-17-fault-injected/artifacts/TC23_DirectConfirmOfBookedSlotRejected.trace.zip
+URL AT FAILURE: http://app:3000/confirm?slotId=p-1_2026-12-13_0900
+
+NUnit Adapter 4.6.0.0: Test execution complete
+  Failed TC23_DirectConfirmOfBookedSlotRejected [6 s]
+  Error Message:
+   Microsoft.Playwright.PlaywrightException : Locator expected to contain text 'This slot is no longer available'
+But was: '<element(s) not found>' 
+Call log:
+  -   - LocatorAssertions.ToContainTextAsync with timeout 5000ms
+  -   - waiting for GetByRole(AriaRole.Alert)
+  Stack Trace:
+     at Microsoft.Playwright.Core.AssertionsBase.ExpectImplAsync(String expression, FrameExpectOptions expectOptions, Object expected, String message) in /_/src/Playwright/Core/AssertionsBase.cs:line 86
+   at Microsoft.Playwright.Core.AssertionsBase.ExpectImplAsync(String expression, ExpectedTextValue[] expectedText, Object expected, String message, FrameExpectOptions options) in /_/src/Playwright/Core/AssertionsBase.cs:line 64
+   at Microsoft.Playwright.Core.AssertionsBase.ExpectImplAsync(String expression, ExpectedTextValue textValue, Object expected, String message, FrameExpectOptions options) in /_/src/Playwright/Core/AssertionsBase.cs:line 56
+   at OAS.E2E.Tests.BookingTests.TC23_DirectConfirmOfBookedSlotRejected() in /work/tests/OAS.E2E/Tests/BookingTests.cs:line 69
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.BlockUntilCompleted()
+   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await[TResult](Func`1 invoke)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.BeforeAndAfterTestCommand.<>c__DisplayClass1_0.<Execute>b__0()
+   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)
+
+  Standard Output Messages:
+ SCREENSHOT: /work/reports/kan-17-fault-injected/artifacts/TC23_DirectConfirmOfBookedSlotRejected.png
+ TRACE: /work/reports/kan-17-fault-injected/artifacts/TC23_DirectConfirmOfBookedSlotRejected.trace.zip
+ URL AT FAILURE: http://app:3000/confirm?slotId=p-1_2026-12-13_0900
+
+
+Results File: /work/reports/kan-17-fault-injected/results.trx
+Html test results file : /work/reports/kan-17-fault-injected/report.html
+
+Test Run Failed.
+Total tests: 2
+     Failed: 2
+ Total time: 16.1543 Seconds

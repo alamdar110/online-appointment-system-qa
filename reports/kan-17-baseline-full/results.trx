@@ -1,0 +1,267 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="52fadad1-bbe4-4eea-8aeb-896ae1a62060" name="@1f6af94802d1 2026-12-12 17:01:16" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-12T17:01:16.3254475+05:00" queuing="2026-12-12T17:01:16.3254475+05:00" start="2026-12-12T17:01:12.2524154+05:00" finish="2026-12-12T17:01:40.3649493+05:00" />
+  <TestSettings name="default" id="c65d29e9-33ed-46b7-bb08-d2ed567e51b8">
+    <Deployment runDeploymentRoot="_1f6af94802d1_2026-12-12_17_01_16" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="058fbd5f-9982-4796-bfc2-755c88d5141a" testId="00b4955f-ec0b-2166-54ba-3d4f8f434e1d" testName="TC09_DoctorLandsOnMySchedule" computerName="1f6af94802d1" duration="00:00:00.5268030" startTime="2026-12-12T17:01:36.2227098+05:00" endTime="2026-12-12T17:01:36.7495124+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="058fbd5f-9982-4796-bfc2-755c88d5141a" />
+    <UnitTestResult executionId="5c886368-5e33-4ab1-9765-3d2304aee934" testId="6a990e19-9aaa-5090-20b7-0fb3c272392f" testName="TC37_DoctorAddsSlotVisibleToPatients" computerName="1f6af94802d1" duration="00:00:00.8551540" startTime="2026-12-12T17:01:33.0884012+05:00" endTime="2026-12-12T17:01:33.9435553+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5c886368-5e33-4ab1-9765-3d2304aee934" />
+    <UnitTestResult executionId="88fe4443-15f7-4f97-b995-6e2833a29790" testId="27b111df-ec05-aef8-1266-8247875eb6fb" testName="TC17_SearchForPastDateRejected" computerName="1f6af94802d1" duration="00:00:00.4083650" startTime="2026-12-12T17:01:35.8136641+05:00" endTime="2026-12-12T17:01:36.2220286+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="88fe4443-15f7-4f97-b995-6e2833a29790" />
+    <UnitTestResult executionId="3d1c550c-864d-4edd-9495-c4513d23343a" testId="b441bfc1-0eaa-662a-aa0a-faca94ca71b7" testName="TC28_MyAppointmentsShowsDetailsAndStatuses" computerName="1f6af94802d1" duration="00:00:00.5411410" startTime="2026-12-12T17:01:26.7396384+05:00" endTime="2026-12-12T17:01:27.2807792+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3d1c550c-864d-4edd-9495-c4513d23343a" />
+    <UnitTestResult executionId="6bd023f3-57f1-4d90-a03e-f2a211b02ca8" testId="cd52851f-4606-cf5a-84d4-e5b8edc891a0" testName="TC06_NewPatientRegistersAndSignsIn" computerName="1f6af94802d1" duration="00:00:00.6588310" startTime="2026-12-12T17:01:19.1237991+05:00" endTime="2026-12-12T17:01:19.7826295+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6bd023f3-57f1-4d90-a03e-f2a211b02ca8" />
+    <UnitTestResult executionId="22204cf7-04b9-417e-9ac8-dfb5b49eff85" testId="d6594a4d-f061-fd81-e350-ea9498733f28" testName="TC19_BookedSlotHiddenFromOtherPatients" computerName="1f6af94802d1" duration="00:00:00.4470110" startTime="2026-12-12T17:01:38.8978569+05:00" endTime="2026-12-12T17:01:39.3448676+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="22204cf7-04b9-417e-9ac8-dfb5b49eff85" />
+    <UnitTestResult executionId="5d5e746b-f2da-4187-98db-676e11a205a8" testId="d8030e93-b5af-939f-f808-80dd55cd4c77" testName="TC32_CancelJustOverTwoHourCutoffAllowed" computerName="1f6af94802d1" duration="00:00:00.6221560" startTime="2026-12-12T17:01:29.6507577+05:00" endTime="2026-12-12T17:01:30.2729133+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5d5e746b-f2da-4187-98db-676e11a205a8" />
+    <UnitTestResult executionId="ac7ae3e8-fa90-4b10-9cdc-7642bf252d93" testId="fa739faf-8185-d38f-3b00-a26bdea6baae" testName="TC21_PatientBooksOpenSlotAndSeesConfirmation" computerName="1f6af94802d1" duration="00:00:01.1977510" startTime="2026-12-12T17:01:21.2157586+05:00" endTime="2026-12-12T17:01:22.4135085+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ac7ae3e8-fa90-4b10-9cdc-7642bf252d93" />
+    <UnitTestResult executionId="f40cab14-b21c-4daf-8d54-8338d62e9e5c" testId="a9f18a2b-7a7f-1efc-dee0-535551002e79" testName="TC38_DuplicateSlotRejected" computerName="1f6af94802d1" duration="00:00:00.5077509" startTime="2026-12-12T17:01:33.9436687+05:00" endTime="2026-12-12T17:01:34.4514192+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f40cab14-b21c-4daf-8d54-8338d62e9e5c" />
+    <UnitTestResult executionId="f75c5887-716f-4f29-8f2c-38ae8f5ffa2d" testId="059f61dc-4b0a-5605-5333-9f3376f8608e" testName="TC07_RegistrationWithExistingEmailRejected" computerName="1f6af94802d1" duration="00:00:00.4018370" startTime="2026-12-12T17:01:19.7827052+05:00" endTime="2026-12-12T17:01:20.1845410+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f75c5887-716f-4f29-8f2c-38ae8f5ffa2d" />
+    <UnitTestResult executionId="a2f58189-776c-4bb8-9cf0-0effcc00577b" testId="583935cd-6668-4172-df4c-6fa744cc38d6" testName="TC26_ReasonOf201CharsRejected" computerName="1f6af94802d1" duration="00:00:00.5592640" startTime="2026-12-12T17:01:25.0628442+05:00" endTime="2026-12-12T17:01:25.6221077+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a2f58189-776c-4bb8-9cf0-0effcc00577b" />
+    <UnitTestResult executionId="6e21b8d4-b997-4bf9-a1fa-7af74d043602" testId="dc91b342-1db5-272b-5b2f-5dff3256d326" testName="TC25_ReasonOf200CharsAccepted" computerName="1f6af94802d1" duration="00:00:00.5747080" startTime="2026-12-12T17:01:24.4880351+05:00" endTime="2026-12-12T17:01:25.0627422+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6e21b8d4-b997-4bf9-a1fa-7af74d043602" />
+    <UnitTestResult executionId="67662af1-49d4-41a2-977d-1633423e6609" testId="f5fec2ab-64cc-8514-d8d8-500632363bd0" testName="TC16_SearchBeyondWindowShowsNoResults" computerName="1f6af94802d1" duration="00:00:00.4279610" startTime="2026-12-12T17:01:35.3855228+05:00" endTime="2026-12-12T17:01:35.8134832+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="67662af1-49d4-41a2-977d-1633423e6609" />
+    <UnitTestResult executionId="70699f6d-9a26-4d11-99ad-4b557fd658c1" testId="fff312d9-24ae-cdab-9b81-fa2b68849268" testName="TC22_ConcurrentBookingOfSameSlotRejected" computerName="1f6af94802d1" duration="00:00:00.7671580" startTime="2026-12-12T17:01:22.4144049+05:00" endTime="2026-12-12T17:01:23.1815622+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="70699f6d-9a26-4d11-99ad-4b557fd658c1" />
+    <UnitTestResult executionId="fe6a17b5-cdca-43c9-ae0e-7cac53bf5d30" testId="505faab3-d5b3-07a4-ea3c-d337abe5c5bd" testName="TC40_AdminFiltersByStatus" computerName="1f6af94802d1" duration="00:00:00.7006680" startTime="2026-12-12T17:01:15.6860624+05:00" endTime="2026-12-12T17:01:16.3867311+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fe6a17b5-cdca-43c9-ae0e-7cac53bf5d30" />
+    <UnitTestResult executionId="69d54aa7-e501-4636-a61d-fc6dea64d36e" testId="dc983c62-a672-c046-34c5-43ea8a44060e" testName="TC01_PatientSignsInWithValidCredentials" computerName="1f6af94802d1" duration="00:00:00.5125080" startTime="2026-12-12T17:01:16.3913081+05:00" endTime="2026-12-12T17:01:16.9038155+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="69d54aa7-e501-4636-a61d-fc6dea64d36e" />
+    <UnitTestResult executionId="5520bc9a-2491-42f9-a666-bb7e6d899e33" testId="0b44db44-4984-62d0-b1ec-57b27a72cb9f" testName="TC03_SignInWithEmptyFieldsShowsValidation" computerName="1f6af94802d1" duration="00:00:00.3533890" startTime="2026-12-12T17:01:17.3338492+05:00" endTime="2026-12-12T17:01:17.6872369+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5520bc9a-2491-42f9-a666-bb7e6d899e33" />
+    <UnitTestResult executionId="19d34816-037c-4d8d-952f-aa8997d851cc" testId="f3dde6d9-6ea1-a94e-a98d-4e92f1cc1d9d" testName="TC30_PastAppointmentShowsAsCompleted" computerName="1f6af94802d1" duration="00:00:00.5722969" startTime="2026-12-12T17:01:27.8281539+05:00" endTime="2026-12-12T17:01:28.4004510+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="19d34816-037c-4d8d-952f-aa8997d851cc" />
+    <UnitTestResult executionId="fab349bf-9e73-4a0f-97ed-fa9430409c71" testId="2c09e746-b78a-dc5a-d0e1-79c506a9c2a1" testName="TC34_CancelNinetyMinutesBeforeBlocked" computerName="1f6af94802d1" duration="00:00:00.6728220" startTime="2026-12-12T17:01:31.2501001+05:00" endTime="2026-12-12T17:01:31.9229216+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fab349bf-9e73-4a0f-97ed-fa9430409c71" />
+    <UnitTestResult executionId="cd952152-0652-4354-9009-1d2ecf67e6d3" testId="1a63581e-7c85-0102-0c19-cd21d28e478a" testName="TC31_CancelMoreThanTwoHoursAhead" computerName="1f6af94802d1" duration="00:00:00.5519740" startTime="2026-12-12T17:01:28.4009272+05:00" endTime="2026-12-12T17:01:29.6506519+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cd952152-0652-4354-9009-1d2ecf67e6d3" />
+    <UnitTestResult executionId="2570168d-ff8e-4ed4-b138-89dc20f71429" testId="d1025285-307f-86cb-0d06-d8f4b39b1275" testName="TC04_SignOutEndsSession" computerName="1f6af94802d1" duration="00:00:00.8752100" startTime="2026-12-12T17:01:17.6873612+05:00" endTime="2026-12-12T17:01:18.5625703+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2570168d-ff8e-4ed4-b138-89dc20f71429" />
+    <UnitTestResult executionId="12353467-4e74-477f-bc02-74da584288c4" testId="8d8f79ef-5083-e4fc-2f9e-ccdffc21bde9" testName="TC11_AnonymousUserRedirectedAndReturned" computerName="1f6af94802d1" duration="00:00:00.3311480" startTime="2026-12-12T17:01:37.0768866+05:00" endTime="2026-12-12T17:01:37.4080341+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="12353467-4e74-477f-bc02-74da584288c4" />
+    <UnitTestResult executionId="f168e989-40df-4cac-af4a-21f42ea0371b" testId="23fefd04-ed6d-1f33-3e55-0391b6257d10" testName="TC08_PasswordShorterThan8CharsRejected" computerName="1f6af94802d1" duration="00:00:01.0300530" startTime="2026-12-12T17:01:20.1846740+05:00" endTime="2026-12-12T17:01:21.2147256+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f168e989-40df-4cac-af4a-21f42ea0371b" />
+    <UnitTestResult executionId="21c61ade-d4a8-4888-b05a-a35d730d079d" testId="af90fe75-d80a-2706-e003-c6bc9fb4531a" testName="TC39_AdminSeesAllAppointmentsAndCounts" computerName="1f6af94802d1" duration="00:00:02.1641190" startTime="2026-12-12T17:01:13.5172815+05:00" endTime="2026-12-12T17:01:15.6810745+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="21c61ade-d4a8-4888-b05a-a35d730d079d" />
+    <UnitTestResult executionId="a64a11af-8f5b-42c0-9651-5b3d1303dbd1" testId="e8cf36af-2cb2-7a84-a814-e2b240c3695e" testName="TC18_OpenSlotsListedInTimeOrder" computerName="1f6af94802d1" duration="00:00:00.5776510" startTime="2026-12-12T17:01:38.3201340+05:00" endTime="2026-12-12T17:01:38.8977847+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a64a11af-8f5b-42c0-9651-5b3d1303dbd1" />
+    <UnitTestResult executionId="65deb09d-a383-420f-a2c1-f9bb02cc00e4" testId="bf7f1eda-e018-8970-1994-d7a0c266061f" testName="TC15_SearchOnLastDayOfBookingWindow" computerName="1f6af94802d1" duration="00:00:00.4429950" startTime="2026-12-12T17:01:34.9423830+05:00" endTime="2026-12-12T17:01:35.3853781+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="65deb09d-a383-420f-a2c1-f9bb02cc00e4" />
+    <UnitTestResult executionId="85f12ffa-d20b-4689-acaa-4a2f9829c559" testId="4f674b1c-3dac-4bd5-208b-6551fd40ae5d" testName="TC02_SignInRejectedWithWrongPassword" computerName="1f6af94802d1" duration="00:00:00.4298310" startTime="2026-12-12T17:01:16.9039108+05:00" endTime="2026-12-12T17:01:17.3337404+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="85f12ffa-d20b-4689-acaa-4a2f9829c559" />
+    <UnitTestResult executionId="d16ec2ee-ef64-44f4-8463-8c3e8b2a5d45" testId="1ca28052-ceaa-8fbc-286d-e0bab8aa2a9b" testName="TC33_CancelledSlotBecomesAvailableAgain" computerName="1f6af94802d1" duration="00:00:00.9769780" startTime="2026-12-12T17:01:30.2730186+05:00" endTime="2026-12-12T17:01:31.2499961+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d16ec2ee-ef64-44f4-8463-8c3e8b2a5d45" />
+    <UnitTestResult executionId="058fcea7-8d0a-4ecc-ba54-0cf19d49b134" testId="b67b770d-ae9e-22c3-49bc-1aca6227c038" testName="TC24_PatientCannotDoubleBookSameTime" computerName="1f6af94802d1" duration="00:00:00.6602160" startTime="2026-12-12T17:01:23.8277406+05:00" endTime="2026-12-12T17:01:24.4879571+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="058fcea7-8d0a-4ecc-ba54-0cf19d49b134" />
+    <UnitTestResult executionId="1eeb28f2-d8a4-40eb-92d6-4a59420a6825" testId="7d2ad9e2-ecef-08fc-432b-b0995443249d" testName="TC05_SessionCookieIsHttpOnlyAndClearedOnSignOut" computerName="1f6af94802d1" duration="00:00:00.5610180" startTime="2026-12-12T17:01:18.5626502+05:00" endTime="2026-12-12T17:01:19.1236675+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1eeb28f2-d8a4-40eb-92d6-4a59420a6825" />
+    <UnitTestResult executionId="1204b8af-ed9b-485e-bda9-dadd5c4f767d" testId="50cfb6b8-940c-cbf1-10cd-6d5bf5ad2a60" testName="TC35_CancelJustUnderTwoHourCutoffBlocked" computerName="1f6af94802d1" duration="00:00:00.7014280" startTime="2026-12-12T17:01:31.9230257+05:00" endTime="2026-12-12T17:01:32.6244530+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1204b8af-ed9b-485e-bda9-dadd5c4f767d" />
+    <UnitTestResult executionId="a9d374fb-a03e-45ab-b032-a653cf9657f3" testId="40f4aaf1-df59-877f-3221-fe6900b571a0" testName="TC27_BookingFlowCompletableWithKeyboardOnly" computerName="1f6af94802d1" duration="00:00:01.1168640" startTime="2026-12-12T17:01:25.6222092+05:00" endTime="2026-12-12T17:01:26.7390727+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a9d374fb-a03e-45ab-b032-a653cf9657f3" />
+    <UnitTestResult executionId="2e356602-8eb6-40bb-80bc-04d672c667f1" testId="f95bbec6-bae7-b284-0b2e-58099ea02567" testName="TC23_DirectConfirmOfBookedSlotRejected" computerName="1f6af94802d1" duration="00:00:00.6459750" startTime="2026-12-12T17:01:23.1816688+05:00" endTime="2026-12-12T17:01:23.8276430+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2e356602-8eb6-40bb-80bc-04d672c667f1" />
+    <UnitTestResult executionId="9a51afb6-c19a-4cc5-8cdf-a5d5ac54f78b" testId="289ecba7-fd1f-6918-3c10-b9b350ca8865" testName="TC20_SlotsThatAlreadyStartedAreHiddenToday" computerName="1f6af94802d1" duration="00:00:00.9217840" startTime="2026-12-12T17:01:39.3450486+05:00" endTime="2026-12-12T17:01:40.2668324+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9a51afb6-c19a-4cc5-8cdf-a5d5ac54f78b" />
+    <UnitTestResult executionId="d511a3d9-3440-4b82-bc37-50952ad2a53e" testId="84ef116f-71c9-872b-34d5-7e75ff7744bf" testName="TC14_SearchBySpecialtyReturnsOnlyMatchingDoctors" computerName="1f6af94802d1" duration="00:00:00.4902650" startTime="2026-12-12T17:01:34.4520330+05:00" endTime="2026-12-12T17:01:34.9422978+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d511a3d9-3440-4b82-bc37-50952ad2a53e" />
+    <UnitTestResult executionId="03b99ad3-3581-417b-ae2b-58c73e6a6c6f" testId="ed5d90ab-c432-9506-dcb8-580716b70384" testName="TC10_AdminLandsOnAdminDashboard" computerName="1f6af94802d1" duration="00:00:00.3271500" startTime="2026-12-12T17:01:36.7495852+05:00" endTime="2026-12-12T17:01:37.0767347+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="03b99ad3-3581-417b-ae2b-58c73e6a6c6f" />
+    <UnitTestResult executionId="ed97d9f8-41f6-4ade-8cf2-a6fa9f9f01de" testId="9f51a370-1036-9691-387e-f5f7053a144e" testName="TC29_NoAppointmentsShowsEmptyState" computerName="1f6af94802d1" duration="00:00:00.5471140" startTime="2026-12-12T17:01:27.2808742+05:00" endTime="2026-12-12T17:01:27.8279873+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ed97d9f8-41f6-4ade-8cf2-a6fa9f9f01de" />
+    <UnitTestResult executionId="c5976de3-6407-4882-a61e-cd659abb37ec" testId="3ac42726-bce1-3978-a594-62abc69d1629" testName="TC13_PatientCannotOpenDoctorSchedule" computerName="1f6af94802d1" duration="00:00:00.4935770" startTime="2026-12-12T17:01:37.8260476+05:00" endTime="2026-12-12T17:01:38.3196244+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c5976de3-6407-4882-a61e-cd659abb37ec" />
+    <UnitTestResult executionId="3b94037f-4366-454b-9b27-b158d6f9e332" testId="fa43d09f-55f2-6f51-7764-765e729fc434" testName="TC12_PatientCannotOpenAdminDashboard" computerName="1f6af94802d1" duration="00:00:00.4178140" startTime="2026-12-12T17:01:37.4081284+05:00" endTime="2026-12-12T17:01:37.8259413+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3b94037f-4366-454b-9b27-b158d6f9e332" />
+    <UnitTestResult executionId="1df751cf-1c6b-406c-88ce-4aa9ce88dd9e" testId="c5bb00e0-eb0c-a365-ec96-e4cadc072f12" testName="TC36_DoctorSeesOwnBookingsOnly" computerName="1f6af94802d1" duration="00:00:00.4629100" startTime="2026-12-12T17:01:32.6253674+05:00" endTime="2026-12-12T17:01:33.0882766+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1df751cf-1c6b-406c-88ce-4aa9ce88dd9e" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="TC37_DoctorAddsSlotVisibleToPatients" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="6a990e19-9aaa-5090-20b7-0fb3c272392f">
+      <Execution id="5c886368-5e33-4ab1-9765-3d2304aee934" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.DoctorScheduleTests" name="TC37_DoctorAddsSlotVisibleToPatients" />
+    </UnitTest>
+    <UnitTest name="TC31_CancelMoreThanTwoHoursAhead" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="1a63581e-7c85-0102-0c19-cd21d28e478a">
+      <Execution id="cd952152-0652-4354-9009-1d2ecf67e6d3" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.CancellationTests" name="TC31_CancelMoreThanTwoHoursAhead" />
+    </UnitTest>
+    <UnitTest name="TC18_OpenSlotsListedInTimeOrder" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="e8cf36af-2cb2-7a84-a814-e2b240c3695e">
+      <Execution id="a64a11af-8f5b-42c0-9651-5b3d1303dbd1" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.SlotViewingTests" name="TC18_OpenSlotsListedInTimeOrder" />
+    </UnitTest>
+    <UnitTest name="TC21_PatientBooksOpenSlotAndSeesConfirmation" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="fa739faf-8185-d38f-3b00-a26bdea6baae">
+      <Execution id="ac7ae3e8-fa90-4b10-9cdc-7642bf252d93" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.BookingTests" name="TC21_PatientBooksOpenSlotAndSeesConfirmation" />
+    </UnitTest>
+    <UnitTest name="TC39_AdminSeesAllAppointmentsAndCounts" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="af90fe75-d80a-2706-e003-c6bc9fb4531a">
+      <Execution id="21c61ade-d4a8-4888-b05a-a35d730d079d" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.AdminDashboardTests" name="TC39_AdminSeesAllAppointmentsAndCounts" />
+    </UnitTest>
+    <UnitTest name="TC40_AdminFiltersByStatus" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="505faab3-d5b3-07a4-ea3c-d337abe5c5bd">
+      <Execution id="fe6a17b5-cdca-43c9-ae0e-7cac53bf5d30" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.AdminDashboardTests" name="TC40_AdminFiltersByStatus" />
+    </UnitTest>
+    <UnitTest name="TC26_ReasonOf201CharsRejected" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="583935cd-6668-4172-df4c-6fa744cc38d6">
+      <Execution id="a2f58189-776c-4bb8-9cf0-0effcc00577b" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.BookingTests" name="TC26_ReasonOf201CharsRejected" />
+    </UnitTest>
+    <UnitTest name="TC30_PastAppointmentShowsAsCompleted" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="f3dde6d9-6ea1-a94e-a98d-4e92f1cc1d9d">
+      <Execution id="19d34816-037c-4d8d-952f-aa8997d851cc" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.CancellationTests" name="TC30_PastAppointmentShowsAsCompleted" />
+    </UnitTest>
+    <UnitTest name="TC34_CancelNinetyMinutesBeforeBlocked" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="2c09e746-b78a-dc5a-d0e1-79c506a9c2a1">
+      <Execution id="fab349bf-9e73-4a0f-97ed-fa9430409c71" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.CancellationTests" name="TC34_CancelNinetyMinutesBeforeBlocked" />
+    </UnitTest>
+    <UnitTest name="TC28_MyAppointmentsShowsDetailsAndStatuses" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="b441bfc1-0eaa-662a-aa0a-faca94ca71b7">
+      <Execution id="3d1c550c-864d-4edd-9495-c4513d23343a" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.CancellationTests" name="TC28_MyAppointmentsShowsDetailsAndStatuses" />
+    </UnitTest>
+    <UnitTest name="TC25_ReasonOf200CharsAccepted" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="dc91b342-1db5-272b-5b2f-5dff3256d326">
+      <Execution id="6e21b8d4-b997-4bf9-a1fa-7af74d043602" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.BookingTests" name="TC25_ReasonOf200CharsAccepted" />
+    </UnitTest>
+    <UnitTest name="TC35_CancelJustUnderTwoHourCutoffBlocked" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="50cfb6b8-940c-cbf1-10cd-6d5bf5ad2a60">
+      <Execution id="1204b8af-ed9b-485e-bda9-dadd5c4f767d" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.CancellationTests" name="TC35_CancelJustUnderTwoHourCutoffBlocked" />
+    </UnitTest>
+    <UnitTest name="TC06_NewPatientRegistersAndSignsIn" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="cd52851f-4606-cf5a-84d4-e5b8edc891a0">
+      <Execution id="6bd023f3-57f1-4d90-a03e-f2a211b02ca8" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.AuthenticationTests" name="TC06_NewPatientRegistersAndSignsIn" />
+    </UnitTest>
+    <UnitTest name="TC33_CancelledSlotBecomesAvailableAgain" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="1ca28052-ceaa-8fbc-286d-e0bab8aa2a9b">
+      <Execution id="d16ec2ee-ef64-44f4-8463-8c3e8b2a5d45" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.CancellationTests" name="TC33_CancelledSlotBecomesAvailableAgain" />
+    </UnitTest>
+    <UnitTest name="TC36_DoctorSeesOwnBookingsOnly" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="c5bb00e0-eb0c-a365-ec96-e4cadc072f12">
+      <Execution id="1df751cf-1c6b-406c-88ce-4aa9ce88dd9e" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.DoctorScheduleTests" name="TC36_DoctorSeesOwnBookingsOnly" />
+    </UnitTest>
+    <UnitTest name="TC01_PatientSignsInWithValidCredentials" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="dc983c62-a672-c046-34c5-43ea8a44060e">
+      <Execution id="69d54aa7-e501-4636-a61d-fc6dea64d36e" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.AuthenticationTests" name="TC01_PatientSignsInWithValidCredentials" />
+    </UnitTest>
+    <UnitTest name="TC13_PatientCannotOpenDoctorSchedule" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="3ac42726-bce1-3978-a594-62abc69d1629">
+      <Execution id="c5976de3-6407-4882-a61e-cd659abb37ec" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.RoleAccessTests" name="TC13_PatientCannotOpenDoctorSchedule" />
+    </UnitTest>
+    <UnitTest name="TC08_PasswordShorterThan8CharsRejected" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="23fefd04-ed6d-1f33-3e55-0391b6257d10">
+      <Execution id="f168e989-40df-4cac-af4a-21f42ea0371b" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.AuthenticationTests" name="TC08_PasswordShorterThan8CharsRejected" />
+    </UnitTest>
+    <UnitTest name="TC22_ConcurrentBookingOfSameSlotRejected" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="fff312d9-24ae-cdab-9b81-fa2b68849268">
+      <Execution id="70699f6d-9a26-4d11-99ad-4b557fd658c1" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.BookingTests" name="TC22_ConcurrentBookingOfSameSlotRejected" />
+    </UnitTest>
+    <UnitTest name="TC19_BookedSlotHiddenFromOtherPatients" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="d6594a4d-f061-fd81-e350-ea9498733f28">
+      <Execution id="22204cf7-04b9-417e-9ac8-dfb5b49eff85" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.SlotViewingTests" name="TC19_BookedSlotHiddenFromOtherPatients" />
+    </UnitTest>
+    <UnitTest name="TC16_SearchBeyondWindowShowsNoResults" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="f5fec2ab-64cc-8514-d8d8-500632363bd0">
+      <Execution id="67662af1-49d4-41a2-977d-1633423e6609" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.DoctorSearchTests" name="TC16_SearchBeyondWindowShowsNoResults" />
+    </UnitTest>
+    <UnitTest name="TC03_SignInWithEmptyFieldsShowsValidation" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="0b44db44-4984-62d0-b1ec-57b27a72cb9f">
+      <Execution id="5520bc9a-2491-42f9-a666-bb7e6d899e33" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.AuthenticationTests" name="TC03_SignInWithEmptyFieldsShowsValidation" />
+    </UnitTest>
+    <UnitTest name="TC12_PatientCannotOpenAdminDashboard" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="fa43d09f-55f2-6f51-7764-765e729fc434">
+      <Execution id="3b94037f-4366-454b-9b27-b158d6f9e332" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.RoleAccessTests" name="TC12_PatientCannotOpenAdminDashboard" />
+    </UnitTest>
+    <UnitTest name="TC11_AnonymousUserRedirectedAndReturned" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="8d8f79ef-5083-e4fc-2f9e-ccdffc21bde9">
+      <Execution id="12353467-4e74-477f-bc02-74da584288c4" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.RoleAccessTests" name="TC11_AnonymousUserRedirectedAndReturned" />
+    </UnitTest>
+    <UnitTest name="TC14_SearchBySpecialtyReturnsOnlyMatchingDoctors" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="84ef116f-71c9-872b-34d5-7e75ff7744bf">
+      <Execution id="d511a3d9-3440-4b82-bc37-50952ad2a53e" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.DoctorSearchTests" name="TC14_SearchBySpecialtyReturnsOnlyMatchingDoctors" />
+    </UnitTest>
+    <UnitTest name="TC05_SessionCookieIsHttpOnlyAndClearedOnSignOut" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="7d2ad9e2-ecef-08fc-432b-b0995443249d">
+      <Execution id="1eeb28f2-d8a4-40eb-92d6-4a59420a6825" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.AuthenticationTests" name="TC05_SessionCookieIsHttpOnlyAndClearedOnSignOut" />
+    </UnitTest>
+    <UnitTest name="TC29_NoAppointmentsShowsEmptyState" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="9f51a370-1036-9691-387e-f5f7053a144e">
+      <Execution id="ed97d9f8-41f6-4ade-8cf2-a6fa9f9f01de" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.CancellationTests" name="TC29_NoAppointmentsShowsEmptyState" />
+    </UnitTest>
+    <UnitTest name="TC38_DuplicateSlotRejected" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="a9f18a2b-7a7f-1efc-dee0-535551002e79">
+      <Execution id="f40cab14-b21c-4daf-8d54-8338d62e9e5c" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.DoctorScheduleTests" name="TC38_DuplicateSlotRejected" />
+    </UnitTest>
+    <UnitTest name="TC02_SignInRejectedWithWrongPassword" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="4f674b1c-3dac-4bd5-208b-6551fd40ae5d">
+      <Execution id="85f12ffa-d20b-4689-acaa-4a2f9829c559" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.AuthenticationTests" name="TC02_SignInRejectedWithWrongPassword" />
+    </UnitTest>
+    <UnitTest name="TC24_PatientCannotDoubleBookSameTime" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="b67b770d-ae9e-22c3-49bc-1aca6227c038">
+      <Execution id="058fcea7-8d0a-4ecc-ba54-0cf19d49b134" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.BookingTests" name="TC24_PatientCannotDoubleBookSameTime" />
+    </UnitTest>
+    <UnitTest name="TC15_SearchOnLastDayOfBookingWindow" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="bf7f1eda-e018-8970-1994-d7a0c266061f">
+      <Execution id="65deb09d-a383-420f-a2c1-f9bb02cc00e4" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.DoctorSearchTests" name="TC15_SearchOnLastDayOfBookingWindow" />
+    </UnitTest>
+    <UnitTest name="TC20_SlotsThatAlreadyStartedAreHiddenToday" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="289ecba7-fd1f-6918-3c10-b9b350ca8865">
+      <Execution id="9a51afb6-c19a-4cc5-8cdf-a5d5ac54f78b" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.SlotViewingTests" name="TC20_SlotsThatAlreadyStartedAreHiddenToday" />
+    </UnitTest>
+    <UnitTest name="TC09_DoctorLandsOnMySchedule" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="00b4955f-ec0b-2166-54ba-3d4f8f434e1d">
+      <Execution id="058fbd5f-9982-4796-bfc2-755c88d5141a" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.RoleAccessTests" name="TC09_DoctorLandsOnMySchedule" />
+    </UnitTest>
+    <UnitTest name="TC17_SearchForPastDateRejected" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="27b111df-ec05-aef8-1266-8247875eb6fb">
+      <Execution id="88fe4443-15f7-4f97-b995-6e2833a29790" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.DoctorSearchTests" name="TC17_SearchForPastDateRejected" />
+    </UnitTest>
+    <UnitTest name="TC23_DirectConfirmOfBookedSlotRejected" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="f95bbec6-bae7-b284-0b2e-58099ea02567">
+      <Execution id="2e356602-8eb6-40bb-80bc-04d672c667f1" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.BookingTests" name="TC23_DirectConfirmOfBookedSlotRejected" />
+    </UnitTest>
+    <UnitTest name="TC32_CancelJustOverTwoHourCutoffAllowed" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="d8030e93-b5af-939f-f808-80dd55cd4c77">
+      <Execution id="5d5e746b-f2da-4187-98db-676e11a205a8" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.CancellationTests" name="TC32_CancelJustOverTwoHourCutoffAllowed" />
+    </UnitTest>
+    <UnitTest name="TC07_RegistrationWithExistingEmailRejected" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="059f61dc-4b0a-5605-5333-9f3376f8608e">
+      <Execution id="f75c5887-716f-4f29-8f2c-38ae8f5ffa2d" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.AuthenticationTests" name="TC07_RegistrationWithExistingEmailRejected" />
+    </UnitTest>
+    <UnitTest name="TC04_SignOutEndsSession" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="d1025285-307f-86cb-0d06-d8f4b39b1275">
+      <Execution id="2570168d-ff8e-4ed4-b138-89dc20f71429" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.AuthenticationTests" name="TC04_SignOutEndsSession" />
+    </UnitTest>
+    <UnitTest name="TC10_AdminLandsOnAdminDashboard" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="ed5d90ab-c432-9506-dcb8-580716b70384">
+      <Execution id="03b99ad3-3581-417b-ae2b-58c73e6a6c6f" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.RoleAccessTests" name="TC10_AdminLandsOnAdminDashboard" />
+    </UnitTest>
+    <UnitTest name="TC27_BookingFlowCompletableWithKeyboardOnly" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="40f4aaf1-df59-877f-3221-fe6900b571a0">
+      <Execution id="a9d374fb-a03e-45ab-b032-a653cf9657f3" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.BookingTests" name="TC27_BookingFlowCompletableWithKeyboardOnly" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="00b4955f-ec0b-2166-54ba-3d4f8f434e1d" executionId="058fbd5f-9982-4796-bfc2-755c88d5141a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6a990e19-9aaa-5090-20b7-0fb3c272392f" executionId="5c886368-5e33-4ab1-9765-3d2304aee934" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="27b111df-ec05-aef8-1266-8247875eb6fb" executionId="88fe4443-15f7-4f97-b995-6e2833a29790" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b441bfc1-0eaa-662a-aa0a-faca94ca71b7" executionId="3d1c550c-864d-4edd-9495-c4513d23343a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cd52851f-4606-cf5a-84d4-e5b8edc891a0" executionId="6bd023f3-57f1-4d90-a03e-f2a211b02ca8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d6594a4d-f061-fd81-e350-ea9498733f28" executionId="22204cf7-04b9-417e-9ac8-dfb5b49eff85" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d8030e93-b5af-939f-f808-80dd55cd4c77" executionId="5d5e746b-f2da-4187-98db-676e11a205a8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fa739faf-8185-d38f-3b00-a26bdea6baae" executionId="ac7ae3e8-fa90-4b10-9cdc-7642bf252d93" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a9f18a2b-7a7f-1efc-dee0-535551002e79" executionId="f40cab14-b21c-4daf-8d54-8338d62e9e5c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="059f61dc-4b0a-5605-5333-9f3376f8608e" executionId="f75c5887-716f-4f29-8f2c-38ae8f5ffa2d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="583935cd-6668-4172-df4c-6fa744cc38d6" executionId="a2f58189-776c-4bb8-9cf0-0effcc00577b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dc91b342-1db5-272b-5b2f-5dff3256d326" executionId="6e21b8d4-b997-4bf9-a1fa-7af74d043602" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f5fec2ab-64cc-8514-d8d8-500632363bd0" executionId="67662af1-49d4-41a2-977d-1633423e6609" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fff312d9-24ae-cdab-9b81-fa2b68849268" executionId="70699f6d-9a26-4d11-99ad-4b557fd658c1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="505faab3-d5b3-07a4-ea3c-d337abe5c5bd" executionId="fe6a17b5-cdca-43c9-ae0e-7cac53bf5d30" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dc983c62-a672-c046-34c5-43ea8a44060e" executionId="69d54aa7-e501-4636-a61d-fc6dea64d36e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0b44db44-4984-62d0-b1ec-57b27a72cb9f" executionId="5520bc9a-2491-42f9-a666-bb7e6d899e33" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f3dde6d9-6ea1-a94e-a98d-4e92f1cc1d9d" executionId="19d34816-037c-4d8d-952f-aa8997d851cc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2c09e746-b78a-dc5a-d0e1-79c506a9c2a1" executionId="fab349bf-9e73-4a0f-97ed-fa9430409c71" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1a63581e-7c85-0102-0c19-cd21d28e478a" executionId="cd952152-0652-4354-9009-1d2ecf67e6d3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d1025285-307f-86cb-0d06-d8f4b39b1275" executionId="2570168d-ff8e-4ed4-b138-89dc20f71429" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8d8f79ef-5083-e4fc-2f9e-ccdffc21bde9" executionId="12353467-4e74-477f-bc02-74da584288c4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="23fefd04-ed6d-1f33-3e55-0391b6257d10" executionId="f168e989-40df-4cac-af4a-21f42ea0371b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="af90fe75-d80a-2706-e003-c6bc9fb4531a" executionId="21c61ade-d4a8-4888-b05a-a35d730d079d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e8cf36af-2cb2-7a84-a814-e2b240c3695e" executionId="a64a11af-8f5b-42c0-9651-5b3d1303dbd1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bf7f1eda-e018-8970-1994-d7a0c266061f" executionId="65deb09d-a383-420f-a2c1-f9bb02cc00e4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4f674b1c-3dac-4bd5-208b-6551fd40ae5d" executionId="85f12ffa-d20b-4689-acaa-4a2f9829c559" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1ca28052-ceaa-8fbc-286d-e0bab8aa2a9b" executionId="d16ec2ee-ef64-44f4-8463-8c3e8b2a5d45" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b67b770d-ae9e-22c3-49bc-1aca6227c038" executionId="058fcea7-8d0a-4ecc-ba54-0cf19d49b134" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7d2ad9e2-ecef-08fc-432b-b0995443249d" executionId="1eeb28f2-d8a4-40eb-92d6-4a59420a6825" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="50cfb6b8-940c-cbf1-10cd-6d5bf5ad2a60" executionId="1204b8af-ed9b-485e-bda9-dadd5c4f767d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="40f4aaf1-df59-877f-3221-fe6900b571a0" executionId="a9d374fb-a03e-45ab-b032-a653cf9657f3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f95bbec6-bae7-b284-0b2e-58099ea02567" executionId="2e356602-8eb6-40bb-80bc-04d672c667f1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="289ecba7-fd1f-6918-3c10-b9b350ca8865" executionId="9a51afb6-c19a-4cc5-8cdf-a5d5ac54f78b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="84ef116f-71c9-872b-34d5-7e75ff7744bf" executionId="d511a3d9-3440-4b82-bc37-50952ad2a53e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ed5d90ab-c432-9506-dcb8-580716b70384" executionId="03b99ad3-3581-417b-ae2b-58c73e6a6c6f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9f51a370-1036-9691-387e-f5f7053a144e" executionId="ed97d9f8-41f6-4ade-8cf2-a6fa9f9f01de" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3ac42726-bce1-3978-a594-62abc69d1629" executionId="c5976de3-6407-4882-a61e-cd659abb37ec" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fa43d09f-55f2-6f51-7764-765e729fc434" executionId="3b94037f-4366-454b-9b27-b158d6f9e332" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c5bb00e0-eb0c-a365-ec96-e4cadc072f12" executionId="1df751cf-1c6b-406c-88ce-4aa9ce88dd9e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="40" executed="40" passed="40" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>NUnit Adapter 4.6.0.0: Test execution started
+Running all tests in /work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll
+   NUnit3TestExecutor discovered 40 of 40 NUnit test cases using Current Discovery mode, Non-Explicit run
+NUnit Adapter 4.6.0.0: Test execution complete
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

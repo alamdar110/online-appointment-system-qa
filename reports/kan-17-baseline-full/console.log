@@ -1,0 +1,59 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  OAS.E2E -> /work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll
+Test run for /work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll (.NETCoreApp,Version=v8.0)
+VSTest version 17.11.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.6.0.0: Test execution started
+Running all tests in /work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll
+   NUnit3TestExecutor discovered 40 of 40 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Passed TC39_AdminSeesAllAppointmentsAndCounts [2 s]
+  Passed TC40_AdminFiltersByStatus [700 ms]
+  Passed TC01_PatientSignsInWithValidCredentials [512 ms]
+  Passed TC02_SignInRejectedWithWrongPassword [429 ms]
+  Passed TC03_SignInWithEmptyFieldsShowsValidation [353 ms]
+  Passed TC04_SignOutEndsSession [875 ms]
+  Passed TC05_SessionCookieIsHttpOnlyAndClearedOnSignOut [561 ms]
+  Passed TC06_NewPatientRegistersAndSignsIn [658 ms]
+  Passed TC07_RegistrationWithExistingEmailRejected [401 ms]
+  Passed TC08_PasswordShorterThan8CharsRejected [1 s]
+  Passed TC21_PatientBooksOpenSlotAndSeesConfirmation [1 s]
+  Passed TC22_ConcurrentBookingOfSameSlotRejected [767 ms]
+  Passed TC23_DirectConfirmOfBookedSlotRejected [645 ms]
+  Passed TC24_PatientCannotDoubleBookSameTime [660 ms]
+  Passed TC25_ReasonOf200CharsAccepted [574 ms]
+  Passed TC26_ReasonOf201CharsRejected [559 ms]
+  Passed TC27_BookingFlowCompletableWithKeyboardOnly [1 s]
+  Passed TC28_MyAppointmentsShowsDetailsAndStatuses [541 ms]
+  Passed TC29_NoAppointmentsShowsEmptyState [547 ms]
+  Passed TC30_PastAppointmentShowsAsCompleted [572 ms]
+  Passed TC31_CancelMoreThanTwoHoursAhead [551 ms]
+  Passed TC32_CancelJustOverTwoHourCutoffAllowed [622 ms]
+  Passed TC33_CancelledSlotBecomesAvailableAgain [976 ms]
+  Passed TC34_CancelNinetyMinutesBeforeBlocked [672 ms]
+  Passed TC35_CancelJustUnderTwoHourCutoffBlocked [701 ms]
+  Passed TC36_DoctorSeesOwnBookingsOnly [462 ms]
+  Passed TC37_DoctorAddsSlotVisibleToPatients [855 ms]
+  Passed TC38_DuplicateSlotRejected [507 ms]
+  Passed TC14_SearchBySpecialtyReturnsOnlyMatchingDoctors [490 ms]
+  Passed TC15_SearchOnLastDayOfBookingWindow [442 ms]
+  Passed TC16_SearchBeyondWindowShowsNoResults [427 ms]
+  Passed TC17_SearchForPastDateRejected [408 ms]
+  Passed TC09_DoctorLandsOnMySchedule [526 ms]
+  Passed TC10_AdminLandsOnAdminDashboard [327 ms]
+  Passed TC11_AnonymousUserRedirectedAndReturned [331 ms]
+  Passed TC12_PatientCannotOpenAdminDashboard [417 ms]
+  Passed TC13_PatientCannotOpenDoctorSchedule [493 ms]
+  Passed TC18_OpenSlotsListedInTimeOrder [577 ms]
+NUnit Adapter 4.6.0.0: Test execution complete
+  Passed TC19_BookedSlotHiddenFromOtherPatients [447 ms]
+  Passed TC20_SlotsThatAlreadyStartedAreHiddenToday [921 ms]
+Results File: /work/reports/kan-17-baseline-full/results.trx
+Html test results file : /work/reports/kan-17-baseline-full/report.html
+
+Test Run Successful.
+Total tests: 40
+     Passed: 40
+ Total time: 27.3104 Seconds

@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="4a807a60-156d-49fd-9d62-77dcb356da81" name="@345ff80686ec 2026-12-12 16:57:37" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-12T16:57:37.7190882+05:00" queuing="2026-12-12T16:57:37.7190883+05:00" start="2026-12-12T16:57:33.7502841+05:00" finish="2026-12-12T16:57:38.0207271+05:00" />
+  <TestSettings name="default" id="54b94bd5-efe5-4ac3-9c40-292fce2e23c3">
+    <Deployment runDeploymentRoot="_345ff80686ec_2026-12-12_16_57_37" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="4761c3f8-105c-41be-a170-498fbc4da280" testId="fff312d9-24ae-cdab-9b81-fa2b68849268" testName="TC22_ConcurrentBookingOfSameSlotRejected" computerName="345ff80686ec" duration="00:00:02.1358069" startTime="2026-12-12T16:57:35.0741084+05:00" endTime="2026-12-12T16:57:37.2098525+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4761c3f8-105c-41be-a170-498fbc4da280" />
+    <UnitTestResult executionId="77e04279-736a-4ae8-9363-b2cee116566a" testId="f95bbec6-bae7-b284-0b2e-58099ea02567" testName="TC23_DirectConfirmOfBookedSlotRejected" computerName="345ff80686ec" duration="00:00:00.6958280" startTime="2026-12-12T16:57:37.2122402+05:00" endTime="2026-12-12T16:57:37.9080681+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="77e04279-736a-4ae8-9363-b2cee116566a" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="TC23_DirectConfirmOfBookedSlotRejected" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="f95bbec6-bae7-b284-0b2e-58099ea02567">
+      <Execution id="77e04279-736a-4ae8-9363-b2cee116566a" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.BookingTests" name="TC23_DirectConfirmOfBookedSlotRejected" />
+    </UnitTest>
+    <UnitTest name="TC22_ConcurrentBookingOfSameSlotRejected" storage="/work/tests/oas.e2e/bin/debug/net8.0/oas.e2e.dll" id="fff312d9-24ae-cdab-9b81-fa2b68849268">
+      <Execution id="4761c3f8-105c-41be-a170-498fbc4da280" />
+      <TestMethod codeBase="/work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll" adapterTypeName="executor://nunit3testexecutor/" className="OAS.E2E.Tests.BookingTests" name="TC22_ConcurrentBookingOfSameSlotRejected" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="fff312d9-24ae-cdab-9b81-fa2b68849268" executionId="4761c3f8-105c-41be-a170-498fbc4da280" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f95bbec6-bae7-b284-0b2e-58099ea02567" executionId="77e04279-736a-4ae8-9363-b2cee116566a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="2" executed="2" passed="2" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>NUnit Adapter 4.6.0.0: Test execution started
+Running selected tests in /work/tests/OAS.E2E/bin/Debug/net8.0/OAS.E2E.dll
+   NUnit3TestExecutor discovered 2 of 2 NUnit test cases using Current Discovery mode, Non-Explicit run
+NUnit Adapter 4.6.0.0: Test execution complete
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

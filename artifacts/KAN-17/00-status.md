@@ -20,6 +20,10 @@ Preflight (names only, no values):
 | 7 | Fix / Defect | Done | Duplicate search: 0 Bugs existed. Created KAN-33 (DEF-001, labelled as deliberately injected), linked Relates to KAN-17. Orchestrator re-verified: exactly 1 Bug in KAN, link present both ways |
 | 8 | Reporting | Done | 06-report.md written (numbers parsed from 3 TRX files); one Jira comment posted on KAN-17 (id 10000, 2026-12-12 17:02 +05:00) |
 
-Gates: G1 auto-approved per instructor instruction 2026-12-12 16:58 +05:00 (Q1-Q8 answered by the agent, all labelled Assumed), G2 n/a (test-only), G3 auto-approved per instructor instruction 2026-12-12 17:03 +05:00, G4 pending
+Gates (all auto-approved per instructor instruction; no human reviewed them):
+- G1: auto-approved per instructor instruction 2026-12-12, before stage 3 started (Q1-Q8 answered by the agent, all labelled Assumed). Correction: an earlier version of this file gave 16:58 +05:00; that was an estimate, not a clock reading, and the fault-injected run (16:56-16:57 per 03-execution.md) shows G1 was earlier. The exact minute was not captured.
+- G2: n/a (test-only mode).
+- G3: auto-approved per instructor instruction 2026-12-12, before stage 4 started. Same correction: the earlier 17:03 +05:00 was an estimate and is wrong (it is after the fault run); exact minute not captured.
+- G4: auto-approved per instructor instruction 2026-12-12 17:00 +05:00. Evidence: Jira shows Bug KAN-33 created 2026-12-12T17:00:37 +05:00 (draft `05-defect-draft.md` records the same gate). The Bug was created without a human "approve", under the written Jira authorisation for project KAN.
 Next action: none, pipeline finished
 Blocked by: none
