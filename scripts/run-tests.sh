@@ -2,7 +2,7 @@
 # Runs the Playwright/NUnit suite inside the workbench container and writes the
 # TRX + HTML report + failure artifacts to reports/<run-name>/.
 #   usage: scripts/run-tests.sh <run-name>      e.g. run-1-baseline
-#   optional: TEST_FILTER=Story=US-12 scripts/run-tests.sh <run-name>   (dotnet test --filter, no spaces)
+#   optional: TEST_FILTER='FullyQualifiedName~TC22|FullyQualifiedName~TC23' scripts/run-tests.sh <run-name>   (dotnet test --filter, no spaces; Story=... does not work with the NUnit adapter)
 set -uo pipefail
 RUN=${1:?run name required}
 cd "$(dirname "$0")/.."

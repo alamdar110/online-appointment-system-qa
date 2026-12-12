@@ -9,7 +9,7 @@ Read `artifacts/<KEY>/01-requirements.md`.
 - Repo root: this repository. App under test: http://localhost:3300 (Docker service `app`). Demo accounts: CREDENTIALS.md. Never print passwords or tokens.
 - Test stack: Playwright for .NET + NUnit + Page Object Model in `tests/OAS.E2E` (C#, NOT TypeScript). Pages in `tests/OAS.E2E/Pages`, tests in `tests/OAS.E2E/Tests`.
 - Test naming: `TC22_ConcurrentBookingOfSameSlotRejected` with `[Test, Property("TestCase","TC-22"), Property("Story","US-12")]`. Reuse existing page objects; never create a duplicate test for a case that already exists.
-- Run tests only through `scripts/run-tests.sh <run-name>` (Docker workbench). Optional `TEST_FILTER=Story=US-12` limits the run. Output: `reports/<run-name>/results.trx`, `report.html`, `console.log`, `artifacts/*.png|*.trace.zip`.
+- Run tests only through `scripts/run-tests.sh <run-name>` (Docker workbench). Optional `TEST_FILTER='FullyQualifiedName~TC22|FullyQualifiedName~TC23'` limits the run (NUnit properties such as Story cannot be filtered by the adapter). Output: `reports/<run-name>/results.trx`, `report.html`, `console.log`, `artifacts/*.png|*.trace.zip`.
 - Jira: site muhammadalamdarsworkspace, project KAN. Story-to-key map: docs/07-Jira-Issue-Map.md (US-12 = KAN-17). Credentials are in the gitignored `.env.jira` / environment variables (JIRA_SITE, JIRA_EMAIL, JIRA_API_TOKEN); never echo them.
 - Artifacts for a run go to `artifacts/<KEY>/`.
 
