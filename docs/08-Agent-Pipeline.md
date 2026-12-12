@@ -1,20 +1,20 @@
 # 08 - Agent pipeline (Jira story to report)
 
-This document describes the pipeline that was adapted from the instructor's reference pack (`Agents.zip`, 9 agent files) to this project, how to run it, and what was really executed.
+This document describes the pipeline that was adapted from the instructor's reference pack (`Agents.zip`, 9 agent files; only the Claude Code versions are kept in this repo) to this project, how to run it, and what was really executed.
 
 ## Pipeline
 
-| # | Stage | Agent file (`.github/agents/`) | Claude Code agent (`.claude/agents/`) | Artifact in `artifacts/<KEY>/` | Gate |
-|---|---|---|---|---|---|
-| 0 | Orchestration, status | `0-orchestrator.agent.md` | `test-orchestrator.md` | `00-status.md` | - |
-| 1 | Requirements | `1-requirement.agent.md` | `requirement-agent.md` | `01-requirements.md` | G1 open questions |
-| 2 | Development (full mode only) | `8-development.agent.md` | `development-agent.md` | `01a-dev-plan.md`, `01b-dev-summary.md` | G2 plan approval |
-| 3 | Test design | `2-test-design.agent.md` | `test-design-agent.md` | `02-test-cases.md` | G3 test case review |
-| 4 | Automation | `3-automation.agent.md` | `automation-agent.md` | tests under `tests/OAS.E2E` (+ "Automation check" in `02`) | - |
-| 5 | Execution | `4-execution.agent.md` | `execution-agent.md` | `03-execution.md`, `screenshots/` | - |
-| 6 | Failure analysis | `5-failure-analysis.agent.md` | `failure-analysis-agent.md` | `04-failure-analysis.md` | - |
-| 7 | Defect | `6-defect.agent.md` | `defect-agent.md` | `05-defect-draft.md` | G4 defect approval |
-| 8 | Reporting | `7-reporting.agent.md` | `reporting-agent.md` | `06-report.md` | - |
+| # | Stage | Agent file (`.claude/agents/`) | Artifact in `artifacts/<KEY>/` | Gate |
+|---|---|---|---|---|
+| 0 | Orchestration, status | `test-orchestrator.md` | `00-status.md` | - |
+| 1 | Requirements | `requirement-agent.md` | `01-requirements.md` | G1 open questions |
+| 2 | Development (full mode only) | `development-agent.md` | `01a-dev-plan.md`, `01b-dev-summary.md` | G2 plan approval |
+| 3 | Test design | `test-design-agent.md` | `02-test-cases.md` | G3 test case review |
+| 4 | Automation | `automation-agent.md` | tests under `tests/OAS.E2E` (+ "Automation check" in `02`) | - |
+| 5 | Execution | `execution-agent.md` | `03-execution.md`, `screenshots/` | - |
+| 6 | Failure analysis | `failure-analysis-agent.md` | `04-failure-analysis.md` | - |
+| 7 | Defect | `defect-agent.md` | `05-defect-draft.md` | G4 defect approval |
+| 8 | Reporting | `reporting-agent.md` | `06-report.md` | - |
 
 Orchestrator rules kept from the reference: gates G1-G4, a status file updated after every stage, artifact checks with one retry, a limit of 3 runs per stage, and "never write to Jira without the explicit word `approve`" (default `interactive` policy).
 
