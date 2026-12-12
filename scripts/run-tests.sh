@@ -2,6 +2,7 @@
 # Runs the Playwright/NUnit suite inside the workbench container and writes the
 # TRX + HTML report + failure artifacts to reports/<run-name>/.
 #   usage: scripts/run-tests.sh <run-name>      e.g. run-1-baseline
+#   optional: TEST_FILTER=Story=US-12 scripts/run-tests.sh <run-name>   (dotnet test --filter, no spaces)
 set -uo pipefail
 RUN=${1:?run name required}
 cd "$(dirname "$0")/.."
@@ -10,9 +11,10 @@ rm -rf "$OUT"; mkdir -p "$OUT/artifacts"
 
 docker compose --profile tools run --rm \
   -e TEST_ARTIFACTS_DIR=/work/$OUT/artifacts \
+  -e TEST_FILTER="${TEST_FILTER:-}" \
   workbench bash -lc "
     cd tests/OAS.E2E &&
-    dotnet test -nologo --settings playwright.runsettings \
+    dotnet test -nologo \${TEST_FILTER:+--filter \${TEST_FILTER}} --settings playwright.runsettings \
       --logger \"trx;LogFileName=results.trx\" \
       --logger \"html;LogFileName=report.html\" \
       --logger \"console;verbosity=normal\" \

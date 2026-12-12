@@ -2,19 +2,70 @@
   "mcpServers": {
     "oas-test-design": {
       "command": "docker",
-      "args": ["compose", "--profile", "tools", "run", "--rm", "-T", "--no-deps", "-w", "/work/mcp-agents", "workbench", "node", "src/test-design-server.js"]
+      "args": [
+        "compose",
+        "--profile",
+        "tools",
+        "run",
+        "--rm",
+        "-T",
+        "--no-deps",
+        "-w",
+        "/work/mcp-agents",
+        "workbench",
+        "node",
+        "src/test-design-server.js"
+      ]
     },
     "oas-automation": {
       "command": "docker",
-      "args": ["compose", "--profile", "tools", "run", "--rm", "-T", "--no-deps", "-w", "/work/mcp-agents", "workbench", "node", "src/automation-server.js"]
+      "args": [
+        "compose",
+        "--profile",
+        "tools",
+        "run",
+        "--rm",
+        "-T",
+        "--no-deps",
+        "-w",
+        "/work/mcp-agents",
+        "workbench",
+        "node",
+        "src/automation-server.js"
+      ]
     },
     "oas-defect-analysis": {
       "command": "docker",
-      "args": ["compose", "--profile", "tools", "run", "--rm", "-T", "--no-deps", "-w", "/work/mcp-agents", "workbench", "node", "src/defect-analysis-server.js"]
+      "args": [
+        "compose",
+        "--profile",
+        "tools",
+        "run",
+        "--rm",
+        "-T",
+        "--no-deps",
+        "-w",
+        "/work/mcp-agents",
+        "workbench",
+        "node",
+        "src/defect-analysis-server.js"
+      ]
     },
     "atlassian": {
       "type": "http",
       "url": "https://mcp.atlassian.com/v2/mcp"
+    },
+    "mcp-atlassian": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "mcp-atlassian"
+      ],
+      "env": {
+        "JIRA_URL": "${JIRA_URL}",
+        "JIRA_USERNAME": "${JIRA_USERNAME}",
+        "JIRA_API_TOKEN": "${JIRA_API_TOKEN}"
+      }
     }
   }
 }
