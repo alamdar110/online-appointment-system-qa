@@ -35,13 +35,39 @@ Demo accounts (test data): `patient1@demo.test` / `Passw0rd!`, `dr.smith@demo.te
 | 3 Test design | 40 test cases (positive / negative / edge), grouped by epic | `docs/02-Test-Cases.xlsx` / `.md`, source `docs/data/test-cases.json` |
 | 4 RTM | Story -> test case matrix with Automated, Baseline Run (Run 1), Fault-injected Run (Run 2), Defect ID (one living document) | `docs/03-RTM.*` |
 | 5 Automation | Playwright C# + NUnit, POM with ARIA locators; BasePage + Login, Register, Search, SlotPicker, BookingConfirmation, MyAppointments, AdminDashboard, DoctorSchedule; one test class per epic | `tests/OAS.E2E/` |
-| 6 MCP agents | 3 MCP servers + orchestrator | `mcp-agents/` |
+| 6 Agent pipeline + MCP helpers | End-to-end Jira -> requirements -> test design -> automation -> execution -> analysis -> defect -> report pipeline (9 agent prompts, run by Claude Code; real run for KAN-17 in `artifacts/KAN-17/`) plus 3 rule-based MCP helper servers | `.github/agents/`, `.claude/agents/`, `artifacts/`, `mcp-agents/` |
 | 7 Run and report | Baseline and fault-injected runs: HTML report + TRX | `reports/run-1-baseline/`, `reports/run-2-fault-injected/` |
 | 8 Defect log | Reviewed defect reports; RTM updated | `docs/04-Defect-Log.*`, `docs/03-RTM.*` |
 
 Every test case is automated. Pass rates and per-test results: [`docs/05-Automated-Test-Report.html`](docs/05-Automated-Test-Report.html) (generated from the TRX files of both runs).
 
-## MCP agents (Phase 6)
+## Agent pipeline: Jira story to report (Phase 6)
+
+Adapted from the instructor's reference pack (9 agents: orchestrator, requirement, test design, automation, execution, failure analysis, defect, reporting, development). Full description: [docs/08-Agent-Pipeline.md](docs/08-Agent-Pipeline.md).
+
+```
+Jira story -> 01 requirements (G1) -> 03 test design (G3) -> automation check -> execution -> failure analysis -> defect (G4) -> report
+              artifacts/<KEY>/00-status.md tracks every stage; 01..06 are the stage outputs
+```
+
+| What | Where |
+|---|---|
+| Agent definitions, instructor format (`*.agent.md`) | `.github/agents/` |
+| Same bodies with Claude Code frontmatter (name, description, tools) | `.claude/agents/` |
+| Result of the real run for **KAN-17 / US-12** | `artifacts/KAN-17/` (`00-status.md`, `01-requirements.md` ... `06-report.md`, `screenshots/`) |
+| Jira access for the agents | `mcp-atlassian` in `.mcp.json` (settings from environment variables, no secrets) or `scripts/jira_cli.py` (Jira REST, credentials from the gitignored `.env.jira`) |
+
+How to run it: start Claude Code in the repo root, run `source scripts/jira-env.sh` first if you want the `mcp-atlassian` server (needs `uv`/`uvx`), then ask: *"Act as the Test Orchestrator (.claude/agents/test-orchestrator.md) for KAN-17 in test-only mode."* The orchestrator starts one subagent per stage. Tests are executed with `scripts/run-tests.sh` (Docker workbench); the fault-injected build uses the same patch and mechanism as `scripts/run-both.sh` and is always reverted and reseeded afterwards.
+
+**Honest labels - please read.**
+- **Produced by an actual agent run in this repo:** everything in `artifacts/KAN-17/` (2026-12-12). The orchestrator was the main Claude Code session; each stage (requirements, test design, automation check, execution, failure analysis, defect, report) was a separate Claude Code subagent started with the matching agent prompt. Test numbers in the artifacts are parsed from the TRX files; Jira data was fetched live from KAN-17.
+- **Prompt-defined, executed by Claude Code:** the `.agent.md` / `.claude/agents` files are prompts, not programs. They run only when Claude Code (or another client that understands them) executes them. Nothing runs them automatically.
+- **Gates:** the pipeline defines gates G1-G4 and an `interactive` policy. For the KAN-17 run the instructor allowed `auto` policy, so every gate was auto-approved and recorded as such in `00-status.md`; no human reviewed them. In `auto` mode Jira writes were limited to creating the Bug (KAN-33, linked to KAN-17) and one summary comment on KAN-17.
+- **The defect is seeded:** DEF-001 was injected deliberately (`fault-injection/remove-slot-conflict-check.patch`); the Jira Bug says so. The baseline build was restored and reseeded after the run.
+- **Jira tool used:** `scripts/jira_cli.py` (REST), because `uvx`/`mcp-atlassian` was not installed on the machine that ran it. The `mcp-atlassian` entry in `.mcp.json` is configured but was not exercised.
+- **Not covered:** development (fix) stage skipped (test-only mode); TC-41..47 in `02-test-cases.md` are backlog ideas, not automated.
+
+## MCP helper servers (Phase 6, rule-based)
 
 | Server | Tool | Input -> output |
 |---|---|---|
@@ -72,7 +98,10 @@ Agent 3 consumes the TRX of the real suite, not the scaffolds from agent 2.
 app/              system under test (Node/Express, Bootstrap, in-memory data, test-support hooks when TEST_SUPPORT=1)
 docs/             Word / Excel / Markdown deliverables + docs/data (JSON sources of truth)
 tests/OAS.E2E/    Playwright C# + NUnit (Infrastructure, Pages, Tests)
-mcp-agents/       three MCP servers, orchestrator, self-test
+.github/agents/   instructor-format agent definitions (9 files)
+.claude/agents/   Claude Code versions of the same agents
+artifacts/        outputs of the agent pipeline per Jira key (artifacts/KAN-17)
+mcp-agents/       three rule-based MCP helper servers, orchestrator, self-test (no LLM calls)
 reports/          HTML + TRX from both runs, failure artifacts, agent outputs
 fault-injection/  patch used for Phase 7
 scripts/          docker-based helpers (run tests, build docs, fault inject, MCP)
